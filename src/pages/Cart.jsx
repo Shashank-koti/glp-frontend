@@ -5,6 +5,7 @@ import {
 } from 'react-icons/fi';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { useCart } from '../context/CartContext';
 import RecentlyViewed from '../components/products/RecentlyViewed';
 import CountryAutocomplete from '../components/common/CountryAutocomplete';
@@ -14,6 +15,7 @@ import apiClient from '../api/apiClient';
 import { useAuth } from '../context/AuthContext';
 
 export default function Cart() {
+  const { t } = useTranslation();
   const { cartItems, updateQuantity, updateItem, removeFromCart, clearCart } = useCart();
   const { user } = useAuth();
 
@@ -81,10 +83,10 @@ export default function Cart() {
       {/* Header */}
       <div className="text-center mb-6 sm:mb-[40px] pt-4 sm:pt-0 max-w-[1000px]">
         <h1 className="text-[#084553] text-xl sm:text-[34px] font-[800] tracking-[-0.03em] leading-[1.2] mb-2 sm:mb-[12px]">
-          Cart & Product Inquiry
+          {t('cart.title') || 'Cart & Product Inquiry'}
         </h1>
         <p className="text-[#5B7280] text-sm sm:text-[16px] font-medium leading-[1.6]">
-          Add products to cart and submit an inquiry to get detailed information, pricing, availability & more.
+          {t('cart.subtitle') || 'Add products to cart and submit an inquiry to get detailed information, pricing, availability & more.'}
         </p>
       </div>
 
@@ -103,8 +105,8 @@ export default function Cart() {
             <div className="flex items-center gap-3 p-4 sm:p-[24px_30px] border-b border-[#D9E8EC]">
               <FiShoppingCart className="text-[24px] sm:text-[28px] text-[#1AA3B6] shrink-0" strokeWidth={1.5} />
               <div>
-                <h2 className="text-[#12344D] text-[16px] sm:text-[18px] font-[750]">Your Cart</h2>
-                <p className="text-[#5B7280] text-[12px] sm:text-[13px] mt-0.5">Review the products you have added.</p>
+                <h2 className="text-[#12344D] text-[16px] sm:text-[18px] font-[750]">{t('cart.yourCart') || 'Your Cart'}</h2>
+                <p className="text-[#5B7280] text-[12px] sm:text-[13px] mt-0.5">{t('cart.reviewProducts') || 'Review the products you have added.'}</p>
               </div>
             </div>
 
@@ -113,18 +115,18 @@ export default function Cart() {
               <table className="w-full text-left border-collapse min-w-[700px]">
                 <thead>
                   <tr className="bg-[#E8F4F6] text-[#12344D] text-[11px] font-[800] tracking-[0.05em] uppercase border-y border-[#DDF8FB]">
-                    <th className="py-3 px-6 whitespace-nowrap">Product</th>
-                    <th className="py-3 px-4 whitespace-nowrap">CAS No.</th>
-                    <th className="py-3 px-4 whitespace-nowrap">Catalog No.</th>
-                    <th className="py-3 px-4 text-center whitespace-nowrap">Quantity</th>
-                    <th className="py-3 px-4 text-center whitespace-nowrap">Unit</th>
-                    <th className="py-3 px-6 text-center whitespace-nowrap">Action</th>
+                    <th className="py-3 px-6 whitespace-nowrap">{t('cart.product') || 'Product'}</th>
+                    <th className="py-3 px-4 whitespace-nowrap">{t('cart.casNo') || 'CAS No.'}</th>
+                    <th className="py-3 px-4 whitespace-nowrap">{t('cart.catalogNo') || 'Catalog No.'}</th>
+                    <th className="py-3 px-4 text-center whitespace-nowrap">{t('cart.quantity') || 'Quantity'}</th>
+                    <th className="py-3 px-4 text-center whitespace-nowrap">{t('cart.unit') || 'Unit'}</th>
+                    <th className="py-3 px-6 text-center whitespace-nowrap">{t('cart.action') || 'Action'}</th>
                   </tr>
                 </thead>
                 <tbody className="text-[13px] text-[#12344D] font-medium">
                   {cartItems.length === 0 ? (
                     <tr>
-                      <td colSpan="6" className="py-8 text-center text-[#5B7280]">Your cart is currently empty.</td>
+                      <td colSpan="6" className="py-8 text-center text-[#5B7280]">{t('cart.emptyCart') || 'Your cart is currently empty.'}</td>
                     </tr>
                   ) : cartItems.map(item => (
                     <tr key={item.id} className="border-b border-[#D9E8EC] hover:bg-[#F8FBFC] transition-colors">
@@ -200,11 +202,11 @@ export default function Cart() {
             {/* Cart Footer */}
             <div className="p-3 sm:p-[20px] flex flex-wrap items-center justify-between border-t border-[#D9E8EC] bg-[#FFFFFF] gap-3">
               <Link to="/product-categories-view/api-impurities-and-reference-standards" className="inline-flex items-center gap-2 text-[#5B7280] hover:text-[#1AA3B6] font-[650] text-[13px] sm:text-[14px] px-3 sm:px-[16px] h-[38px] sm:h-[40px] rounded-[6px] border border-[#D9E8EC] hover:border-[#1AA3B6]/50 bg-white transition-all">
-                <FiArrowLeft className="text-[14px] sm:text-[15px]" /> Continue browsing
+                <FiArrowLeft className="text-[14px] sm:text-[15px]" /> {t('cart.continueBrowsing') || 'Continue browsing'}
               </Link>
               <div className="flex items-center gap-3">
                 <button onClick={clearCart} className="inline-flex items-center gap-2 text-[#5B7280] hover:text-[#e04545] font-[600] text-[12px] sm:text-[13px] px-3 sm:px-[16px] h-[38px] sm:h-[40px] rounded-[6px] border border-[#D9E8EC] hover:border-[#e04545]/30 bg-white transition-all cursor-pointer">
-                  <FiTrash2 className="text-[13px] sm:text-[14px]" /> Clear Cart
+                  <FiTrash2 className="text-[13px] sm:text-[14px]" /> {t('cart.clearCart') || 'Clear Cart'}
                 </button>
               </div>
             </div>
@@ -239,8 +241,8 @@ export default function Cart() {
           <div className="flex items-center gap-3 p-4 sm:p-[24px_30px] border-b border-[#D9E8EC]">
             <FiClipboard className="text-[24px] sm:text-[26px] text-[#1AA3B6] shrink-0" strokeWidth={1.5} />
             <div>
-              <h2 className="text-[#12344D] text-[16px] sm:text-[18px] font-[750]">Get a Quote / Product Inquiry</h2>
-              <p className="text-[#5B7280] text-[12px] sm:text-[13px] mt-0.5">Fill in the details below and submit your inquiry</p>
+              <h2 className="text-[#12344D] text-[16px] sm:text-[18px] font-[750]">{t('cart.getQuoteTitle') || 'Get a Quote / Product Inquiry'}</h2>
+              <p className="text-[#5B7280] text-[12px] sm:text-[13px] mt-0.5">{t('cart.getQuoteSubtitle') || 'Fill in the details below and submit your inquiry'}</p>
             </div>
           </div>
 
@@ -248,32 +250,32 @@ export default function Cart() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-[20px] gap-y-[18px]">
               <div>
                 <label className="block text-[#12344D] text-[12.5px] font-[700] mb-1.5">
-                  Full Name <span className="text-[#e04545]">*</span>
+                  {t('cart.fullName') || 'Full Name'} <span className="text-[#e04545]">*</span>
                 </label>
-                <input name="customerName" value={formData.customerName} onChange={handleChange} type="text" placeholder="Enter your full name" className="w-full h-[44px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] px-[14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 placeholder:text-[#5B7280]" required />
+                <input name="customerName" value={formData.customerName} onChange={handleChange} type="text" placeholder={t('cart.fullNamePlaceholder') || 'Enter your full name'} className="w-full h-[44px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] px-[14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 placeholder:text-[#5B7280]" required />
               </div>
               <div>
                 <label className="block text-[#12344D] text-[12.5px] font-[700] mb-1.5">
-                  Company / Organization <span className="text-[#e04545]">*</span>
+                  {t('cart.company') || 'Company / Organization'} <span className="text-[#e04545]">*</span>
                 </label>
-                <input name="companyName" value={formData.companyName} onChange={handleChange} type="text" placeholder="Enter company name" className="w-full h-[44px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] px-[14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 placeholder:text-[#5B7280]" required />
+                <input name="companyName" value={formData.companyName} onChange={handleChange} type="text" placeholder={t('cart.companyPlaceholder') || 'Enter company name'} className="w-full h-[44px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] px-[14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 placeholder:text-[#5B7280]" required />
               </div>
               <div>
                 <label className="block text-[#12344D] text-[12.5px] font-[700] mb-1.5">
-                  Email Address <span className="text-[#e04545]">*</span>
+                  {t('cart.email') || 'Email Address'} <span className="text-[#e04545]">*</span>
                 </label>
-                <input name="email" value={formData.email} onChange={handleChange} type="email" placeholder="Enter your email" className="w-full h-[44px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] px-[14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 placeholder:text-[#5B7280]" required />
-                <p className="text-[11px] text-[#5B7280] mt-1.5 ml-1">* Must be a valid email address</p>
+                <input name="email" value={formData.email} onChange={handleChange} type="email" placeholder={t('cart.emailPlaceholder') || 'Enter your email'} className="w-full h-[44px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] px-[14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 placeholder:text-[#5B7280]" required />
+                <p className="text-[11px] text-[#5B7280] mt-1.5 ml-1">{t('cart.validEmailNotice') || '* Must be a valid email address'}</p>
               </div>
               <div>
                 <label className="block text-[#12344D] text-[12.5px] font-[700] mb-1.5">
-                  Phone Number <span className="text-[#e04545]">*</span>
+                  {t('cart.phone') || 'Phone Number'} <span className="text-[#e04545]">*</span>
                 </label>
-                <input name="phone" value={formData.phone} onChange={handleChange} type="tel" placeholder="Enter your phone number" className="w-full h-[44px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] px-[14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 placeholder:text-[#5B7280]" required />
+                <input name="phone" value={formData.phone} onChange={handleChange} type="tel" placeholder={t('cart.phonePlaceholder') || 'Enter your phone number'} className="w-full h-[44px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] px-[14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 placeholder:text-[#5B7280]" required />
               </div>
               <div className="relative">
                 <label className="block text-[#12344D] text-[12.5px] font-[700] mb-1.5">
-                  Country <span className="text-[#e04545]">*</span>
+                  {t('cart.country') || 'Country'} <span className="text-[#e04545]">*</span>
                 </label>
                 <CountryAutocomplete
                   name="country"
@@ -285,13 +287,13 @@ export default function Cart() {
               </div>
               <div className="relative">
                 <label className="block text-[#12344D] text-[12.5px] font-[700] mb-1.5">
-                  Your Role
+                  {t('cart.yourRole') || 'Your Role'}
                 </label>
                 <div className="relative">
                   <select name="role" value={formData.role} onChange={handleChange} className="w-full h-[44px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] px-[14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 appearance-none cursor-pointer">
-                    <option value="" disabled className="text-[#5B7280]">Select your role</option>
-                    <option value="researcher">Researcher</option>
-                    <option value="purchasing">Purchasing Manager</option>
+                    <option value="" disabled className="text-[#5B7280]">{t('cart.selectRole') || 'Select your role'}</option>
+                    <option value="researcher">{t('cart.researcher') || 'Researcher'}</option>
+                    <option value="purchasing">{t('cart.purchasingManager') || 'Purchasing Manager'}</option>
                   </select>
                   <FiChevronDown className="absolute right-[12px] top-1/2 -translate-y-1/2 text-[#5B7280] pointer-events-none" />
                 </div>
@@ -300,13 +302,13 @@ export default function Cart() {
 
             <div className="mt-[18px]">
               <label className="block text-[#12344D] text-[12.5px] font-[700] mb-1.5">
-                Your Requirement / Message <span className="text-[#e04545]">*</span>
+                {t('cart.requirement') || 'Your Requirement / Message'} <span className="text-[#e04545]">*</span>
               </label>
               <textarea
                 name="message"
                 value={formData.message}
                 onChange={handleChange}
-                placeholder="Please provide details about your requirement, quantity, intended use, etc."
+                placeholder={t('cart.requirementPlaceholder') || 'Please provide details about your requirement, quantity, intended use, etc.'}
                 className="w-full min-h-[90px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] p-[12px_14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 placeholder:text-[#5B7280] resize-y"
                 required
               />
@@ -321,7 +323,7 @@ export default function Cart() {
 
               <div className="relative z-10">
                 <span className="text-[#12344D] text-[12.5px] font-[750] flex items-center gap-1.5 mb-2.5">
-                  <span className="text-[#1AA3B6] text-[14px]">›</span> Products in Inquiry ({cartItems.length})
+                  <span className="text-[#1AA3B6] text-[14px]">›</span> {t('cart.productsInInquiry') || 'Products in Inquiry'} ({cartItems.length})
                 </span>
                 <ul className="text-[#5B7280] text-[12px] font-medium leading-[1.6] space-y-1 list-disc pl-[20px]">
                   {cartItems.map(item => (
@@ -335,11 +337,11 @@ export default function Cart() {
 
             <div className="flex items-center gap-2 mt-[18px] mb-[20px] text-[#5B7280] text-[11.5px] font-medium">
               <FiLock className="text-[#9ABAC0] shrink-0" />
-              Your information is secure and will only be used to respond to your inquiry.
+              {t('cart.secureNotice') || 'Your information is secure and will only be used to respond to your inquiry.'}
             </div>
 
             <button disabled={isSubmitting} type="submit" className="flex items-center justify-center w-full h-[46px] bg-[#1AA3B6] text-white text-[15px] font-bold rounded-[6px] border-0 cursor-pointer transition-all hover:bg-[#0B7285] shadow-[0_6px_15px_rgba(26,163,182,0.25)] hover:-translate-y-px disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none">
-              <FiSend className="mr-[8px]" /> {isSubmitting ? 'Sending Inquiry...' : 'Send Inquiry'}
+              <FiSend className="mr-[8px]" /> {isSubmitting ? (t('cart.sendingInquiry') || 'Sending Inquiry...') : (t('cart.sendInquiry') || 'Send Inquiry')}
             </button>
 
             {submitStatus && (

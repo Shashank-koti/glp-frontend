@@ -1,7 +1,5 @@
-import GalleryGrid from './GalleryGrid';
-import { images } from '../../data/galleryData';
+import Gallery from '../../pages/Gallery';
 
 export default function Corporate() {
-  const filteredImages = images.filter(img => img.categoryKey === 'cCorp');
-  return <GalleryGrid images={filteredImages} />;
+  return <Gallery />;
 }

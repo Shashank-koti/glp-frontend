@@ -17,11 +17,6 @@ import OpenPositions from './components/careers/OpenPositions';
 import WhyJoinUs from './components/careers/WhyJoinUs';
 import LifeAtGLP from './components/careers/LifeAtGLP';
 import Gallery from './pages/Gallery';
-import All from './components/gallery/All';
-import Manufacturing from './components/gallery/Manufacturing';
-import Research from './components/gallery/Research';
-import Quality from './components/gallery/Quality';
-import Corporate from './components/gallery/Corporate';
 import QuickEnquiry from './pages/QuickEnquiry';
 import NotFound from './pages/NotFound';
 import Login from './pages/Login';
@@ -32,6 +27,7 @@ import Wishlist from './pages/Whislist';
 import WhatsAppButton from './components/layout/WhatsAppButton';
 import ChatbotWidget from './components/layout/ChatbotWidget';
 import RecentlyViewedWidget from './components/layout/RecentlyViewedWidget';
+import EventModal from './components/common/EventModal';
 
 function App() {
   return (
@@ -57,13 +53,8 @@ function App() {
                     <Route path="why-join-us" element={<WhyJoinUs />} />
                     <Route path="life-at-glp" element={<LifeAtGLP />} />
                   </Route>
-                  <Route path="/gallery" element={<Gallery />}>
-                    <Route index element={<All />} />
-                    <Route path="manufacturing" element={<Manufacturing />} />
-                    <Route path="research" element={<Research />} />
-                    <Route path="quality" element={<Quality />} />
-                    <Route path="corporate" element={<Corporate />} />
-                  </Route>
+                  <Route path="/gallery" element={<Gallery />} />
+                  <Route path="/gallery/*" element={<Gallery />} />
                   <Route path="/quick-enquiry" element={<QuickEnquiry />} />
                   <Route path="/login" element={<Login />} />
                   <Route path="/register" element={<Register />} />
@@ -78,6 +69,7 @@ function App() {
               <RecentlyViewedWidget />
               <WhatsAppButton />
               <ChatbotWidget />
+              <EventModal />
             </div>
           </Router>
         </CartProvider>

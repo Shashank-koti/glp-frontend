@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import apiClient from '../../api/apiClient';
 
 export default function OurClients() {
+  const { t } = useTranslation();
   const [clientLogos, setClientLogos] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -52,7 +54,7 @@ export default function OurClients() {
             viewport={{ once: true }}
             className="text-primary font-bold tracking-wider uppercase mb-3 text-sm"
           >
-            TRUSTED PARTNERS
+            {t('ourClients.badge') || 'TRUSTED PARTNERS'}
           </motion.h3>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -61,7 +63,7 @@ export default function OurClients() {
             transition={{ delay: 0.1 }}
             className="text-[2.2rem] md:text-[2.8rem] font-extrabold text-heading mb-6 tracking-tight leading-tight"
           >
-            Our Prestigious Clients
+            {t('ourClients.title') || 'Our Prestigious Clients'}
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -70,7 +72,7 @@ export default function OurClients() {
             transition={{ delay: 0.2 }}
             className="text-body text-[15px] md:text-[17px] leading-relaxed max-w-2xl mx-auto"
           >
-            We are proud to collaborate with industry leaders and provide top-tier pharmaceutical solutions to businesses worldwide.
+            {t('ourClients.subtitle') || 'We are proud to collaborate with industry leaders and provide top-tier pharmaceutical solutions to businesses worldwide.'}
           </motion.p>
         </div>
       </div>
@@ -97,14 +99,14 @@ export default function OurClients() {
           /* The scrolling track */
           <div className="flex w-max animate-marquee" style={{ animationDuration: '95s' }}>
             {marqueeItems.map((client, index) => (
-              <div 
-                key={index} 
+              <div
+                key={index}
                 className="w-48 sm:w-56 px-3 flex-shrink-0 flex items-center justify-center"
               >
                 <div className="bg-white border border-[#EAF2F4] rounded-xl p-3 w-full h-24 flex items-center justify-center shadow-sm">
-                  <img 
-                    src={client.url} 
-                    alt={client.name} 
+                  <img
+                    src={client.url}
+                    alt={client.name}
                     loading="lazy"
                     className="max-h-full max-w-full object-contain"
                     onError={(e) => {

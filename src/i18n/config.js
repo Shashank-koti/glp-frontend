@@ -8,6 +8,20 @@ import deTranslations from './locales/de.json';
 import frTranslations from './locales/fr.json';
 import arTranslations from './locales/ar.json';
 
+const SUPPORTED_LANGUAGES = ['en', 'es', 'zh', 'de', 'fr', 'ar'];
+
+const getInitialLanguage = () => {
+  if (typeof window !== 'undefined') {
+    const saved = localStorage.getItem('glp_language') || localStorage.getItem('i18nextLng');
+    if (saved && SUPPORTED_LANGUAGES.includes(saved)) {
+      return saved;
+    }
+  }
+  return 'en';
+};
+
+const initialLang = getInitialLanguage();
+
 i18n
   .use(initReactI18next)
   .init({
@@ -19,11 +33,23 @@ i18n
       fr: { translation: frTranslations },
       ar: { translation: arTranslations }
     },
-    lng: 'en', // default language
+    lng: initialLang,
     fallbackLng: 'en',
     interpolation: {
       escapeValue: false // React already safes from xss
     }
   });
+
+if (typeof window !== 'undefined') {
+  document.documentElement.lang = initialLang;
+  document.documentElement.dir = initialLang === 'ar' ? 'rtl' : 'ltr';
+
+  i18n.on('languageChanged', (lng) => {
+    localStorage.setItem('glp_language', lng);
+    localStorage.setItem('i18nextLng', lng);
+    document.documentElement.lang = lng;
+    document.documentElement.dir = lng === 'ar' ? 'rtl' : 'ltr';
+  });
+}
 
 export default i18n;

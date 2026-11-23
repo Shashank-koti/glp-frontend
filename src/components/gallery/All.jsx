@@ -1,6 +1,5 @@
-import GalleryGrid from './GalleryGrid';
-import { images } from '../../data/galleryData';
+import Gallery from '../../pages/Gallery';
 
 export default function All() {
-  return <GalleryGrid images={images} />;
+  return <Gallery />;
 }

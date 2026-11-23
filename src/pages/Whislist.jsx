@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   FiHeart,
   FiTrash2,
@@ -18,6 +19,7 @@ import { useCompare } from '../context/CompareContext';
 import ProductShareButton from '../components/common/ProductShareButton';
 
 const Whislist = () => {
+  const { t } = useTranslation();
   const { wishlist, removeFromWishlist, clearWishlist, toggleWishlist, isInWishlist, wishlistCount } = useWishlist();
   const { addToCart, cartItems } = useCart();
   const { addToCompare, removeFromCompare, compareItems } = useCompare();
@@ -33,17 +35,17 @@ const Whislist = () => {
             <FiHeart size={38} className="stroke-[1.5]" />
           </div>
           <h2 className="font-extrabold text-[#084553] text-2xl sm:text-3xl mb-3 tracking-tight">
-            Your Wishlist is Empty
+            {t('wishlist.emptyTitle') || 'Your Wishlist is Empty'}
           </h2>
           <p className="text-slate-700 text-sm sm:text-base leading-relaxed mb-8">
-            You haven't saved any pharmaceutical standards or impurities yet. Browse our catalog to bookmark products for quick enquiry.
+            {t('wishlist.emptyDesc') || "You haven't saved any pharmaceutical standards or impurities yet. Browse our catalog to bookmark products for quick enquiry."}
           </p>
           <Link
             to="/product-categories-view/api-impurities-and-reference-standards"
             className="inline-flex items-center justify-center gap-2 w-full py-3.5 bg-[#1AA3B6] hover:bg-[#0B7285] text-white font-bold rounded-xl transition-all shadow-sm hover:shadow"
           >
             <FiArrowLeft size={18} />
-            Explore Products
+            {t('wishlist.exploreProducts') || 'Explore Products'}
           </Link>
         </div>
       </div>
@@ -61,7 +63,7 @@ const Whislist = () => {
             className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-[#1AA3B6] transition-colors"
           >
             <FiArrowLeft size={16} />
-            Back to Products
+            {t('wishlist.backToProducts') || 'Back to Products'}
           </Link>
         </div>
 
@@ -74,14 +76,14 @@ const Whislist = () => {
             <div>
               <div className="flex items-center gap-3">
                 <h1 className="text-lg sm:text-xl font-extrabold text-[#084553] tracking-tight">
-                  My Wishlist
+                  {t('wishlist.title') || 'My Wishlist'}
                 </h1>
                 <span className="px-3 py-0.5 rounded-full text-xs font-bold bg-[#E8F4F6] text-[#0B7285] border border-[#DDF8FB]">
                   {displayItems.length} {displayItems.length === 1 ? 'item' : 'items'}
                 </span>
               </div>
               <p className="text-slate-700 text-xs mt-1">
-                Keep track of reference standards and impurities of your interest.
+                {t('wishlist.subtitle') || 'Keep track of reference standards and impurities of your interest.'}
               </p>
             </div>
           </div>
@@ -92,7 +94,7 @@ const Whislist = () => {
             className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-bold text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 rounded-xl border border-red-100 transition-all cursor-pointer"
           >
             <FiTrash2 size={14} />
-            Clear Wishlist
+            {t('wishlist.clearWishlist') || 'Clear Wishlist'}
           </button>
         </div>
 
@@ -254,7 +256,7 @@ const Whislist = () => {
                   className="flex-1 flex items-center justify-center gap-1.5 border border-[#0B7285] text-[#0B7285] font-bold py-2 rounded-[10px] hover:bg-[#F8FBFC] transition-colors text-[14px]"
                 >
                   <FiInfo className="text-sm" />
-                  More Info
+                  {t('wishlist.moreInfo') || 'More Info'}
                 </Link>
                 <button
                   onClick={() => addToCart(product)}
@@ -263,12 +265,12 @@ const Whislist = () => {
                   {cartItems.some(item => (item.id === product._id || item._id === product._id || item.id === product.id)) ? (
                     <>
                       <FiCheck className="text-sm" />
-                      Added to RFQ
+                      {t('wishlist.addedToRfq') || 'Added to RFQ'}
                     </>
                   ) : (
                     <>
                       <FiShoppingCart className="text-sm" />
-                      Add to RFQ
+                      {t('wishlist.addToRfq') || 'Add to RFQ'}
                     </>
                   )}
                 </button>
@@ -281,17 +283,17 @@ const Whislist = () => {
         <div className="mt-12 bg-white rounded-2xl border border-[#D9E8EC] p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
           <div>
             <h4 className="font-bold text-[#084553] text-base">
-              Need custom synthesis or bulk quantities?
+              {t('wishlist.customSynthesisTitle') || 'Need custom synthesis or bulk quantities?'}
             </h4>
             <p className="text-xs sm:text-sm text-slate-700 mt-0.5">
-              Contact our technical team for custom synthesis and bulk quotation for all items in your wishlist.
+              {t('wishlist.customSynthesisDesc') || 'Contact our technical team for custom synthesis and bulk quotation for all items in your wishlist.'}
             </p>
           </div>
           <Link
             to="/quick-enquiry"
             className="whitespace-nowrap px-5 py-2.5 bg-[#084553] hover:bg-[#06323c] text-white font-bold text-xs sm:text-sm rounded-xl transition-colors shrink-0"
           >
-            Submit Inquiry
+            {t('wishlist.submitInquiry') || 'Submit Inquiry'}
           </Link>
         </div>
 

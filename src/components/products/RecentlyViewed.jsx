@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { FiEye, FiShoppingCart, FiCheckCircle, FiHeart } from 'react-icons/fi';
 import { FaWhatsapp, FaFlask } from 'react-icons/fa';
 import { useCart } from '../../context/CartContext';
@@ -7,10 +8,11 @@ import { useWishlist } from '../../context/WishlistContext';
 import ProductShareButton from '../common/ProductShareButton';
 
 export default function RecentlyViewed({ currentProductId }) {
+  const { t } = useTranslation();
   const [recentProducts, setRecentProducts] = useState([]);
   const { addToCart, cartItems } = useCart();
   const { toggleWishlist, isInWishlist } = useWishlist();
-   
+
   const loadRecentlyViewed = () => {
     try {
       const stored = localStorage.getItem('recentlyViewed');
@@ -46,9 +48,9 @@ export default function RecentlyViewed({ currentProductId }) {
     <div className="container mx-auto px-4 w-full xl:w-[95%] 2xl:w-[92%] max-w-[1500px] mt-16 mb-12">
       <div className="flex flex-col mb-8">
         <h2 className="font-extrabold text-heading flex items-center gap-2 text-2xl">
-          <FiEye className="text-[#1AA3B6]" /> Recently Viewed
+          <FiEye className="text-[#1AA3B6]" /> {t('recentlyViewed.title') || 'Recently Viewed'}
         </h2>
-        <p className="text-body mt-1 font-medium text-sm">Pick up right where you left off.</p>
+        <p className="text-body mt-1 font-medium text-sm">{t('recentlyViewed.subtitle') || 'Pick up right where you left off.'}</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
@@ -70,11 +72,10 @@ export default function RecentlyViewed({ currentProductId }) {
                       e.stopPropagation();
                       toggleWishlist(product);
                     }}
-                    className={`p-1.5 rounded-md transition-all duration-300 active:scale-90 hover:scale-110 hover:shadow-md ${
-                      isInWishlist(product._id)
-                        ? 'bg-rose-50 text-rose-500 border border-rose-200 shadow-sm'
-                        : 'bg-[#E8F4F6] text-[#0B7285] hover:bg-rose-50 hover:text-rose-500'
-                    }`}
+                    className={`p-1.5 rounded-md transition-all duration-300 active:scale-90 hover:scale-110 hover:shadow-md ${isInWishlist(product._id)
+                      ? 'bg-rose-50 text-rose-500 border border-rose-200 shadow-sm'
+                      : 'bg-[#E8F4F6] text-[#0B7285] hover:bg-rose-50 hover:text-rose-500'
+                      }`}
                     title={isInWishlist(product._id) ? "Remove from Wishlist" : "Add to Wishlist"}
                   >
                     <FiHeart size={16} className={isInWishlist(product._id) ? "fill-rose-500" : ""} />
@@ -181,7 +182,7 @@ export default function RecentlyViewed({ currentProductId }) {
                 to={`/products/${product.slug}`}
                 className="flex-1 flex items-center justify-center gap-1 border border-[#0B7285] text-[#0B7285] font-bold py-2 rounded-xl hover:bg-[#F8FBFC] transition-colors text-[12.5px]"
               >
-                More Info
+                {t('recentlyViewed.viewProduct') || 'More Info'}
               </Link>
               <button
                 onClick={() => addToCart(product)}
@@ -189,11 +190,11 @@ export default function RecentlyViewed({ currentProductId }) {
               >
                 {cartItems.some(item => item.id === product._id || item._id === product._id) ? (
                   <>
-                    <FiCheckCircle className="text-[14px]" /> Added
+                    <FiCheckCircle className="text-[14px]" /> {t('recentlyViewed.added') || 'Added'}
                   </>
                 ) : (
                   <>
-                    <FiShoppingCart className="text-[14px]" /> Add to RFQ
+                    <FiShoppingCart className="text-[14px]" /> {t('recentlyViewed.addToRfq') || 'Add to RFQ'}
                   </>
                 )}
               </button>

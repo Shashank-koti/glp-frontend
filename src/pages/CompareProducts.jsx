@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useCompare } from '../context/CompareContext';
 import { useCart } from '../context/CartContext';
 import { FiX, FiCheckCircle, FiShoppingCart, FiAlertCircle, FiArrowLeft } from 'react-icons/fi';
@@ -6,6 +7,7 @@ import { LuPanelRightDashed, LuArrowLeftRight } from 'react-icons/lu';
 import { FaFlask } from 'react-icons/fa';
 
 export default function CompareProducts() {
+  const { t } = useTranslation();
   const { compareItems, removeFromCompare, clearCompare } = useCompare();
   const { addToCart, cartItems } = useCart();
 
@@ -16,13 +18,13 @@ export default function CompareProducts() {
           <div className="w-20 h-20 bg-[#F0F7F9] rounded-full flex items-center justify-center mx-auto mb-6">
             <LuPanelRightDashed className="text-[#1AA3B6] text-4xl" />
           </div>
-          <h2 className="font-extrabold text-heading mb-3 tracking-tight text-2xl">Compare Products</h2>
-          <p className="text-body mb-8 font-medium">You haven't added any products to compare yet.</p>
+          <h2 className="font-extrabold text-heading mb-3 tracking-tight text-2xl">{t('compare.title') || 'Compare Products'}</h2>
+          <p className="text-body mb-8 font-medium">{t('compare.emptyText') || "You haven't added any products to compare yet."}</p>
           <Link
             to="/product-categories-view/api-impurities-and-reference-standards"
             className="inline-flex items-center justify-center gap-2 w-full py-3 bg-[#1AA3B6] hover:bg-[#0B7285] text-white font-bold rounded-xl transition-colors shadow-sm"
           >
-            <FiArrowLeft /> Back to Products
+            <FiArrowLeft /> {t('compare.backToProducts') || 'Back to Products'}
           </Link>
         </div>
       </div>
@@ -31,15 +33,15 @@ export default function CompareProducts() {
 
   // Define the rows we want to display
   const rows = [
-    { label: 'Category', key: 'category' },
-    { label: 'CAS Number', key: 'casNumber' },
-    { label: 'Catalogue Number', key: 'catalogueNumber' },
-    { label: 'Molecular Formula', key: 'molecularFormula' },
-    { label: 'Molecular Weight', key: 'molecularWeight' },
-    { label: 'Purity', key: 'purity' },
-    { label: 'Appearance', key: 'appearance' },
-    { label: 'Storage', key: 'storage' },
-    { label: 'Availability', key: 'availability' },
+    { label: t('compare.category') || 'Category', key: 'category' },
+    { label: t('compare.casNumber') || 'CAS Number', key: 'casNumber' },
+    { label: t('compare.catalogueNumber') || 'Catalogue Number', key: 'catalogueNumber' },
+    { label: t('compare.molecularFormula') || 'Molecular Formula', key: 'molecularFormula' },
+    { label: t('compare.molecularWeight') || 'Molecular Weight', key: 'molecularWeight' },
+    { label: t('compare.purity') || 'Purity', key: 'purity' },
+    { label: t('compare.appearance') || 'Appearance', key: 'appearance' },
+    { label: t('compare.storage') || 'Storage', key: 'storage' },
+    { label: t('compare.availability') || 'Availability', key: 'availability' },
   ];
 
   return (
@@ -51,15 +53,15 @@ export default function CompareProducts() {
               <LuArrowLeftRight size={16} />
             </div>
             <div>
-              <h1 className="font-extrabold text-heading tracking-tight text-lg md:text-xl">Compare Products</h1>
-              <p className="text-body font-medium mt-0.5 text-sm">Comparing {compareItems.length} {compareItems.length === 1 ? 'item' : 'items'}</p>
+              <h1 className="font-extrabold text-heading tracking-tight text-lg md:text-xl">{t('compare.title') || 'Compare Products'}</h1>
+              <p className="text-body font-medium mt-0.5 text-sm">{t('compare.comparing') || 'Comparing'} {compareItems.length} {compareItems.length === 1 ? 'item' : 'items'}</p>
             </div>
           </div>
           <button
             onClick={clearCompare}
             className="font-bold text-red-500 hover:text-red-700 hover:bg-red-50 px-4 py-2 rounded-lg transition-colors border border-transparent hover:border-red-100 flex items-center gap-1.5 text-sm"
           >
-            <FiX size={16} /> Clear All
+            <FiX size={16} /> {t('compare.clearAll') || 'Clear All'}
           </button>
         </div>
 
@@ -68,7 +70,7 @@ export default function CompareProducts() {
           <div className="w-36 sm:w-44 md:w-56 shrink-0 border-r border-[#EAF2F4] bg-white z-20 sticky left-0 shadow-[2px_0_10px_rgba(0,0,0,0.06)] md:shadow-[4px_0_15px_rgba(0,0,0,0.03)]">
             {/* Header placeholder */}
             <div className="h-[220px] p-3 sm:p-4 flex items-end justify-center border-b border-[#EAF2F4] bg-[#F8FBFC]">
-              <span className="font-extrabold text-heading tracking-wide text-base sm:text-lg">Features</span>
+              <span className="font-extrabold text-heading tracking-wide text-base sm:text-lg">{t('compare.features') || 'Features'}</span>
             </div>
 
             {/* Rows labels */}
@@ -141,11 +143,11 @@ export default function CompareProducts() {
                   >
                     {cartItems.some(item => item.id === product._id) ? (
                       <>
-                        <FiCheckCircle size={16} /> Added
+                        <FiCheckCircle size={16} /> {t('compare.added') || 'Added'}
                       </>
                     ) : (
                       <>
-                        <FiShoppingCart size={16} /> Add to RFQ
+                        <FiShoppingCart size={16} /> {t('compare.addToRfq') || 'Add to RFQ'}
                       </>
                     )}
                   </button>

@@ -2,6 +2,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { FiMail, FiLock, FiEye, FiEyeOff, FiArrowRight, FiFileText, FiGlobe, FiShield, FiStar, FiAlertCircle } from 'react-icons/fi';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 
 const benefits = [
@@ -12,6 +13,7 @@ const benefits = [
 ];
 
 export default function Login() {
+  const { t } = useTranslation();
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -51,10 +53,10 @@ export default function Login() {
         transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
       >
         <h1 className="text-[#12344D] text-[26px] sm:text-[34px] font-[750] tracking-[-0.038em] leading-[1.2] mb-[10px] text-center">
-          Welcome <span className="text-[#1AA3B6]">Back</span>
+          {t('auth.loginTitle') || 'Welcome Back'}
         </h1>
         <p className="text-[#5B7280] text-[14px] font-medium leading-[1.6] max-w-[320px] mx-auto text-center mb-6">
-          Login to your account to access our premium pharmaceutical standards.
+          {t('auth.loginSubtitle') || 'Login to your account to access our premium pharmaceutical standards.'}
         </p>
 
         {error && (
@@ -67,26 +69,26 @@ export default function Login() {
         <form onSubmit={handleSubmit}>
           <div className="relative mt-[26px]">
             <div className="flex items-center justify-between mb-1.5">
-              <label className="block text-[#12344D] text-[13px] font-[750] leading-[1.25]">Email Address</label>
+              <label className="block text-[#12344D] text-[13px] font-[750] leading-[1.25]">{t('auth.email') || 'Email Address'}</label>
             </div>
             <div className="flex items-center h-[48px] bg-white border border-[#D9E8EC] rounded-[7px] transition-colors focus-within:border-[#1AA3B6]/70 focus-within:ring-[3px] focus-within:ring-[#1AA3B6]/10">
               <FiMail className="shrink-0 text-[#5B7280] mx-[11px]" />
-              <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="Enter your email" className="w-full h-full bg-transparent border-0 text-[#12344D] text-[14px] outline-none placeholder:text-[#5B7280] pr-3" required />
+              <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder={t('auth.emailPlaceholder') || 'Enter your email'} className="w-full h-full bg-transparent border-0 text-[#12344D] text-[14px] outline-none placeholder:text-[#5B7280] pr-3" required />
             </div>
             <p className="text-[11px] text-[#5B7280] mt-1.5 ml-1">* Must be a valid email address</p>
           </div>
 
           <div className="relative mt-[26px]">
             <div className="flex items-center justify-between mb-1.5">
-              <label className="block text-[#12344D] text-[13px] font-[750] leading-[1.25]">Password</label>
-              <button type="button" className="text-[#1AA3B6] text-[13px] font-[650] bg-transparent border-0 p-0 hover:text-[#0B7285] hover:underline">Forgot Password?</button>
+              <label className="block text-[#12344D] text-[13px] font-[750] leading-[1.25]">{t('auth.password') || 'Password'}</label>
+              <button type="button" className="text-[#1AA3B6] text-[13px] font-[650] bg-transparent border-0 p-0 hover:text-[#0B7285] hover:underline">{t('auth.forgotPassword') || 'Forgot Password?'}</button>
             </div>
             <div className="flex items-center h-[48px] bg-white border border-[#D9E8EC] rounded-[7px] transition-colors focus-within:border-[#1AA3B6]/70 focus-within:ring-[3px] focus-within:ring-[#1AA3B6]/10">
               <FiLock className="shrink-0 text-[#5B7280] mx-[11px]" />
               <input
                 value={password} onChange={(e) => setPassword(e.target.value)}
                 type={showPassword ? 'text' : 'password'}
-                placeholder="Enter your password"
+                placeholder={t('auth.passwordPlaceholder') || 'Enter your password'}
                 className="w-full h-full bg-transparent border-0 text-[#12344D] text-[14px] outline-none placeholder:text-[#5B7280] pr-3"
                 required
               />
@@ -102,17 +104,17 @@ export default function Login() {
 
           <div className="flex items-center gap-[9px] text-[#5B7280] text-[13px] mt-[20px] mb-[24px]">
             <input type="checkbox" id="remember" className="w-4 h-4 m-0 cursor-pointer accent-[#1AA3B6]" />
-            <label htmlFor="remember">Remember me</label>
+            <label htmlFor="remember">{t('auth.rememberMe') || 'Remember me'}</label>
           </div>
 
           <button disabled={loading} type="submit" className="relative flex items-center justify-center w-full h-[48px] bg-[#1AA3B6] text-white text-[15px] font-bold rounded-[6px] border-0 cursor-pointer transition-all hover:bg-[#0B7285] hover:-translate-y-[1px] hover:shadow-[0_7px_15px_rgba(26,163,182,0.2)] disabled:opacity-70 disabled:cursor-not-allowed">
-            {loading ? 'Logging in...' : 'Login'}
+            {loading ? (t('auth.loggingIn') || 'Logging in...') : (t('auth.login') || 'Login')}
             {!loading && <FiArrowRight className="absolute right-[13px]" />}
           </button>
 
 
           <p className="text-[#5B7280] text-[13.5px] leading-[1.5] text-center mt-[42px]">
-            Don't have an account? <Link to={`/register?redirect=${redirect}`} className="text-[#1AA3B6] font-[650] hover:text-[#0B7285] hover:underline">Register Now</Link>
+            {t('auth.noAccount') || "Don't have an account?"} <Link to={`/register?redirect=${redirect}`} className="text-[#1AA3B6] font-[650] hover:text-[#0B7285] hover:underline">{t('auth.registerNow') || 'Register Now'}</Link>
           </p>
         </form>
       </motion.div>

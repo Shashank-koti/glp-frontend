@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/api/chatbot-proxy/:path*",
+      "destination": "https://chatbot-api.glppharmastandards.com/:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

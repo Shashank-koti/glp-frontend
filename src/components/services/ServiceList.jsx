@@ -158,30 +158,33 @@ export default function ServiceList() {
             transition={{ duration: 0.5 }}
             className="font-extrabold text-[#084553] leading-tight text-2xl sm:text-3xl md:text-4xl mb-5 max-w-4xl"
           >
-            Specialized Scientific Solutions for{' '}
+            {t('services.list.excellence') || 'Specialized Scientific Solutions for'}{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1AA3B6] to-[#0B7285]">
-              Complex Pharmaceutical Challenges
+              {t('services.list.stage') || 'Complex Pharmaceutical Challenges'}
             </span>
           </motion.h1>
 
           <div className="space-y-3 max-w-4xl text-slate-700 text-sm sm:text-base leading-relaxed font-normal">
             <p>
-              GLP Pharma Standards offers specialized research and development services to support pharmaceutical manufacturers, CROs, analytical laboratories and chemical research organizations.
-            </p>
-            <p>
-              Our capabilities encompass custom molecular synthesis, complex chiral chemistry, unknown impurity investigations, structure elucidation, nitrosamine formation studies, process research and analytical documentation support.
-            </p>
-            <p>
-              We work collaboratively with customers to understand their scientific objectives, technical specifications and project timelines, providing customized solutions for challenging chemical research requirements.
+              {t('services.hero.desc') || 'GLP Pharma Standards offers specialized research and development services to support pharmaceutical manufacturers, CROs, analytical laboratories and chemical research organizations. Our capabilities encompass custom molecular synthesis, complex chiral chemistry, unknown impurity investigations, structure elucidation, nitrosamine formation studies, process research and analytical documentation support. We work collaboratively with customers to understand their scientific objectives, technical specifications and project timelines, providing customized solutions for challenging chemical research requirements.'}
             </p>
           </div>
         </div>
 
         {/* Services List */}
         <div className="flex flex-col gap-10 sm:gap-14 lg:gap-16">
-          {services.map((service, index) => (
-            <ServiceCard key={service.id} service={service} index={index} />
-          ))}
+          {services.map((service, index) => {
+            const translatedTitle = t(`services.list.s${index + 1}Title`) || service.title;
+            const translatedSub = t(`services.list.s${index + 1}Sub`) || service.subtitle;
+            const translatedParas = t(`services.list.s${index + 1}Paragraphs`, { returnObjects: true });
+            const serviceData = {
+              ...service,
+              title: translatedTitle,
+              subtitle: translatedSub,
+              paragraphs: Array.isArray(translatedParas) && translatedParas.length > 0 ? translatedParas : service.paragraphs
+            };
+            return <ServiceCard key={service.id} service={serviceData} index={index} />;
+          })}
         </div>
 
       </div>

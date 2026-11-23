@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import {
   LuShieldCheck, LuZap, LuHeadphones, LuAward,
   LuUser, LuMail, LuBuilding, LuPhone, LuGlobe,
@@ -13,6 +14,7 @@ import apiClient from '../api/apiClient';
 import CountryAutocomplete from '../components/common/CountryAutocomplete';
 
 export default function QuickEnquiry() {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
@@ -103,7 +105,7 @@ export default function QuickEnquiry() {
             animate={{ opacity: 1, y: 0 }}
             className="font-extrabold text-[#1AA3B6] mb-3 sm:mb-4 tracking-tight text-3xl sm:text-4xl md:text-5xl"
           >
-            Quick Inquiry
+            {t('quickEnquiry.title') || 'Quick Inquiry'}
           </motion.h1>
           <motion.h2
             initial={{ opacity: 0, y: -20 }}
@@ -111,7 +113,7 @@ export default function QuickEnquiry() {
             transition={{ delay: 0.1 }}
             className="font-bold text-heading mb-3 tracking-tight text-xl sm:text-3xl md:text-4xl"
           >
-            Precision. Purity. Performance.
+            {t('quickEnquiry.tagline') || 'Precision. Purity. Performance.'}
           </motion.h2>
 
           <motion.p
@@ -120,8 +122,7 @@ export default function QuickEnquiry() {
             transition={{ delay: 0.2 }}
             className="text-body max-w-2xl mx-auto font-medium"
           >
-            Share your requirements with us and
-            our experts will get back to you promptly.
+            {t('quickEnquiry.subtitle') || 'Share your requirements with us and our experts will get back to you promptly.'}
           </motion.p>
         </div>
 
@@ -135,7 +136,7 @@ export default function QuickEnquiry() {
           <form onSubmit={handleSubmit}>
             {submitSuccess && (
               <div className="mb-6 p-4 rounded-lg bg-[#084553] border border-primary/20 text-white font-medium text-sm">
-                Your inquiry has been submitted successfully! We will get back to you soon.
+                {t('quickEnquiry.successMsg') || 'Your inquiry has been submitted successfully! We will get back to you soon.'}
               </div>
             )}
             {submitError && (
@@ -156,14 +157,14 @@ export default function QuickEnquiry() {
                     <LuUser size={24} strokeWidth={2} />
                   </div>
                   <div>
-                    <h2 className="text-[#1AA3B6] font-bold text-lg">Contact Details</h2>
-                    <p className="text-body font-medium text-xs">Tell us about yourself</p>
+                    <h2 className="text-[#1AA3B6] font-bold text-lg">{t('quickEnquiry.contactDetails') || 'Contact Details'}</h2>
+                    <p className="text-body font-medium text-xs">{t('quickEnquiry.tellAboutYourself') || 'Tell us about yourself'}</p>
                   </div>
                 </div>
 
                 <div className="space-y-4">
                   <div className="flex flex-col">
-                    <label className="text-[13px] font-bold text-body mb-1.5 ml-1">Full Name<span className="text-red-500 ml-0.5">*</span></label>
+                    <label className="text-[13px] font-bold text-body mb-1.5 ml-1">{t('quickEnquiry.fullName') || 'Full Name'}<span className="text-red-500 ml-0.5">*</span></label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
                         <LuUser size={18} />
@@ -174,14 +175,14 @@ export default function QuickEnquiry() {
                         value={formData.fullName}
                         onChange={handleChange}
                         required
-                        placeholder="Full Name"
+                        placeholder={t('quickEnquiry.fullName') || 'Full Name'}
                         className="w-full pl-11 pr-4 py-2.5 bg-background/50 border border-border rounded-xl text-body focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#1AA3B6]/10 focus:border-[#1AA3B6] transition-all duration-300 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.05)] hover:border-border text-sm"
                       />
                     </div>
                   </div>
 
                   <div className="flex flex-col">
-                    <label className="text-[13px] font-bold text-body mb-1.5 ml-1">Official Email Id<span className="text-red-500 ml-0.5">*</span></label>
+                    <label className="text-[13px] font-bold text-body mb-1.5 ml-1">{t('quickEnquiry.officialEmail') || 'Official Email Id'}<span className="text-red-500 ml-0.5">*</span></label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
                         <LuMail size={18} />
@@ -192,14 +193,14 @@ export default function QuickEnquiry() {
                         value={formData.email}
                         onChange={handleChange}
                         required
-                        placeholder="Official Email Id"
+                        placeholder={t('quickEnquiry.officialEmail') || 'Official Email Id'}
                         className="w-full pl-11 pr-4 py-2.5 bg-background/50 border border-border rounded-xl text-body focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#1AA3B6]/10 focus:border-[#1AA3B6] transition-all duration-300 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.05)] hover:border-border text-sm"
                       />
                     </div>
                   </div>
 
                   <div className="flex flex-col">
-                    <label className="text-[13px] font-bold text-body mb-1.5 ml-1">Company Name<span className="text-red-500 ml-0.5">*</span></label>
+                    <label className="text-[13px] font-bold text-body mb-1.5 ml-1">{t('quickEnquiry.companyName') || 'Company Name'}<span className="text-red-500 ml-0.5">*</span></label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
                         <LuBuilding size={18} />
@@ -210,14 +211,14 @@ export default function QuickEnquiry() {
                         value={formData.companyName}
                         onChange={handleChange}
                         required
-                        placeholder="Company Name"
+                        placeholder={t('quickEnquiry.companyName') || 'Company Name'}
                         className="w-full pl-11 pr-4 py-2.5 bg-background/50 border border-border rounded-xl text-body focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#1AA3B6]/10 focus:border-[#1AA3B6] transition-all duration-300 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.05)] hover:border-border text-sm"
                       />
                     </div>
                   </div>
 
                   <div className="flex flex-col">
-                    <label className="text-[13px] font-bold text-body mb-1.5 ml-1">Contact Number<span className="text-red-500 ml-0.5">*</span></label>
+                    <label className="text-[13px] font-bold text-body mb-1.5 ml-1">{t('quickEnquiry.contactNumber') || 'Contact Number'}<span className="text-red-500 ml-0.5">*</span></label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
                         <LuPhone size={18} />
@@ -228,14 +229,14 @@ export default function QuickEnquiry() {
                         value={formData.contactNumber}
                         onChange={handleChange}
                         required
-                        placeholder="Contact Number"
+                        placeholder={t('quickEnquiry.contactNumber') || 'Contact Number'}
                         className="w-full pl-11 pr-4 py-2.5 bg-background/50 border border-border rounded-xl text-body focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#1AA3B6]/10 focus:border-[#1AA3B6] transition-all duration-300 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.05)] hover:border-border text-sm"
                       />
                     </div>
                   </div>
 
                   <div className="flex flex-col">
-                    <label className="text-[13px] font-bold text-body mb-1.5 ml-1">Country<span className="text-red-500 ml-0.5">*</span></label>
+                    <label className="text-[13px] font-bold text-body mb-1.5 ml-1">{t('quickEnquiry.country') || 'Country'}<span className="text-red-500 ml-0.5">*</span></label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 z-10">
                         <LuGlobe size={18} />
@@ -259,14 +260,14 @@ export default function QuickEnquiry() {
                     <LuFlaskConical size={24} strokeWidth={2} />
                   </div>
                   <div>
-                    <h2 className="text-[#1AA3B6] font-bold text-lg">Product Details</h2>
-                    <p className="text-body font-medium text-xs">Provide us the product information</p>
+                    <h2 className="text-[#1AA3B6] font-bold text-lg">{t('quickEnquiry.productDetails') || 'Product Details'}</h2>
+                    <p className="text-body font-medium text-xs">{t('quickEnquiry.provideProductInfo') || 'Provide us the product information'}</p>
                   </div>
                 </div>
 
                 <div className="space-y-4">
                   <div className="flex flex-col">
-                    <label className="text-[13px] font-bold text-body mb-1.5 ml-1">Product Name<span className="text-red-500 ml-0.5">*</span></label>
+                    <label className="text-[13px] font-bold text-body mb-1.5 ml-1">{t('quickEnquiry.productName') || 'Product Name'}<span className="text-red-500 ml-0.5">*</span></label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
                         <LuPackage size={18} />
@@ -277,14 +278,14 @@ export default function QuickEnquiry() {
                         value={formData.productName}
                         onChange={handleChange}
                         required
-                        placeholder="Product Name"
+                        placeholder={t('quickEnquiry.productName') || 'Product Name'}
                         className="w-full pl-11 pr-4 py-2.5 bg-background/50 border border-border rounded-xl text-body focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#1AA3B6]/10 focus:border-[#1AA3B6] transition-all duration-300 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.05)] hover:border-border text-sm"
                       />
                     </div>
                   </div>
 
                   <div className="flex flex-col">
-                    <label className="text-[13px] font-bold text-body mb-1.5 ml-1">Chemical Name</label>
+                    <label className="text-[13px] font-bold text-body mb-1.5 ml-1">{t('quickEnquiry.chemicalName') || 'Chemical Name'}</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
                         <LuFlaskConical size={18} />
@@ -294,14 +295,14 @@ export default function QuickEnquiry() {
                         name="chemicalName"
                         value={formData.chemicalName}
                         onChange={handleChange}
-                        placeholder="Chemical Name"
+                        placeholder={t('quickEnquiry.chemicalName') || 'Chemical Name'}
                         className="w-full pl-11 pr-4 py-2.5 bg-background/50 border border-border rounded-xl text-body focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#1AA3B6]/10 focus:border-[#1AA3B6] transition-all duration-300 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.05)] hover:border-border text-sm"
                       />
                     </div>
                   </div>
 
                   <div className="flex flex-col">
-                    <label className="text-[13px] font-bold text-body mb-1.5 ml-1">CAS No</label>
+                    <label className="text-[13px] font-bold text-body mb-1.5 ml-1">{t('quickEnquiry.casNo') || 'CAS No'}</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
                         <LuHash size={18} />
@@ -311,14 +312,14 @@ export default function QuickEnquiry() {
                         name="casNo"
                         value={formData.casNo}
                         onChange={handleChange}
-                        placeholder="CAS No (Optional)"
+                        placeholder={t('quickEnquiry.casNo') || 'CAS No'}
                         className="w-full pl-11 pr-4 py-2.5 bg-background/50 border border-border rounded-xl text-body focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#1AA3B6]/10 focus:border-[#1AA3B6] transition-all duration-300 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.05)] hover:border-border text-sm"
                       />
                     </div>
                   </div>
 
                   <div className="flex flex-col">
-                    <label className="text-[13px] font-bold text-body mb-1.5 ml-1">Quantity<span className="text-red-500 ml-0.5">*</span></label>
+                    <label className="text-[13px] font-bold text-body mb-1.5 ml-1">{t('quickEnquiry.quantity') || 'Quantity'}<span className="text-red-500 ml-0.5">*</span></label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
                         <LuBox size={18} />
@@ -329,14 +330,14 @@ export default function QuickEnquiry() {
                         value={formData.quantity}
                         onChange={handleChange}
                         required
-                        placeholder="Quantity (e.g., 10 g, 1 Kg)"
+                        placeholder="Quantity (e.g., 25 mg, 50 mg)"
                         className="w-full pl-11 pr-4 py-2.5 bg-background/50 border border-border rounded-xl text-body focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#1AA3B6]/10 focus:border-[#1AA3B6] transition-all duration-300 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.05)] hover:border-border text-sm"
                       />
                     </div>
                   </div>
 
                   <div className="flex flex-col">
-                    <label className="text-[13px] font-bold text-body mb-1.5 ml-1">Description</label>
+                    <label className="text-[13px] font-bold text-body mb-1.5 ml-1">{t('quickEnquiry.description') || 'Description'}</label>
                     <div className="relative">
                       <div className="absolute top-3 left-0 pl-4 flex items-start pointer-events-none text-slate-400">
                         <LuFileText size={18} />
@@ -346,7 +347,7 @@ export default function QuickEnquiry() {
                         value={formData.description}
                         onChange={handleChange}
                         rows={2}
-                        placeholder="Description / Additional Requirments"
+                        placeholder={t('quickEnquiry.descPlaceholder') || 'Description / Additional Requirements'}
                         className="w-full pl-11 pr-4 py-2.5 bg-background/50 border border-border rounded-xl text-body focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#1AA3B6]/10 focus:border-[#1AA3B6] transition-all duration-300 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.05)] hover:border-border text-sm resize-none"
                       />
                     </div>
@@ -365,7 +366,7 @@ export default function QuickEnquiry() {
                   className="bg-[#1AA3B6] hover:bg-[#0B7285] text-white font-bold py-2.5 px-6 rounded-lg shadow-lg shadow-primary/20 transition-all transform hover:-translate-y-0.5 flex items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none text-sm"
                 >
                   <LuSend size={18} />
-                  <span>{isSubmitting ? 'Sending...' : (user ? 'Send Inquiry' : 'Login to Send Inquiry')}</span>
+                  <span>{isSubmitting ? (t('quickEnquiry.sending') || 'Sending...') : (user ? (t('quickEnquiry.sendInquiry') || 'Send Inquiry') : (t('quickEnquiry.loginToSendInquiry') || 'Login to Send Inquiry'))}</span>
                 </button>
               </div>
             </div>

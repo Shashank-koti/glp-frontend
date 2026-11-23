@@ -162,11 +162,11 @@ export default function Navbar() {
                   <>
                     <Link to="/login" className="flex items-center gap-1 sm:gap-1.5 transition-colors group hover:text-primary">
                       <FiUser size={15} className="transition-colors text-white" />
-                      <span className='text-white'>Login</span>
+                      <span className='text-white'>{t('navbar.login') || 'Login'}</span>
                     </Link>
                     <div className="w-px h-3.5 bg-slate-300"></div>
                     <Link to="/register" className="transition-colors hover:text-primary">
-                      <span className='text-white'>Register</span>
+                      <span className='text-white'>{t('navbar.register') || 'Register'}</span>
                     </Link>
                   </>
                 )}
@@ -181,7 +181,7 @@ export default function Navbar() {
                   className="relative flex items-center gap-1 transition-colors group hover:text-primary text-heading"
                 >
                   <LuPanelRightDashed size={15} className="transition-colors text-white" />
-                  <span className="hidden sm:inline text-white">Compare</span>
+                  <span className="hidden sm:inline text-white">{t('navbar.compare') || 'Compare'}</span>
                   <span className="absolute -top-1.5 -right-2 w-3 h-3 text-[9px] flex items-center justify-center font-bold rounded-full bg-white text-primary">{compareItems?.length || 0}</span>
                 </Link>
 
@@ -193,7 +193,7 @@ export default function Navbar() {
                   className="relative flex items-center gap-1 transition-colors group hover:text-primary text-heading"
                 >
                   <FiHeart size={15} className="transition-colors text-white" />
-                  <span className="hidden sm:inline text-white">Wishlist</span>
+                  <span className="hidden sm:inline text-white">{t('navbar.wishlist') || 'Wishlist'}</span>
                   <span className="absolute -top-1.5 -right-2 w-3 h-3 text-[9px] flex items-center justify-center font-bold rounded-full bg-white text-primary">{wishlistCount || 0}</span>
                 </Link>
 
@@ -205,7 +205,7 @@ export default function Navbar() {
                   className="relative flex items-center gap-1 transition-colors group hover:text-primary text-heading"
                 >
                   <FiShoppingCart size={15} className="transition-colors text-white" />
-                  <span className="hidden sm:inline text-white">Cart</span>
+                  <span className="hidden sm:inline text-white">{t('navbar.cart') || 'Cart'}</span>
                   <span className="absolute -top-1.5 -right-2 w-3 h-3 text-[9px] flex items-center justify-center font-bold rounded-full bg-white text-primary">{cartItems?.length || 0}</span>
                 </Link>
 
@@ -347,7 +347,7 @@ export default function Navbar() {
               {/* Company Dropdown removed */}
 
               {[
-                { name: 'About Us', path: '/about' },
+                { name: t('navbar.about') || 'About Us', path: '/about' },
               ].map((item) => (
                 <Link
                   key={item.name}
@@ -426,8 +426,8 @@ export default function Navbar() {
 
               {[
                 { name: t('navbar.services') || 'Services', path: '/services' },
-                { name: 'Quick Enquiry', path: '/quick-enquiry' },
-                // { name: t('navbar.gallery'), path: '/gallery' }
+                { name: t('navbar.quickEnquiry') || 'Quick Enquiry', path: '/quick-enquiry' },
+                { name: t('navbar.gallery') || 'Gallery', path: '/gallery' },
               ].map((item) => (
                 <Link
                   key={item.name}
@@ -451,7 +451,7 @@ export default function Navbar() {
                   onClick={() => setContactOpen(!contactOpen)}
                   className="relative flex items-center px-2 xl:px-3 gap-1 py-2 text-sm font-semibold tracking-wider whitespace-nowrap transition-all duration-300 group-hover:text-primary text-heading"
                 >
-                  Get In Touch <FiChevronDown className={`transition-transform duration-300 ${contactOpen ? 'rotate-180 text-primary' : ''}`} />
+                  {t('navbar.getInTouch') || 'Get In Touch'} <FiChevronDown className={`transition-transform duration-300 ${contactOpen ? 'rotate-180 text-primary' : ''}`} />
                 </button>
 
                 <AnimatePresence>
@@ -633,17 +633,17 @@ export default function Navbar() {
                 </div>
 
                 <Link to="/services" className="text-heading hover:text-primary py-3 border-b border-border transition-colors" onClick={() => setIsOpen(false)}>{t('navbar.services') || 'Services'}</Link>
-                <Link to="/quick-enquiry" className="text-heading hover:text-primary py-3 border-b border-border transition-colors" onClick={() => setIsOpen(false)}>Quick Enquiry</Link>
+                <Link to="/quick-enquiry" className="text-heading hover:text-primary py-3 border-b border-border transition-colors" onClick={() => setIsOpen(false)}>{t('navbar.quickEnquiry') || 'Quick Enquiry'}</Link>
 
-                {/* <Link to="/gallery" className="text-heading hover:text-primary py-3 border-b border-border transition-colors" onClick={() => setIsOpen(false)}>Gallery</Link> */}
+                {/* <Link to="/gallery" className="text-heading hover:text-primary py-3 border-b border-border transition-colors font-medium" onClick={() => setIsOpen(false)}>{t('navbar.gallery') || 'Gallery'}</Link> */}
 
                 <Link to="/compare" className="flex items-center justify-between text-heading hover:text-primary py-3 border-b border-border transition-colors" onClick={() => setIsOpen(false)}>
-                  <span>Compare Products</span>
+                  <span>{t('navbar.compare') || 'Compare Products'}</span>
                   {compareItems?.length > 0 && <span className="bg-primary text-white text-[10px] px-2 py-0.5 rounded-full">{compareItems.length}</span>}
                 </Link>
 
                 <Link to="/wishlist" className="flex items-center justify-between text-heading hover:text-primary py-3 border-b border-border transition-colors" onClick={() => setIsOpen(false)}>
-                  <span>Wishlist</span>
+                  <span>{t('navbar.wishlist') || 'Wishlist'}</span>
                   {wishlistCount > 0 && <span className="bg-primary text-white text-[10px] px-2 py-0.5 rounded-full">{wishlistCount}</span>}
                 </Link>
 
@@ -652,7 +652,7 @@ export default function Navbar() {
                     onClick={() => setMobileContactOpen(!mobileContactOpen)}
                     className="w-full flex items-center justify-between font-semibold text-heading py-2 uppercase tracking-wider text-sm"
                   >
-                    <span>Get in touch</span>
+                    <span>{t('navbar.getInTouch') || 'Get in touch'}</span>
                     <FiChevronDown className={`transition-transform duration-300 ${mobileContactOpen ? 'rotate-180' : ''}`} />
                   </button>
                   <AnimatePresence>
@@ -664,9 +664,54 @@ export default function Navbar() {
                         className="overflow-hidden"
                       >
                         <div className="flex flex-col space-y-2 pl-4 pt-2 pb-2">
-                          <Link to="/news" className="text-heading hover:text-primary py-1.5 transition-colors text-sm" onClick={() => setIsOpen(false)}>News</Link>
-                          <Link to="/careers" className="text-heading hover:text-primary py-1.5 transition-colors text-sm" onClick={() => setIsOpen(false)}>Careers</Link>
-                          <Link to="/contact" className="text-heading hover:text-primary py-1.5 transition-colors text-sm" onClick={() => setIsOpen(false)}>Contact</Link>
+                          <Link to="/news" className="text-heading hover:text-primary py-1.5 transition-colors text-sm" onClick={() => setIsOpen(false)}>{t('navbar.news') || 'News'}</Link>
+                          <Link to="/careers" className="text-heading hover:text-primary py-1.5 transition-colors text-sm" onClick={() => setIsOpen(false)}>{t('navbar.careers') || 'Careers'}</Link>
+                          <Link to="/contact" className="text-heading hover:text-primary py-1.5 transition-colors text-sm" onClick={() => setIsOpen(false)}>{t('navbar.contact') || 'Contact'}</Link>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                {/* Mobile Language Switcher */}
+                <div className="py-2 border-b border-border">
+                  <button
+                    onClick={() => setMobileLangOpen(!mobileLangOpen)}
+                    className="w-full flex items-center justify-between font-semibold text-heading py-2 uppercase tracking-wider text-sm"
+                  >
+                    <span className="flex items-center gap-2">
+                      <FiGlobe size={16} className="text-primary" />
+                      <span>Language ({currentLang.toUpperCase()})</span>
+                    </span>
+                    <FiChevronDown className={`transition-transform duration-300 ${mobileLangOpen ? 'rotate-180' : ''}`} />
+                  </button>
+                  <AnimatePresence>
+                    {mobileLangOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        className="overflow-hidden"
+                      >
+                        <div className="grid grid-cols-2 gap-2 pl-2 pt-2 pb-2">
+                          {languages.map((lang) => (
+                            <button
+                              key={lang.code}
+                              onClick={() => {
+                                i18n.changeLanguage(lang.code);
+                                setMobileLangOpen(false);
+                                setIsOpen(false);
+                              }}
+                              className={`text-left px-3 py-2 text-xs rounded-lg transition-colors flex items-center justify-between ${
+                                currentLang === lang.code
+                                  ? 'text-white bg-[#084553] font-bold'
+                                  : 'text-heading hover:bg-primary/5 hover:text-primary bg-slate-50'
+                              }`}
+                            >
+                              <span>{lang.name}</span>
+                              {currentLang === lang.code && <span className="w-1.5 h-1.5 rounded-full bg-primary" />}
+                            </button>
+                          ))}
                         </div>
                       </motion.div>
                     )}
