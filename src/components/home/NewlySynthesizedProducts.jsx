@@ -176,7 +176,7 @@ export default function NewlySynthesizedProducts() {
                         ) : (
                           <div className="w-full h-full flex flex-col items-center justify-center bg-slate-50/80 rounded-xl border border-dashed border-slate-200 text-slate-300 p-4">
                             <FaFlask size={32} className="text-slate-300 mb-1" />
-                            <span className="text-[11px] font-semibold text-slate-400">Structure Pending</span>
+                            <span className="text-[11px] font-semibold text-slate-400">{t('home.newProducts.structurePending')}</span>
                           </div>
                         )}
                       </Link>
@@ -203,7 +203,7 @@ export default function NewlySynthesizedProducts() {
                       <div className="flex items-center p-1.5 border-b border-[#EAF2F4] text-[12px] bg-white group/row hover:bg-[#F8FAFC] transition-colors relative select-text cursor-text">
                         <div className="flex items-center gap-2 text-slate-700 font-bold tracking-wide w-1/2 select-text cursor-text">
                           <FiTag className="text-[#0B7285] text-[13px] shrink-0" />
-                          <span>CAT No.</span>
+                          <span>{t('productsView.catNo')}</span>
                         </div>
                         <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
                         <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">
@@ -214,7 +214,7 @@ export default function NewlySynthesizedProducts() {
                       <div className="flex items-center p-1.5 border-b border-[#EAF2F4] text-[12px] bg-white group/row hover:bg-[#F8FAFC] transition-colors relative select-text cursor-text">
                         <div className="flex items-center gap-2 text-slate-700 font-bold tracking-wide w-1/2 select-text cursor-text">
                           <FaFlask className="text-[#0B7285] text-[13px] shrink-0" />
-                          <span>CAS Number</span>
+                          <span>{t('productsView.casNumber')}</span>
                         </div>
                         <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
                         <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">
@@ -225,7 +225,7 @@ export default function NewlySynthesizedProducts() {
                       <div className="flex items-center p-1.5 border-b border-[#EAF2F4] text-[12px] bg-white group/row hover:bg-[#F8FAFC] transition-colors relative select-text cursor-text">
                         <div className="flex items-center gap-2 text-slate-700 font-bold tracking-wide w-1/2 select-text cursor-text">
                           <FiTag className="text-[#0B7285] text-[13px] shrink-0" />
-                          <span>Mol. Formula</span>
+                          <span>{t('productsView.molFormula')}</span>
                         </div>
                         <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
                         <span className="font-semibold text-heading text-left uppercase w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">
@@ -236,7 +236,7 @@ export default function NewlySynthesizedProducts() {
                       <div className="flex items-center p-1.5 text-[12px] bg-white group/row hover:bg-[#F8FAFC] transition-colors relative select-text cursor-text">
                         <div className="flex items-center gap-2 text-slate-700 font-bold tracking-wide w-1/2 select-text cursor-text">
                           <FaBalanceScale className="text-[#0B7285] text-[13px] shrink-0" />
-                          <span>Mol. Weight</span>
+                          <span>{t('productsView.molWeight')}</span>
                         </div>
                         <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
                         <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">
@@ -276,7 +276,7 @@ export default function NewlySynthesizedProducts() {
               ))}
             </Swiper>
           ) : (
-            <div className="text-center py-12 text-body">No popular products found.</div>
+            <div className="text-center py-12 text-body">{t('home.newProducts.noPopular')}</div>
           )}
 
           {/* Navigation Arrows */}

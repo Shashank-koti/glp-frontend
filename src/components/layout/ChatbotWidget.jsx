@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   FaRobot,
@@ -42,6 +43,7 @@ const SUGGESTED_QUERIES = [
 ];
 
 export default function ChatbotWidget() {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [sessionId, setSessionId] = useState(getOrCreateSessionId);
   const [messages, setMessages] = useState([INITIAL_MESSAGE]);
@@ -198,7 +200,7 @@ export default function ChatbotWidget() {
                 type="button"
                 onClick={handleResetChat}
                 className="p-2 hover:bg-white/20 rounded-full transition-colors text-white/90 hover:text-white"
-                title="Start New Chat Session"
+                title={t('chatbot.startNewChat')}
                 aria-label="Start New Chat"
               >
                 <FaRedo className="text-xs" />
@@ -207,7 +209,7 @@ export default function ChatbotWidget() {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 className="p-2 hover:bg-white/20 rounded-full transition-colors text-white"
-                title="Close chat"
+                title={t('chatbot.closeChat')}
                 aria-label="Close chat"
               >
                 <FaTimes />
@@ -329,7 +331,7 @@ export default function ChatbotWidget() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1AA3B6] hover:text-[#084553] transition-colors"
                     >
-                      <span>View Full Product Details</span>
+                      <span>{t('chatbot.viewProductDetails')}</span>
                       <FaExternalLinkAlt className="text-[10px]" />
                     </a>
                   </div>
@@ -339,7 +341,7 @@ export default function ChatbotWidget() {
                 {msg.related_products && msg.related_products.length > 0 && (
                   <div className="mt-2.5 w-full bg-white p-3 rounded-xl border border-[#E2EEF1]">
                     <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-2 flex items-center justify-between">
-                      <span>Related Impurities / Standards:</span>
+                      <span>{t('chatbot.relatedImpurities')}</span>
                       <span className="text-[10px] font-normal text-slate-400">
                         Click to ask AI or view
                       </span>
@@ -370,7 +372,7 @@ export default function ChatbotWidget() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="text-slate-400 hover:text-[#1AA3B6] p-1 transition-colors"
-                                title="Open product page"
+                                title={t('chatbot.openProduct')}
                               >
                                 <FaExternalLinkAlt className="text-[10px]" />
                               </a>
@@ -422,7 +424,7 @@ export default function ChatbotWidget() {
                     style={{ animationDelay: '300ms' }}
                   ></div>
                 </div>
-                <span className="text-xs text-slate-500 font-body">Searching GLP database...</span>
+                <span className="text-xs text-slate-500 font-body">{t('chatbot.searchingDatabase')}</span>
               </div>
             )}
             <div ref={messagesEndRef} />
@@ -436,7 +438,7 @@ export default function ChatbotWidget() {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask by product name, CAS, Cat No..."
+                placeholder={t('chatbot.askPlaceholder')}
                 className="flex-1 bg-[#F8FBFC] text-xs sm:text-sm border border-slate-200 rounded-full px-4 py-2.5 focus:outline-none focus:border-[#1AA3B6] focus:ring-1 focus:ring-[#1AA3B6] transition-shadow min-w-0 font-body text-slate-800 placeholder:text-slate-400"
                 disabled={isLoading}
               />
@@ -444,7 +446,7 @@ export default function ChatbotWidget() {
                 type="submit"
                 disabled={!input.trim() || isLoading}
                 className="bg-[#1AA3B6] hover:bg-[#0B7285] text-white p-3 rounded-full transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center shrink-0 shadow-xs"
-                title="Send Message"
+                title={t('chatbot.sendMessage')}
                 aria-label="Send Message"
               >
                 <FaPaperPlane className="text-xs sm:text-sm" />

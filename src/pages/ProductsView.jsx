@@ -488,7 +488,7 @@ export default function ProductsView() {
 
           {/* Breadcrumb */}
           <div className="flex items-center gap-1.5 sm:gap-2 text-[13px] sm:text-[15px] text-slate-700 font-medium mb-3 sm:mb-6 flex-wrap">
-            <Link to="/" className="text-slate-600 hover:text-[#1AA3B6] transition-colors">Home</Link>
+            <Link to="/" className="text-slate-600 hover:text-[#1AA3B6] transition-colors">{t('productsView.breadcrumbHome')}</Link>
             {!isRedundant && (
               <>
                 <FiChevronRight className="text-slate-400 text-[13px] sm:text-[14px] mt-0.5" />
@@ -534,7 +534,7 @@ export default function ProductsView() {
                         onClick={() => setIsDescExpanded(true)}
                         className="inline-flex items-center gap-1 text-[#0B7285] hover:text-[#084553] font-bold text-xs mt-2 transition-colors cursor-pointer"
                       >
-                        <span>See More</span>
+                        <span>{t('productsView.seeMore')}</span>
                         <FiChevronRight className="transition-transform duration-200 rotate-90" />
                       </button>
                     )}
@@ -575,7 +575,7 @@ export default function ProductsView() {
                       onClick={() => setIsDescExpanded(false)}
                       className="inline-flex items-center gap-1 text-[#0B7285] hover:text-[#084553] font-bold text-xs mt-2 transition-colors cursor-pointer"
                     >
-                      <span>See Less</span>
+                      <span>{t('productsView.seeLess')}</span>
                       <FiChevronRight className="transition-transform duration-200 -rotate-90" />
                     </button>
                   </>
@@ -599,7 +599,7 @@ export default function ProductsView() {
                       onClick={() => setIsDescExpanded(true)}
                       className="inline-flex items-center gap-1 text-[#0B7285] hover:text-[#084553] font-bold text-xs mt-2 transition-colors cursor-pointer"
                     >
-                      <span>See More</span>
+                      <span>{t('productsView.seeMore')}</span>
                       <FiChevronRight className="transition-transform duration-200 rotate-90" />
                     </button>
                   </>
@@ -614,7 +614,7 @@ export default function ProductsView() {
                       onClick={() => setIsDescExpanded(false)}
                       className="inline-flex items-center gap-1 text-[#0B7285] hover:text-[#084553] font-bold text-xs mt-2 transition-colors cursor-pointer"
                     >
-                      <span>See Less</span>
+                      <span>{t('productsView.seeLess')}</span>
                       <FiChevronRight className="transition-transform duration-200 -rotate-90" />
                     </button>
                   </>
@@ -635,8 +635,8 @@ export default function ProductsView() {
                     <FiShield size={16} className="stroke-[2.5]" />
                   </div>
                   <div>
-                    <h4 className="text-[13px] sm:text-[14px] font-bold text-[#12344D]">Reliable Quality</h4>
-                    <p className="text-[11.5px] sm:text-[12px] text-slate-700 font-medium mt-0.5">Stringent quality control processes</p>
+                    <h4 className="text-[13px] sm:text-[14px] font-bold text-[#12344D]">{t('productsView.reliableQualityTitle')}</h4>
+                    <p className="text-[11.5px] sm:text-[12px] text-slate-700 font-medium mt-0.5">{t('productsView.reliableQualityDesc')}</p>
                   </div>
                 </div>
 
@@ -648,8 +648,8 @@ export default function ProductsView() {
                     <FaFlask size={16} />
                   </div>
                   <div>
-                    <h4 className="text-[13px] sm:text-[14px] font-bold text-[#12344D]">Analytical Excellence</h4>
-                    <p className="text-[11.5px] sm:text-[12px] text-slate-700 font-medium mt-0.5">Ensuring accurate results</p>
+                    <h4 className="text-[13px] sm:text-[14px] font-bold text-[#12344D]">{t('productsView.analyticalExcellenceTitle')}</h4>
+                    <p className="text-[11.5px] sm:text-[12px] text-slate-700 font-medium mt-0.5">{t('productsView.analyticalExcellenceDesc')}</p>
                   </div>
                 </div>
               </div>
@@ -699,8 +699,8 @@ export default function ProductsView() {
                   <FiShield size={16} className="stroke-[2.5]" />
                 </div>
                 <div>
-                  <h4 className="text-[13px] sm:text-[14px] font-bold text-[#12344D]">Reliable Quality</h4>
-                  <p className="text-[11.5px] sm:text-[12px] text-slate-700 font-medium mt-0.5">Stringent quality control processes</p>
+                  <h4 className="text-[13px] sm:text-[14px] font-bold text-[#12344D]">{t('productsView.reliableQualityTitle')}</h4>
+                  <p className="text-[11.5px] sm:text-[12px] text-slate-700 font-medium mt-0.5">{t('productsView.reliableQualityDesc')}</p>
                 </div>
               </div>
 
@@ -711,8 +711,8 @@ export default function ProductsView() {
                   <FaFlask size={16} />
                 </div>
                 <div>
-                  <h4 className="text-[13px] sm:text-[14px] font-bold text-[#12344D]">Analytical Excellence</h4>
-                  <p className="text-[11.5px] sm:text-[12px] text-slate-700 font-medium mt-0.5">Ensuring accurate results</p>
+                  <h4 className="text-[13px] sm:text-[14px] font-bold text-[#12344D]">{t('productsView.analyticalExcellenceTitle')}</h4>
+                  <p className="text-[11.5px] sm:text-[12px] text-slate-700 font-medium mt-0.5">{t('productsView.analyticalExcellenceDesc')}</p>
                 </div>
               </div>
             </div>
@@ -812,7 +812,7 @@ export default function ProductsView() {
               <div className="w-16 h-16 bg-slate-50 text-slate-400 rounded-full flex items-center justify-center mb-4 border border-slate-100">
                 <FiAlertCircle className="text-3xl" />
               </div>
-              <h3 className="font-bold text-[#084553] mb-1.5 text-xl">No Products Matched</h3>
+              <h3 className="font-bold text-[#084553] mb-1.5 text-xl">{t('productsView.noProductsMatched')}</h3>
               <p className="text-slate-600 text-sm max-w-md mb-5 leading-relaxed">
                 We couldn't find any products matching your current search or active filter criteria.
               </p>
@@ -952,7 +952,7 @@ export default function ProductsView() {
                   ) : (
                     <div className="w-full h-full flex flex-col items-center justify-center bg-slate-50/80 rounded-xl border border-dashed border-slate-200 text-slate-300 p-4">
                       <FaFlask size={36} className="text-slate-300 mb-1" />
-                      <span className="text-[11px] font-semibold text-slate-400">Structure Not Available</span>
+                      <span className="text-[11px] font-semibold text-slate-400">{t('productsView.structureNotAvailable')}</span>
                     </div>
                   )}
                 </div>
@@ -970,7 +970,7 @@ export default function ProductsView() {
                   <div className="flex items-center p-1.5 border-b border-[#EAF2F4] text-[12px] bg-white group/row hover:bg-[#F8FAFC] transition-colors relative select-text cursor-text">
                     <div className="flex items-center gap-2 text-slate-700 font-bold tracking-wide w-1/2 select-text cursor-text">
                       <FiTag className="text-[#0B7285] text-[13px] shrink-0" />
-                      <span>CAT No.</span>
+                      <span>{t('productsView.catNo')}</span>
                     </div>
                     <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
                     <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">{product.specifications?.catalogueNumber || product.catalogueNumber || 'N/A'}</span>
@@ -979,7 +979,7 @@ export default function ProductsView() {
                   <div className="flex items-center p-1.5 border-b border-[#EAF2F4] text-[12px] bg-white group/row hover:bg-[#F8FAFC] transition-colors relative select-text cursor-text">
                     <div className="flex items-center gap-2 text-slate-700 font-bold tracking-wide w-1/2 select-text cursor-text">
                       <FaFlask className="text-[#0B7285] text-[13px] shrink-0" />
-                      <span>CAS Number</span>
+                      <span>{t('productsView.casNumber')}</span>
                     </div>
                     <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
                     <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">{product.specifications?.casNumber || product.casNumber || 'N/A'}</span>
@@ -988,7 +988,7 @@ export default function ProductsView() {
                   <div className="flex items-center p-1.5 border-b border-[#EAF2F4] text-[12px] bg-white group/row hover:bg-[#F8FAFC] transition-colors relative select-text cursor-text">
                     <div className="flex items-center gap-2 text-slate-700 font-bold tracking-wide w-1/2 select-text cursor-text">
                       <FiTag className="text-[#0B7285] text-[13px] shrink-0" />
-                      <span>Mol. Formula</span>
+                      <span>{t('productsView.molFormula')}</span>
                     </div>
                     <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
                     <span className="font-semibold text-heading text-left uppercase w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">{product.specifications?.molecularFormula || product.molecularFormula || 'N/A'}</span>
@@ -997,7 +997,7 @@ export default function ProductsView() {
                   <div className="flex items-center p-1.5 text-[12px] bg-white group/row hover:bg-[#F8FAFC] transition-colors relative select-text cursor-text">
                     <div className="flex items-center gap-2 text-slate-700 font-bold tracking-wide w-1/2 select-text cursor-text">
                       <FaBalanceScale className="text-[#0B7285] text-[13px] shrink-0" />
-                      <span>Mol. Weight</span>
+                      <span>{t('productsView.molWeight')}</span>
                     </div>
                     <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
                     <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">{product.specifications?.molecularWeight || product.molecularWeight || 'N/A'}</span>
@@ -1047,17 +1047,17 @@ export default function ProductsView() {
               </div>
               <div>
                 <h3 className="font-extrabold text-[#084553] text-sm sm:text-base transition-colors flex items-center gap-1.5">
-                  Didn't find your required Impurity / Related Standard?
+                  {t('common.rfqCalloutTitle')}
                 </h3>
                 <p className="text-slate-600 text-xs sm:text-[13.5px] mt-0.5 leading-relaxed">
-                  Send us your Product Name, CAS Number &amp; Structure to <span className="font-semibold text-[#0B7285] underline">info@glppharmastandards.com</span> or submit an RFQ Request. GLP Pharma Standards can synthesize and supply it for you.
+                  {t('common.rfqCalloutDesc')}
                 </p>
               </div>
             </div>
             <div className="shrink-0 w-full md:w-auto">
               <span className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0B7285] group-hover:bg-[#1AA3B6] text-white font-bold text-xs sm:text-sm transition-colors shadow-xs">
                 <FiMail size={15} />
-                Submit Quick Enquiry
+                {t('common.submitRfqBtn')}
               </span>
             </div>
           </div>

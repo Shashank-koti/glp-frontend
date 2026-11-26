@@ -111,9 +111,9 @@ export default function ProductCategoriesView() {
           <div className="max-w-[900px]">
             {/* Breadcrumb */}
             <div className="flex items-center gap-2 text-[15px] text-slate-700 font-medium mb-6 flex-wrap">
-              <Link to="/" className="text-slate-600 hover:text-[#1AA3B6] transition-colors">Home</Link>
+              <Link to="/" className="text-slate-600 hover:text-[#1AA3B6] transition-colors">{t('productCategoriesView.breadcrumbHome')}</Link>
               <FiChevronRight className="text-slate-400 text-[14px] mt-0.5" />
-              <span className="text-slate-700 font-semibold">Our Products</span>
+              <span className="text-slate-700 font-semibold">{t('productCategoriesView.pageTitle')}</span>
               <FiChevronRight className="text-slate-400 text-[14px] mt-0.5" />
               <span className="text-[#1AA3B6] font-semibold">{displayTitle}</span>
             </div>
@@ -147,8 +147,8 @@ export default function ProductCategoriesView() {
                   <FiShield size={20} className="stroke-[2.5]" />
                 </div>
                 <div>
-                  <h4 className="text-[14px] font-bold text-[#12344D]">Trusted Quality</h4>
-                  <p className="text-[12px] text-slate-700 font-medium mt-0.5">Stringent Testing</p>
+                  <h4 className="text-[14px] font-bold text-[#12344D]">{t('productCategoriesView.trustedQualityTitle')}</h4>
+                  <p className="text-[12px] text-slate-700 font-medium mt-0.5">{t('productCategoriesView.trustedQualityDesc')}</p>
                 </div>
               </div>
 
@@ -160,8 +160,8 @@ export default function ProductCategoriesView() {
                   <FiDroplet size={20} className="stroke-[2.5]" />
                 </div>
                 <div>
-                  <h4 className="text-[14px] font-bold text-[#12344D]">Research Grade</h4>
-                  <p className="text-[12px] text-slate-700 font-medium mt-0.5">High Purity Standards</p>
+                  <h4 className="text-[14px] font-bold text-[#12344D]">{t('productCategoriesView.researchGradeTitle')}</h4>
+                  <p className="text-[12px] text-slate-700 font-medium mt-0.5">{t('productCategoriesView.researchGradeDesc')}</p>
                 </div>
               </div>
 
@@ -173,8 +173,8 @@ export default function ProductCategoriesView() {
                   <FiGlobe size={20} className="stroke-[2.5]" />
                 </div>
                 <div>
-                  <h4 className="text-[14px] font-bold text-[#12344D]">Global Compliance</h4>
-                  <p className="text-[12px] text-slate-700 font-medium mt-0.5">ISO, GMP & Regulatory</p>
+                  <h4 className="text-[14px] font-bold text-[#12344D]">{t('productCategoriesView.globalComplianceTitle')}</h4>
+                  <p className="text-[12px] text-slate-700 font-medium mt-0.5">{t('productCategoriesView.globalComplianceDesc')}</p>
                 </div>
               </div>
             </div>
@@ -291,7 +291,7 @@ export default function ProductCategoriesView() {
                     <h3 className="text-[#12344D] text-[16px] font-bold leading-tight mb-0.5 group-hover:text-[#1AA3B6] transition-colors line-clamp-1">
                       {group.heading || group.name}
                     </h3>
-                    <p className="text-slate-600 text-[11px] font-medium">Explore Products</p>
+                    <p className="text-slate-600 text-[11px] font-medium">{t('productCategoriesView.exploreProducts')}</p>
                   </div>
                 </div>
                 <div className="w-7 h-7 rounded-full bg-background flex items-center justify-center text-slate-400 shrink-0 group-hover:bg-[#1AA3B6] group-hover:text-white transition-colors">

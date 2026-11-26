@@ -385,7 +385,7 @@ export default function ProductDetails() {
       <div className="min-h-screen pt-32 pb-24 flex flex-col items-center justify-center bg-[#F8FBFC]">
         <SEO title="Loading Product..." />
         <div className="w-12 h-12 border-4 border-[#1AA3B6]/20 border-t-[#1AA3B6] rounded-full animate-spin mb-4"></div>
-        <p className="text-slate-600 font-semibold text-lg">Loading product details...</p>
+        <p className="text-slate-600 font-semibold text-lg">{t('productDetails.loadingProduct')}</p>
       </div>
     );
   }
@@ -397,7 +397,7 @@ export default function ProductDetails() {
         <div className="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mb-4">
           <FiBox size={32} />
         </div>
-        <h2 className="text-2xl font-bold text-heading mb-2">Product Not Found</h2>
+        <h2 className="text-2xl font-bold text-heading mb-2">{t('productDetails.productNotFound')}</h2>
         <p className="text-slate-500 max-w-md mb-6">
           We couldn't find the product details you were looking for. It may have been moved or removed.
         </p>
@@ -465,13 +465,13 @@ export default function ProductDetails() {
                 setShowImageZoom(true);
               }}
               className="max-w-full w-auto h-auto max-h-[350px] md:max-h-[450px] object-contain mix-blend-multiply drop-shadow-lg cursor-pointer transition-transform duration-300 hover:scale-[1.03]"
-              title="Click to zoom"
+              title={t('productDetails.clickToZoom')}
             />
           ) : (
             <div className="w-full h-[260px] md:h-[340px] flex flex-col items-center justify-center bg-slate-50/70 rounded-2xl border border-dashed border-slate-200 text-slate-400 p-6">
               <FaFlask size={44} className="text-slate-300 mb-2" />
-              <span className="text-xs font-semibold text-slate-500">Chemical Structure Pending</span>
-              <span className="text-[11px] text-slate-400 mt-0.5">Available on request</span>
+              <span className="text-xs font-semibold text-slate-500">{t('productDetails.chemicalStructurePending')}</span>
+              <span className="text-[11px] text-slate-400 mt-0.5">{t('productDetails.availableOnRequest')}</span>
             </div>
           )}
         </div>
@@ -486,7 +486,7 @@ export default function ProductDetails() {
             <span>
               {cartItems.some(item => item.id === product._id) ? <FiCheckCircle size={18} /> : <FiShoppingCart size={18} />}
             </span>
-            <span>{cartItems.some(item => item.id === product._id) ? 'Added to RFQ' : 'Add to RFQ'}</span>
+            <span>{cartItems.some(item => item.id === product._id) ? t('productDetails.addedToRfq') : t('common.addToCart')}</span>
           </button>
           <button
             onClick={() => {
@@ -496,7 +496,7 @@ export default function ProductDetails() {
             }}
             className="flex items-center gap-2 py-2 bg-[#25D366] text-white hover:bg-[#128C7E] border-0 shadow-sm rounded-lg text-[14px] font-bold flex-1 justify-center whitespace-nowrap transition-colors cursor-pointer w-full">
             <span><FiSend size={18} /></span>
-            <span>WhatsApp Enquiry</span>
+            <span>{t('productDetails.whatsAppEnquiry')}</span>
           </button>
         </div>
         <button
@@ -512,7 +512,7 @@ export default function ProductDetails() {
           title={compareItems.some(item => item._id === product._id) ? "Remove from Compare" : "Compare"}
         >
           <LuPanelRightDashed size={16} />
-          <span>{compareItems.some(item => item._id === product._id) ? 'Added to Compare' : 'Compare Product'}</span>
+          <span>{compareItems.some(item => item._id === product._id) ? t('productDetails.addedToCompare') : t('productDetails.addToCompare')}</span>
         </button>
       </div>
     </div>
@@ -526,7 +526,7 @@ export default function ProductDetails() {
       >
         <div className="flex items-center gap-2">
           <FiInfo className="text-[#0B7285]" size={18} />
-          <h3 className="text-[13px] font-bold text-heading uppercase tracking-wider">Product Description</h3>
+          <h3 className="text-[13px] font-bold text-heading uppercase tracking-wider">{t('productDetails.productDescription')}</h3>
         </div>
         <div className={`transform transition-transform duration-300 ${isDescOpen ? 'rotate-90' : ''}`}>
           <FiChevronRight size={18} className="text-slate-400" />
@@ -537,7 +537,7 @@ export default function ProductDetails() {
         <div className="p-4 pt-0">
           <div className="w-full h-px bg-[#F0F6F8] mb-3"></div>
           <p className="text-slate-700 text-[13px] leading-relaxed font-normal">
-            <span className="font-bold text-heading">{product.name} | {product.casNumber}</span> is a premium-grade reference standard synthesized specifically for advanced analytical research, method validation, and quality control. This highly purified compound undergoes rigorous characterization to ensure consistent reliability and accuracy in demanding pharmaceutical requirements. <br /><br />
+            <span className="font-bold text-heading">{product.name} | {product.casNumber}</span> {t('productDetails.defaultDescSuffix')} <br /><br />
 
             GLP Pharma Standards supplies {product.name} | {product.casNumber} with complete analytical / characterization data along with a detailed COA. This product will be supplied in custom pack sizes as per client's requirement. Please contact us for more details.
           </p>
@@ -598,7 +598,7 @@ export default function ProductDetails() {
             <div className="w-full flex flex-col items-center">
               {/* Breadcrumb */}
               <div className="flex justify-center items-center gap-2 text-[15px] text-slate-700 font-medium mb-3 flex-wrap">
-                <Link to="/" className="text-slate-600 hover:text-[#1AA3B6] transition-colors">Home</Link>
+                <Link to="/" className="text-slate-600 hover:text-[#1AA3B6] transition-colors">{t('productDetails.breadcrumbHome')}</Link>
                 <FiChevronRight className="text-slate-400 text-[14px] " />
                 <Link to={`/product-categories-view/${product.category?.slug || 'api-impurities-and-reference-standards'}`} className="text-slate-600 hover:text-[#1AA3B6] transition-colors">{(typeof product.category === 'string' ? product.category : product.category?.categoryName || 'API Impurities').replace('API IMPURITIES & REFERENCE STANDARDS', 'API Impurities & Reference Standards').replace('API IMPURITIES AND REFERENCE STANDARDS', 'API Impurities and Reference Standards').replace('API IMPURITIES', 'API Impurities')}</Link>
                 {product.mainProduct && typeof product.mainProduct === 'object' && (product.mainProduct.heading || product.mainProduct.name) && (
@@ -646,7 +646,7 @@ export default function ProductDetails() {
                   <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1AA3B6] to-[#0B7285] flex items-center justify-center text-white shadow-md">
                     <FiDollarSign size={20} />
                   </div>
-                  <h2 className="text-[19px] font-extrabold text-heading tracking-tight">Pack Sizes & Pricing</h2>
+                  <h2 className="text-[19px] font-extrabold text-heading tracking-tight">{t('productDetails.packSizesPricing')}</h2>
                 </div>
 
                 <div className="flex flex-col gap-2">
@@ -802,7 +802,7 @@ export default function ProductDetails() {
                   className="w-full py-3.5 px-6 rounded-xl font-extrabold text-[15px] text-[#083344] bg-white hover:bg-[#F0FDFE] active:scale-[0.98] transition-all duration-300 shadow-[0_6px_20px_rgba(0,0,0,0.18)] hover:shadow-[0_8px_25px_rgba(255,255,255,0.35)] hover:-translate-y-0.5 flex items-center justify-center gap-2.5 cursor-pointer group/btn"
                 >
                   <FiSend size={16} className="text-[#0B7285] group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
-                  <span>Request a Quote</span>
+                  <span>{t('productDetails.requestForQuote')}</span>
                 </button>
               </div>
             </div>
@@ -857,7 +857,7 @@ export default function ProductDetails() {
                   <div className="w-8 h-8 rounded-xl bg-[#1AA3B6] flex items-center justify-center text-white shadow-sm mb-1">
                     <BsFileEarmarkText size={16} />
                   </div>
-                  <h2 className="font-bold text-heading text-lg">Technical Specifications</h2>
+                  <h2 className="font-bold text-heading text-lg">{t('productDetails.technicalSpecifications')}</h2>
                 </div>
               </div>
 
@@ -978,7 +978,7 @@ export default function ProductDetails() {
             <h2 className="font-extrabold text-heading flex items-center gap-2 text-2xl">
               <FiTag className="text-[#1AA3B6]" /> Related Products
             </h2>
-            <p className="text-body mt-1 font-medium text-sm">Explore related standards from the same parent family.</p>
+            <p className="text-body mt-1 font-medium text-sm">{t('productDetails.relatedStandardsTitle')}</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {relatedProducts.map(rel => (
@@ -1077,7 +1077,7 @@ export default function ProductDetails() {
                     ) : (
                       <div className="w-full h-full flex flex-col items-center justify-center bg-slate-50/80 rounded-xl border border-dashed border-slate-200 text-slate-300 p-4">
                         <FaFlask size={28} className="text-slate-300 mb-1" />
-                        <span className="text-[10px] font-semibold text-slate-400">No Image</span>
+                        <span className="text-[10px] font-semibold text-slate-400">{t('productDetails.noImage')}</span>
                       </div>
                     )}
                   </Link>
@@ -1095,7 +1095,7 @@ export default function ProductDetails() {
                   <div className="flex items-center p-1.5 border-b border-[#EAF2F4] text-[12px] bg-white group/row hover:bg-[#F8FAFC] transition-colors relative select-text cursor-text">
                     <div className="flex items-center gap-2 text-slate-700 font-bold tracking-wide w-1/2 select-text cursor-text">
                       <FiTag className="text-[#0B7285] text-[13px] shrink-0" />
-                      <span>CAT No.</span>
+                      <span>{t('productDetails.catNo')}</span>
                     </div>
                     <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
                     <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">{rel.specifications?.catalogueNumber || rel.catalogueNumber || 'N/A'}</span>
@@ -1104,7 +1104,7 @@ export default function ProductDetails() {
                   <div className="flex items-center p-1.5 border-b border-[#EAF2F4] text-[12px] bg-white group/row hover:bg-[#F8FAFC] transition-colors relative select-text cursor-text">
                     <div className="flex items-center gap-2 text-slate-700 font-bold tracking-wide w-1/2 select-text cursor-text">
                       <FaFlask className="text-[#0B7285] text-[13px] shrink-0" />
-                      <span>CAS Number</span>
+                      <span>{t('productDetails.casNumber')}</span>
                     </div>
                     <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
                     <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">{rel.specifications?.casNumber || rel.casNumber || 'N/A'}</span>
@@ -1113,7 +1113,7 @@ export default function ProductDetails() {
                   <div className="flex items-center p-1.5 border-b border-[#EAF2F4] text-[12px] bg-white group/row hover:bg-[#F8FAFC] transition-colors relative select-text cursor-text">
                     <div className="flex items-center gap-2 text-slate-700 font-bold tracking-wide w-1/2 select-text cursor-text">
                       <FiTag className="text-[#0B7285] text-[13px] shrink-0" />
-                      <span>Mol. Formula</span>
+                      <span>{t('productDetails.molFormula')}</span>
                     </div>
                     <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
                     <span className="font-semibold text-heading text-left uppercase w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">{rel.specifications?.molecularFormula || rel.molecularFormula || 'N/A'}</span>
@@ -1122,7 +1122,7 @@ export default function ProductDetails() {
                   <div className="flex items-center p-1.5 text-[12px] bg-white group/row hover:bg-[#F8FAFC] transition-colors relative select-text cursor-text">
                     <div className="flex items-center gap-2 text-slate-700 font-bold tracking-wide w-1/2 select-text cursor-text">
                       <FaBalanceScale className="text-[#0B7285] text-[13px] shrink-0" />
-                      <span>Mol. Weight</span>
+                      <span>{t('productDetails.molWeight')}</span>
                     </div>
                     <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
                     <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">{rel.specifications?.molecularWeight || rel.molecularWeight || 'N/A'}</span>
@@ -1166,17 +1166,17 @@ export default function ProductDetails() {
                 </div>
                 <div>
                   <h3 className="font-extrabold text-[#084553] text-sm sm:text-base transition-colors flex items-center gap-1.5">
-                    Didn't find your required Impurity / Related Standard?
+                    {t('common.rfqCalloutTitle')}
                   </h3>
                   <p className="text-slate-600 text-xs sm:text-[13.5px] mt-0.5 leading-relaxed">
-                    Send us your Product Name, CAS Number &amp; Structure to <span className="font-semibold text-[#0B7285] underline">info@glppharmastandards.com</span> or submit an RFQ Request. GLP Pharma Standards can synthesize and supply it for you.
+                    {t('common.rfqCalloutDesc')}
                   </p>
                 </div>
               </div>
               <div className="shrink-0 w-full md:w-auto">
                 <span className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0B7285] group-hover:bg-[#1AA3B6] text-white font-bold text-xs sm:text-sm transition-colors shadow-xs">
                   <FiMail size={15} />
-                  Submit Quick Enquiry
+                  {t('common.submitRfqBtn')}
                 </span>
               </div>
             </div>
@@ -1326,7 +1326,7 @@ export default function ProductDetails() {
                   <FiLock size={28} />
                 </div>
 
-                <h3 className="font-extrabold text-heading text-center mb-3 tracking-tight text-2xl">Authentication Required</h3>
+                <h3 className="font-extrabold text-heading text-center mb-3 tracking-tight text-2xl">{t('productDetails.authRequired')}</h3>
                 <p className="text-body text-center mb-8 font-medium">
                   Please log in or create an account to securely download the <span className="font-bold text-heading">{pendingDownload}</span>.
                 </p>
@@ -1386,7 +1386,7 @@ export default function ProductDetails() {
                     <h2 className="text-[#12344D] text-[16px] sm:text-[18px] font-[750]">
                       {quoteFormType === 'checkout' ? 'Checkout Request' : 'Get a Quote / Product Inquiry'}
                     </h2>
-                    <p className="text-slate-700 text-[12px] sm:text-[13px] mt-0.5">Fill in the details below for <span className="font-bold">{product.name}</span>.</p>
+                    <p className="text-slate-700 text-[12px] sm:text-[13px] mt-0.5">{t('productDetails.fillDetailsFor')} <span className="font-bold">{product.name}</span>.</p>
                   </div>
                 </div>
                 <button
@@ -1403,27 +1403,27 @@ export default function ProductDetails() {
                     <label className="block text-[#12344D] text-[12.5px] font-[700] mb-1.5">
                       Full Name <span className="text-[#e04545]">*</span>
                     </label>
-                    <input name="customerName" value={quoteFormData.customerName} onChange={handleQuoteChange} type="text" placeholder="Enter your full name" className="w-full h-[44px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] px-[14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 placeholder:text-[#5B7280]" required />
+                    <input name="customerName" value={quoteFormData.customerName} onChange={handleQuoteChange} type="text" placeholder={t('productDetails.enterFullName')} className="w-full h-[44px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] px-[14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 placeholder:text-[#5B7280]" required />
                   </div>
                   <div>
                     <label className="block text-[#12344D] text-[12.5px] font-[700] mb-1.5">
                       Company / Organization <span className="text-[#e04545]">*</span>
                     </label>
-                    <input name="companyName" value={quoteFormData.companyName} onChange={handleQuoteChange} type="text" placeholder="Enter company name" className="w-full h-[44px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] px-[14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 placeholder:text-[#5B7280]" required />
+                    <input name="companyName" value={quoteFormData.companyName} onChange={handleQuoteChange} type="text" placeholder={t('productDetails.enterCompany')} className="w-full h-[44px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] px-[14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 placeholder:text-[#5B7280]" required />
                   </div>
                   <div>
                     <label className="block text-[#12344D] text-[12.5px] font-[700] mb-1.5">
                       Email Address <span className="text-[#e04545]">*</span>
                     </label>
-                    <input name="email" value={quoteFormData.email} onChange={handleQuoteChange} type="email" placeholder="Enter your email" className="w-full h-[44px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] px-[14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 placeholder:text-[#5B7280]" required />
-                    <p className="text-[11px] text-slate-700 mt-1.5 ml-1">* Must be a valid email address</p>
+                    <input name="email" value={quoteFormData.email} onChange={handleQuoteChange} type="email" placeholder={t('productDetails.enterEmail')} className="w-full h-[44px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] px-[14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 placeholder:text-[#5B7280]" required />
+                    <p className="text-[11px] text-slate-700 mt-1.5 ml-1">{t('productDetails.validEmailNotice')}</p>
                   </div>
                   <div>
                     <label className="block text-[#12344D] text-[12.5px] font-[700] mb-1.5">
                       Phone Number <span className="text-[#e04545]">*</span>
                     </label>
-                    <input name="phone" value={quoteFormData.phone} onChange={handleQuoteChange} type="tel" placeholder="Enter your phone number" className="w-full h-[44px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] px-[14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 placeholder:text-[#5B7280]" required />
-                    <p className="text-[11px] text-slate-700 mt-1.5 ml-1">* Please include country code</p>
+                    <input name="phone" value={quoteFormData.phone} onChange={handleQuoteChange} type="tel" placeholder={t('productDetails.enterPhone')} className="w-full h-[44px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] px-[14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 placeholder:text-[#5B7280]" required />
+                    <p className="text-[11px] text-slate-700 mt-1.5 ml-1">{t('productDetails.countryCodeNotice')}</p>
                   </div>
                   <div className="relative z-50">
                     <label className="block text-[#12344D] text-[12.5px] font-[700] mb-1.5">
@@ -1443,9 +1443,9 @@ export default function ProductDetails() {
                     </label>
                     <div className="relative">
                       <select name="role" value={quoteFormData.role} onChange={handleQuoteChange} className="w-full h-[44px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] px-[14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 appearance-none cursor-pointer">
-                        <option value="" disabled className="text-[#5B7280]">Select your role</option>
-                        <option value="researcher">Researcher</option>
-                        <option value="purchasing">Purchasing Manager</option>
+                        <option value="" disabled className="text-[#5B7280]">{t('productDetails.selectRole')}</option>
+                        <option value="researcher">{t('productDetails.roleResearcher')}</option>
+                        <option value="purchasing">{t('productDetails.rolePurchasing')}</option>
                       </select>
                       <FiChevronDown className="absolute right-[12px] top-1/2 -translate-y-1/2 text-[#5B7280] pointer-events-none" />
                     </div>
@@ -1455,7 +1455,7 @@ export default function ProductDetails() {
                       <label className="block text-[#12344D] text-[12.5px] font-[700] mb-1.5">
                         PO Number / Ref. Number <span className="text-[#e04545]">*</span>
                       </label>
-                      <input name="poNumber" value={quoteFormData.poNumber || ''} onChange={handleQuoteChange} type="text" placeholder="Enter PO Number or Reference Number" className="w-full h-[44px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] px-[14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 placeholder:text-[#5B7280]" required={quoteFormType === 'checkout'} />
+                      <input name="poNumber" value={quoteFormData.poNumber || ''} onChange={handleQuoteChange} type="text" placeholder={t('productDetails.enterPoNumber')} className="w-full h-[44px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] px-[14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 placeholder:text-[#5B7280]" required={quoteFormType === 'checkout'} />
                     </div>
                   )}
                 </div>
@@ -1468,7 +1468,7 @@ export default function ProductDetails() {
                     name="message"
                     value={quoteFormData.message}
                     onChange={handleQuoteChange}
-                    placeholder="Please provide details about your requirement, quantity, intended use, etc."
+                    placeholder={t('productDetails.requirementDetails')}
                     className="w-full min-h-[90px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] p-[12px_14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 placeholder:text-[#5B7280] resize-y"
                     required
                   />

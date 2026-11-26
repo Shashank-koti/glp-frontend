@@ -27,7 +27,7 @@ export default function MissionVision() {
               </div>
               <div>
                 <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#1AA3B6]">
-                  Purpose & Commitment
+                  {t('about.missionVision.purposeCommitment')}
                 </span>
                 <h3 className="text-xl sm:text-2xl font-extrabold text-[#084553] tracking-tight">
                   {t('about.mission.title', 'Our Mission')}
@@ -44,7 +44,7 @@ export default function MissionVision() {
 
             <div className="mt-4 pt-3 border-t border-[#EAF2F4] flex items-center gap-2 text-xs font-bold text-[#084553]">
               <FiShield className="text-[#1AA3B6]" size={15} />
-              <span>Scientific Precision • Complete Transparency • Uncompromising Quality</span>
+              <span>{t('about.missionVision.scientificPrecisionTag')}</span>
             </div>
           </motion.div>
 
@@ -62,7 +62,7 @@ export default function MissionVision() {
               </div>
               <div>
                 <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#084553]">
-                  Long-Term Horizon
+                  {t('about.missionVision.longTermHorizon')}
                 </span>
                 <h3 className="text-xl sm:text-2xl font-extrabold text-[#084553] tracking-tight">
                   {t('about.vision.title', 'Our Vision')}
@@ -79,7 +79,7 @@ export default function MissionVision() {
 
             <div className="mt-4 pt-3 border-t border-[#EAF2F4] flex items-center gap-2 text-xs font-bold text-[#084553]">
               <FiAward className="text-[#1AA3B6]" size={15} />
-              <span>Global Reach • Trusted Partner</span>
+              <span>{t('about.missionVision.globalReachTag')}</span>
             </div>
           </motion.div>
         </div>

@@ -113,10 +113,10 @@ export default function AboutHero() {
           >
             <div className="space-y-2 text-slate-700 text-sm sm:text-[15px] leading-relaxed">
               <p className="font-medium text-slate-800">
-                Established in 2015 and headquartered in Hyderabad, India, <strong>GLP Pharma Standards</strong> is a research-based manufacturer and supplier of high-quality API impurities, pharmaceutical reference standards, analytical reference materials and advanced research compounds for the global pharmaceutical industry.
+                {t('about.heroContent.p1')}
               </p>
               <p>
-                With a strong foundation in synthetic organic chemistry and analytical characterization, GLP Pharma Standards supports API manufacturers, pharmaceutical formulation companies, Contract Research Organizations (CROs), research institutions and analytical laboratories worldwide in impurity profiling, analytical method development, method validation, stability studies and quality control.
+                {t('about.heroContent.p2')}
               </p>
             </div>
           </motion.div>
@@ -134,18 +134,18 @@ export default function AboutHero() {
                 <FiLayers size={16} />
               </div>
               <h2 className="text-base sm:text-lg lg:text-xl font-bold text-[#084553] tracking-tight">
-                Extensive Portfolio of Pharmaceutical Impurities & Reference Standards
+                {t('about.heroContent.portfolioTitle')}
               </h2>
             </div>
             <div className="space-y-2 text-slate-700 text-sm sm:text-[15px] leading-relaxed">
               <p>
-                GLP Pharma Standards specializes in <strong>pharmacopeial and non-pharmacopeial API impurities and pharmaceutical reference standards</strong>, including impurities listed in the United States Pharmacopeia (USP), European Pharmacopoeia (EP), British Pharmacopoeia (BP), Japanese Pharmacopoeia (JP) and Indian Pharmacopoeia (IP).
+                {t('about.heroContent.portfolioP1')}
               </p>
               <p>
-                Our extensive portfolio comprises <strong>20,000+ API Impurities and Reference Standards</strong> and <strong>5,000+ Intermediate Impurities and Analytical-Grade Substances</strong>, covering process-related impurities, degradation impurities, API-related compounds, characterized unknown impurities, pharmaceutical working standards and secondary reference standards.
+                {t('about.heroContent.portfolioP2')}
               </p>
               <p>
-                Our offerings also extend to nitrosamine impurities, stable isotope-labelled compounds, peptides, drug metabolites, complex intermediates and custom-synthesized molecules, addressing diverse pharmaceutical research and analytical requirements.
+                {t('about.heroContent.portfolioP3')}
               </p>
             </div>
           </motion.div>
@@ -163,18 +163,18 @@ export default function AboutHero() {
                 <FiCpu size={16} />
               </div>
               <h2 className="text-base sm:text-lg lg:text-xl font-bold text-[#084553] tracking-tight">
-                Scientific Expertise Beyond Reference Standards
+                {t('about.heroContent.expertiseTitle')}
               </h2>
             </div>
             <div className="space-y-2 text-slate-700 text-sm sm:text-[15px] leading-relaxed">
               <p>
-                At GLP Pharma Standards, we understand that pharmaceutical research often requires more than commercially available reference materials. Complex impurities, challenging molecular structures and unknown degradation products demand specialized scientific expertise and innovative synthetic approaches.
+                {t('about.heroContent.expertiseP1')}
               </p>
               <p>
-                Our capabilities extend to <strong>custom synthesis, complex chiral chemistry, isolation and characterization of unknown impurities, structure elucidation, nitrosamine-related investigations and specialized contract research projects</strong>.
+                {t('about.heroContent.expertiseP2')}
               </p>
               <p>
-                By combining synthetic chemistry expertise with analytical research capabilities, GLP Pharma Standards helps customers investigate challenging compounds and develop practical solutions for their research requirements.
+                {t('about.heroContent.expertiseP3')}
               </p>
             </div>
           </motion.div>
@@ -192,18 +192,18 @@ export default function AboutHero() {
                 <FiShield size={16} />
               </div>
               <h2 className="text-base sm:text-lg lg:text-xl font-bold text-[#084553] tracking-tight">
-                Quality, Analytical Excellence & Documentation
+                {t('about.heroContent.qualityTitle')}
               </h2>
             </div>
             <div className="space-y-2 text-slate-700 text-sm sm:text-[15px] leading-relaxed">
               <p>
-                GLP Pharma Standards is an <strong>ISO 9001:2015 and ISO 17034:2016 certified company</strong>, with a strong emphasis on purity, structural confirmation, analytical characterization and comprehensive documentation.
+                {t('about.heroContent.qualityP1')}
               </p>
               <p>
-                We recognize that reliable analytical results begin with accurately identified and characterized reference materials. Our approach focuses on scientific precision, appropriate quality controls and reliable analytical evidence to support the intended applications of our compounds.
+                {t('about.heroContent.qualityP2')}
               </p>
               <p>
-                Depending on the product and analytical requirements, our materials are supplied with Certificates of Analysis (CoAs) supported by relevant analytical data, including ¹H NMR, FT-IR, HPLC/GC, Mass, Potency by TGA/MC, and additional data like ¹³C NMR, 2D NMR, LC-MS, CHNS, XRD, etc. We also provide detailed <strong>Structure Elucidation Reports (SER)</strong> for selected compounds requiring additional structural confirmation.
+                {t('about.heroContent.qualityP3')}
               </p>
             </div>
           </motion.div>
@@ -221,7 +221,7 @@ export default function AboutHero() {
                 <FaFlask size={14} />
               </div>
               <h3 className="text-sm sm:text-base font-extrabold uppercase tracking-wider text-[#084553]">
-                Our Comprehensive CoA & Analytical Characterization:
+                {t('about.heroContent.coaTitle')}
               </h3>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-2.5">
@@ -250,12 +250,12 @@ export default function AboutHero() {
                 <FiGlobe size={15} />
               </div>
               <h2 className="text-base sm:text-lg lg:text-xl font-extrabold text-[#084553] tracking-tight">
-                Trusted by the Global Pharmaceutical Industry
+                {t('about.heroContent.globalTrustedTitle')}
               </h2>
             </div>
             <div className="space-y-2 text-slate-700 text-sm sm:text-[15px] leading-relaxed">
               <p>
-                With <strong>1,100+ customers across more than 50 countries</strong>, GLP Pharma Standards has established a growing international presence by supplying specialized pharmaceutical impurities, reference standards and research compounds.
+                {t('about.heroContent.globalTrustedP1')}
               </p>
               <p>
                 Our commitment extends beyond product supply. We emphasize responsive technical support, transparent communication, flexible customer-specific solutions and long-term professional relationships.

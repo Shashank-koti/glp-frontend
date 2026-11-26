@@ -21,7 +21,8 @@
     "logout": "Logout",
     "quickEnquiry": "Quick Enquiry",
     "getInTouch": "Get in Touch",
-    "news": "News"
+    "news": "News",
+    "loading": "Loading..."
   },
   "contact": {
     "letsConnect": "Let's Connect",
@@ -66,7 +67,9 @@
     "address": "Plot No:1, Shakti Puram Phase-2, Prashanti Nagar,<br />Industrial Estate(IE), Kukatpally,<br />Hyderabad, Telangana, India, PIN: 500072",
     "allRightsReserved": "GLP Pharma Standards. All rights reserved.",
     "privacyPolicy": "Privacy Policy",
-    "termsOfService": "Terms of Service"
+    "termsOfService": "Terms of Service",
+    "contactUsTitle": "Contact Us",
+    "companyAddress": "Plot No: 1, Shakti Puram Phase-2,\nPrashanti Nagar, Industrial Estate (IE),\nKukatpally, Hyderabad,\nTelangana, India, PIN: 500072"
   },
   "home": {
     "newsInsights": {
@@ -142,7 +145,9 @@
       "title": "Newly Synthesized Products",
       "casNo": "CAS No.",
       "details": "Details",
-      "enquire": "Enquire"
+      "enquire": "Enquire",
+      "noPopular": "No popular products found.",
+      "structurePending": "Structure Pending"
     },
     "companyIntro": {
       "badge": "Welcome to GLP Pharma Standards",
@@ -278,6 +283,31 @@
       "researchDesc": "All products supplied by GLP Pharma Standards are intended exclusively for research, laboratory and analytical applications. They are not intended for human or animal consumption, therapeutic use, clinical administration or any other unauthorized application.",
       "complianceTitle": "Regulated & Controlled Substances Policy",
       "complianceDesc": "GLP Pharma Standards does not manufacture, supply, export or otherwise deal in restricted, narcotic, psychotropic, addictive, prohibited or other regulated chemical substances without the applicable licenses, authorizations and regulatory approvals. All transactions involving regulated substances are subject to applicable laws, licensing requirements and internal compliance review."
+    },
+    "heroContent": {
+      "p1": "Established in 2015 and headquartered in Hyderabad, India, GLP Pharma Standards is a research-based manufacturer and supplier of high-quality API impurities, pharmaceutical reference standards, analytical reference materials and advanced research compounds for the global pharmaceutical industry.",
+      "p2": "With a strong foundation in synthetic organic chemistry and analytical characterization, GLP Pharma Standards supports API manufacturers, pharmaceutical formulation companies, Contract Research Organizations (CROs), research institutions and analytical laboratories worldwide in impurity profiling, analytical method development, method validation, stability studies and quality control.",
+      "portfolioTitle": "Extensive Portfolio of Pharmaceutical Impurities & Reference Standards",
+      "portfolioP1": "GLP Pharma Standards specializes in pharmacopeial and non-pharmacopeial API impurities and pharmaceutical reference standards, including impurities listed in the United States Pharmacopeia (USP), European Pharmacopoeia (EP), British Pharmacopoeia (BP), Japanese Pharmacopoeia (JP) and Indian Pharmacopoeia (IP).",
+      "portfolioP2": "Our extensive portfolio comprises 20,000+ API Impurities and Reference Standards and 5,000+ Intermediate Impurities and Analytical-Grade Substances, covering process-related impurities, degradation impurities, API-related compounds, characterized unknown impurities, pharmaceutical working standards and secondary reference standards.",
+      "portfolioP3": "Our offerings also extend to nitrosamine impurities, stable isotope-labelled compounds, peptides, drug metabolites, complex intermediates and custom-synthesized molecules, addressing diverse pharmaceutical research and analytical requirements.",
+      "expertiseTitle": "Scientific Expertise Beyond Reference Standards",
+      "expertiseP1": "At GLP Pharma Standards, we understand that pharmaceutical research often requires more than commercially available reference materials. Complex impurities, challenging molecular structures and unknown degradation products demand specialized scientific expertise and innovative synthetic approaches.",
+      "expertiseP2": "Our capabilities extend to custom synthesis, complex chiral chemistry, isolation and characterization of unknown impurities, structure elucidation, nitrosamine-related investigations and specialized contract research projects.",
+      "expertiseP3": "By combining synthetic chemistry expertise with analytical research capabilities, GLP Pharma Standards helps customers investigate challenging compounds and develop practical solutions for their research requirements.",
+      "qualityTitle": "Quality, Analytical Excellence & Documentation",
+      "qualityP1": "GLP Pharma Standards is an ISO 9001:2015 and ISO 17034:2016 certified company, with a strong emphasis on purity, structural confirmation, analytical characterization and comprehensive documentation.",
+      "qualityP2": "We recognize that reliable analytical results begin with accurately identified and characterized reference materials. Our approach focuses on scientific precision, appropriate quality controls and reliable analytical evidence to support the intended applications of our compounds.",
+      "qualityP3": "Depending on the product and analytical requirements, our materials are supplied with Certificates of Analysis (CoAs) supported by relevant analytical data, including ¹H NMR, FT-IR, HPLC/GC, Mass, Potency by TGA/MC, and additional data like ¹³C NMR, 2D NMR, LC-MS, CHNS, XRD, etc. We also provide detailed Structure Elucidation Reports (SER) for selected compounds requiring additional structural confirmation.",
+      "coaTitle": "Our Comprehensive CoA & Analytical Characterization:",
+      "globalTrustedTitle": "Trusted by the Global Pharmaceutical Industry",
+      "globalTrustedP1": "With 1,100+ customers across more than 50 countries, GLP Pharma Standards has established a growing international presence by supplying specialized pharmaceutical impurities, reference standards and research compounds."
+    },
+    "missionVision": {
+      "purposeCommitment": "Purpose & Commitment",
+      "longTermHorizon": "Long-Term Horizon",
+      "scientificPrecisionTag": "Scientific Precision • Complete Transparency • Uncompromising Quality",
+      "globalReachTag": "Global Reach • Trusted Partner"
     }
   },
   "services": {
@@ -812,5 +842,105 @@
     "subtitle": "Pick up right where you left off.",
     "added": "Added",
     "addToRfq": "Add to RFQ"
+  },
+  "categories": {
+    "apiImpurities": "API Impurities & Reference Standards",
+    "nitroso": "Nitrosamine Impurities",
+    "peptides": "Peptides",
+    "isotopes": "Isotope Labelled Compounds",
+    "metabolites": "Drug Metabolites",
+    "cro": "CRO Molecules",
+    "phytochemicals": "Phytochemicals",
+    "intermediates": "Pharmaceutical Intermediates",
+    "catalysts": "Catalysts",
+    "fineChemicals": "Fine Chemicals",
+    "agroChemicals": "Agro Chemicals"
+  },
+  "productCategoriesView": {
+    "breadcrumbHome": "Home",
+    "pageTitle": "Our Products",
+    "trustedQualityTitle": "Trusted Quality",
+    "trustedQualityDesc": "Stringent Testing",
+    "researchGradeTitle": "Research Grade",
+    "researchGradeDesc": "High Purity Standards",
+    "globalComplianceTitle": "Global Compliance",
+    "globalComplianceDesc": "ISO, GMP & Regulatory",
+    "parentApisList": "List of Parent API's",
+    "exploreProducts": "Explore Products"
+  },
+  "productsView": {
+    "breadcrumbHome": "Home",
+    "seeMore": "See More",
+    "seeLess": "See Less",
+    "reliableQualityTitle": "Reliable Quality",
+    "reliableQualityDesc": "Stringent quality control processes",
+    "analyticalExcellenceTitle": "Analytical Excellence",
+    "analyticalExcellenceDesc": "Ensuring accurate results",
+    "noProductsMatched": "No Products Matched",
+    "structureNotAvailable": "Structure Not Available",
+    "catNo": "CAT No.",
+    "casNumber": "CAS Number",
+    "molFormula": "Mol. Formula",
+    "molWeight": "Mol. Weight"
+  },
+  "productDetails": {
+    "breadcrumbHome": "Home",
+    "loadingProduct": "Loading product details...",
+    "productNotFound": "Product Not Found",
+    "chemicalStructurePending": "Chemical Structure Pending",
+    "availableOnRequest": "Available on request",
+    "clickToZoom": "Click to zoom",
+    "addedToRfq": "Added to RFQ",
+    "requestForQuote": "Request for Quote",
+    "addedToCompare": "Added to Compare",
+    "addToCompare": "Add to Compare",
+    "whatsAppEnquiry": "WhatsApp Enquiry",
+    "productDescription": "Product Description",
+    "defaultDescSuffix": "is a premium-grade reference standard synthesized specifically for advanced analytical research, method validation, and quality control. This highly purified compound undergoes rigorous characterization to ensure consistent reliability and accuracy in demanding pharmaceutical requirements.",
+    "packSizesPricing": "Pack Sizes & Pricing",
+    "technicalSpecifications": "Technical Specifications",
+    "relatedStandardsTitle": "Explore related standards from the same parent family.",
+    "noImage": "No Image",
+    "catNo": "CAT No.",
+    "casNumber": "CAS Number",
+    "molFormula": "Mol. Formula",
+    "molWeight": "Mol. Weight",
+    "authRequired": "Authentication Required",
+    "fillDetailsFor": "Fill in the details below for",
+    "validEmailNotice": "* Must be a valid email address",
+    "countryCodeNotice": "* Please include country code",
+    "selectRole": "Select your role",
+    "roleResearcher": "Researcher",
+    "rolePurchasing": "Purchasing Manager",
+    "roleQA": "Quality Assurance / QC",
+    "roleRD": "R&D Scientist",
+    "roleOther": "Other",
+    "enterFullName": "Enter your full name",
+    "enterCompany": "Enter company name",
+    "enterEmail": "Enter your email",
+    "enterPhone": "Enter your phone number",
+    "enterPoNumber": "Enter PO Number or Reference Number",
+    "requirementDetails": "Please provide details about your requirement, quantity, intended use, etc."
+  },
+  "chatbot": {
+    "assistantTitle": "GLP AI Assistant",
+    "startNewChat": "Start New Chat Session",
+    "closeChat": "Close chat",
+    "openProduct": "Open product page",
+    "askPlaceholder": "Ask by product name, CAS, Cat No...",
+    "sendMessage": "Send Message",
+    "viewProductDetails": "View Full Product Details",
+    "relatedImpurities": "Related Impurities / Standards:",
+    "searchingDatabase": "Searching GLP database..."
+  },
+  "validation": {
+    "required": "Required",
+    "validEmail": "* Must be a valid email address",
+    "phoneOptional": "Phone / Mobile Number (Optional)",
+    "passwordMin": "* Password must be at least 6 characters long",
+    "agreeTerms": "I agree to the",
+    "termsAndConditions": "Terms & Conditions",
+    "and": "and",
+    "privacyPolicy": "Privacy Policy"
   }
 }

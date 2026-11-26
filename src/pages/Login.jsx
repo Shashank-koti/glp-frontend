@@ -75,7 +75,7 @@ export default function Login() {
               <FiMail className="shrink-0 text-[#5B7280] mx-[11px]" />
               <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder={t('auth.emailPlaceholder') || 'Enter your email'} className="w-full h-full bg-transparent border-0 text-[#12344D] text-[14px] outline-none placeholder:text-[#5B7280] pr-3" required />
             </div>
-            <p className="text-[11px] text-[#5B7280] mt-1.5 ml-1">* Must be a valid email address</p>
+            <p className="text-[11px] text-[#5B7280] mt-1.5 ml-1">{t('validation.validEmail')}</p>
           </div>
 
           <div className="relative mt-[26px]">

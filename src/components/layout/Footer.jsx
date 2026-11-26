@@ -13,20 +13,20 @@ export default function Footer() {
   }
 
   const productCategoriesCol1 = [
-    { name: 'API Impurities & Reference Standards', path: '/product-categories-view/api-impurities-and-reference-standards' },
-    { name: 'Nitrosamine Impurities', path: '/products-view/Nitroso-Impurities' },
-    { name: 'Peptides', path: '/products-view/Peptides' },
-    { name: 'Isotope Labelled Compounds', path: '/products-view/Isotope-Labelled-Compounds' },
-    { name: 'Drug Metabolites', path: '/products-view/Metabolites' },
-    { name: 'CRO Molecules', path: '/products-view/Cro-Molecules' },
+    { key: 'apiImpurities', name: 'API Impurities & Reference Standards', path: '/product-categories-view/api-impurities-and-reference-standards' },
+    { key: 'nitroso', name: 'Nitrosamine Impurities', path: '/products-view/Nitroso-Impurities' },
+    { key: 'peptides', name: 'Peptides', path: '/products-view/Peptides' },
+    { key: 'isotopes', name: 'Isotope Labelled Compounds', path: '/products-view/Isotope-Labelled-Compounds' },
+    { key: 'metabolites', name: 'Drug Metabolites', path: '/products-view/Metabolites' },
+    { key: 'cro', name: 'CRO Molecules', path: '/products-view/Cro-Molecules' },
   ];
 
   const productCategoriesCol2 = [
-    { name: 'Phytochemicals', path: '/products-view/Phytochemicals' },
-    { name: 'Pharmaceutical Intermediates', path: '/products-view/Intermediates' },
-    { name: 'Catalysts', path: '/products-view/Catalysts' },
-    { name: 'Fine Chemicals', path: '/products-view/Fine-Chemicals' },
-    { name: 'Agro Chemicals', path: '/products-view/Agro-Chemicals' },
+    { key: 'phytochemicals', name: 'Phytochemicals', path: '/products-view/Phytochemicals' },
+    { key: 'intermediates', name: 'Pharmaceutical Intermediates', path: '/products-view/Intermediates' },
+    { key: 'catalysts', name: 'Catalysts', path: '/products-view/Catalysts' },
+    { key: 'fineChemicals', name: 'Fine Chemicals', path: '/products-view/Fine-Chemicals' },
+    { key: 'agroChemicals', name: 'Agro Chemicals', path: '/products-view/Agro-Chemicals' },
   ];
 
   return (
@@ -85,7 +85,7 @@ export default function Footer() {
                       to={cat.path}
                       className="text-slate-200 hover:text-[#5CE1E6] hover:translate-x-1 transition-all duration-200 text-[13.5px] font-medium block leading-snug"
                     >
-                      {cat.name}
+                      {t('categories.' + cat.key) || cat.name}
                     </Link>
                   </li>
                 ))}
@@ -97,7 +97,7 @@ export default function Footer() {
                       to={cat.path}
                       className="text-slate-200 hover:text-[#5CE1E6] hover:translate-x-1 transition-all duration-200 text-[13.5px] font-medium block leading-snug"
                     >
-                      {cat.name}
+                      {t('categories.' + cat.key) || cat.name}
                     </Link>
                   </li>
                 ))}
@@ -108,15 +108,15 @@ export default function Footer() {
           {/* Contact Us */}
           <div className="lg:col-span-3">
             <div className="mb-5">
-              <h4 className="text-white font-extrabold tracking-wide text-lg">Contact Us</h4>
+              <h4 className="text-white font-extrabold tracking-wide text-lg">{t('footer.contactUsTitle') || 'Contact Us'}</h4>
             </div>
             <ul className="space-y-4 text-slate-200 font-medium">
               <li className="flex items-start gap-3 group cursor-pointer">
                 <div className="mt-0.5 w-7 h-7 rounded-lg bg-white/10 border border-white/15 shadow-sm flex items-center justify-center text-[#5CE1E6] group-hover:bg-[#1AA3B6] group-hover:text-white transition-all duration-300 shrink-0">
                   <FiMapPin size={13} />
                 </div>
-                <span className="text-[13.5px] sm:text-[14px] leading-relaxed text-slate-200 group-hover:text-white transition-colors break-words">
-                  Plot No: 1, Shakti Puram Phase-2,<br />Prashanti Nagar, Industrial Estate (IE),<br />Kukatpally, Hyderabad,<br />Telangana, India, PIN: 500072
+                <span className="text-[13.5px] sm:text-[14px] leading-relaxed text-slate-200 group-hover:text-white transition-colors break-words whitespace-pre-line">
+                  {t('footer.companyAddress')}
                 </span>
               </li>
               {/* Telephone */}
@@ -190,8 +190,8 @@ export default function Footer() {
         <div className="border-t border-white/10 pt-4 flex flex-col md:flex-row justify-between items-center gap-3 text-xs sm:text-[14.5px] text-slate-300 font-medium text-center md:text-left">
           <p>&copy; {new Date().getFullYear()} GLP Pharma Standards. All Rights Reserved.</p>
           <div className="flex space-x-6">
-            <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
+            <Link to="/privacy-policy" className="hover:text-white transition-colors">{t('footer.privacyPolicy')}</Link>
+            <Link to="/terms" className="hover:text-white transition-colors">{t('footer.termsOfService')}</Link>
           </div>
         </div>
       </div>

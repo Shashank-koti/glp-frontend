@@ -427,7 +427,7 @@ export default function Navbar() {
               {[
                 { name: t('navbar.services') || 'Services', path: '/services' },
                 { name: t('navbar.quickEnquiry') || 'Quick Enquiry', path: '/quick-enquiry' },
-                { name: t('navbar.gallery') || 'Gallery', path: '/gallery' },
+                // { name: t('navbar.gallery') || 'Gallery', path: '/gallery' },
               ].map((item) => (
                 <Link
                   key={item.name}
@@ -702,11 +702,10 @@ export default function Navbar() {
                                 setMobileLangOpen(false);
                                 setIsOpen(false);
                               }}
-                              className={`text-left px-3 py-2 text-xs rounded-lg transition-colors flex items-center justify-between ${
-                                currentLang === lang.code
-                                  ? 'text-white bg-[#084553] font-bold'
-                                  : 'text-heading hover:bg-primary/5 hover:text-primary bg-slate-50'
-                              }`}
+                              className={`text-left px-3 py-2 text-xs rounded-lg transition-colors flex items-center justify-between ${currentLang === lang.code
+                                ? 'text-white bg-[#084553] font-bold'
+                                : 'text-heading hover:bg-primary/5 hover:text-primary bg-slate-50'
+                                }`}
                             >
                               <span>{lang.name}</span>
                               {currentLang === lang.code && <span className="w-1.5 h-1.5 rounded-full bg-primary" />}

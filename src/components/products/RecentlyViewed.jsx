@@ -120,7 +120,7 @@ export default function RecentlyViewed({ currentProductId }) {
                 ) : (
                   <div className="w-full h-full flex flex-col items-center justify-center bg-slate-50/80 rounded-xl border border-dashed border-slate-200 text-slate-300 p-4">
                     <FaFlask size={28} className="text-slate-300 mb-1" />
-                    <span className="text-[10px] font-semibold text-slate-400">Structure Pending</span>
+                    <span className="text-[10px] font-semibold text-slate-400">{t('home.newProducts.structurePending')}</span>
                   </div>
                 )}
               </Link>
@@ -138,7 +138,7 @@ export default function RecentlyViewed({ currentProductId }) {
               {/* row 0 */}
               <div className="flex items-center p-1.5 border-b border-[#EAF2F4] text-[11px] bg-white group/row hover:bg-[#F8FAFC] transition-colors relative select-text cursor-text">
                 <div className="flex items-center gap-2 text-slate-700 font-bold tracking-wide w-1/2 select-text cursor-text">
-                  <span className="truncate">CAT No.</span>
+                  <span className="truncate">{t('productsView.catNo')}</span>
                 </div>
                 <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
                 <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">
@@ -148,7 +148,7 @@ export default function RecentlyViewed({ currentProductId }) {
               {/* row 1 */}
               <div className="flex items-center p-1.5 border-b border-[#EAF2F4] text-[11px] bg-white group/row hover:bg-[#F8FAFC] transition-colors relative select-text cursor-text">
                 <div className="flex items-center gap-2 text-slate-700 font-bold tracking-wide w-1/2 select-text cursor-text">
-                  <span className="truncate">CAS</span>
+                  <span className="truncate">{t('productsView.casNumber')}</span>
                 </div>
                 <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
                 <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">
@@ -158,7 +158,7 @@ export default function RecentlyViewed({ currentProductId }) {
               {/* row 2 */}
               <div className="flex items-center p-1.5 border-b border-[#EAF2F4] text-[11px] bg-white group/row hover:bg-[#F8FAFC] transition-colors relative select-text cursor-text">
                 <div className="flex items-center gap-2 text-slate-700 font-bold tracking-wide w-1/2 select-text cursor-text">
-                  <span className="truncate">Mol. Formula</span>
+                  <span className="truncate">{t('productsView.molFormula')}</span>
                 </div>
                 <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
                 <span className="font-semibold text-heading text-left uppercase w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">
@@ -168,7 +168,7 @@ export default function RecentlyViewed({ currentProductId }) {
               {/* row 3 */}
               <div className="flex items-center p-1.5 text-[11px] bg-white group/row hover:bg-[#F8FAFC] transition-colors relative select-text cursor-text">
                 <div className="flex items-center gap-2 text-slate-700 font-bold tracking-wide w-1/2 select-text cursor-text">
-                  <span className="truncate">Mol. Weight</span>
+                  <span className="truncate">{t('productsView.molWeight')}</span>
                 </div>
                 <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
                 <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">

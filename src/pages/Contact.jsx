@@ -143,7 +143,7 @@ export default function Contact() {
                     className="w-full px-4 py-4 bg-[#F9FAFB] border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-[15px] text-heading placeholder-slate-400"
                     placeholder={t('contact.yourName')}
                   />
-                  {errors.name && <span className="text-red-500 text-[10px] mt-1 block">Required</span>}
+                  {errors.name && <span className="text-red-500 text-[10px] mt-1 block">{t('validation.required')}</span>}
                 </div>
                 <div>
                   <input
@@ -152,8 +152,8 @@ export default function Contact() {
                     className="w-full px-4 py-4 bg-[#F9FAFB] border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-[15px] text-heading placeholder-slate-400"
                     placeholder={t('contact.yourEmail')}
                   />
-                  {errors.email && <span className="text-red-500 text-[10px] mt-1 block">Required</span>}
-                  <span className="text-[11px] text-slate-700 mt-1.5 ml-1 block">* Must be a valid email address</span>
+                  {errors.email && <span className="text-red-500 text-[10px] mt-1 block">{t('validation.required')}</span>}
+                  <span className="text-[11px] text-slate-700 mt-1.5 ml-1 block">{t('validation.validEmail')}</span>
                 </div>
               </div>
 
@@ -170,7 +170,7 @@ export default function Contact() {
                     type="tel"
                     {...register("phone")}
                     className="w-full px-4 py-4 bg-[#F9FAFB] border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-[15px] text-heading placeholder-slate-400"
-                    placeholder="Phone / Mobile Number (Optional)"
+                    placeholder={t('validation.phoneOptional')}
                   />
                 </div>
               </div>
@@ -190,7 +190,7 @@ export default function Contact() {
                   className="w-full px-4 py-4 bg-[#F9FAFB] border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-[15px] text-heading placeholder-slate-400 resize-none"
                   placeholder={t('contact.yourMessage')}
                 />
-                {errors.message && <span className="text-red-500 text-[10px] mt-1 block">Required</span>}
+                {errors.message && <span className="text-red-500 text-[10px] mt-1 block">{t('validation.required')}</span>}
               </div>
 
               <div className="flex items-center gap-2 text-slate-700 text-[11px] mb-5">

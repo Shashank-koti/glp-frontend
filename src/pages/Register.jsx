@@ -173,7 +173,7 @@ export default function Register() {
                 {showPassword ? <FiEyeOff /> : <FiEye />}
               </button>
             </div>
-            <p className="text-[11px] text-slate-700 mt-1.5 ml-1">* Password must be at least 6 characters long</p>
+            <p className="text-[11px] text-slate-700 mt-1.5 ml-1">{t('validation.passwordMin')}</p>
           </div>
 
           <div className="relative mt-[20px]">
@@ -202,7 +202,7 @@ export default function Register() {
           <div className="flex items-center gap-[8px] text-slate-700 text-[13px] leading-[1.35] mt-[20px] mb-[20px]">
             <input type="checkbox" id="terms" className="w-[15px] h-[15px] m-0 cursor-pointer accent-[#1AA3B6]" required />
             <label htmlFor="terms">
-              I agree to the <Link to="/terms" className="text-[#1AA3B6] font-[650] hover:text-[#0B7285] hover:underline">Terms & Conditions</Link> and <Link to="/privacy" className="text-[#1AA3B6] font-[650] hover:text-[#0B7285] hover:underline">Privacy Policy</Link>
+              {t('validation.agreeTerms')} <Link to="/terms" className="text-[#1AA3B6] font-[650] hover:text-[#0B7285] hover:underline">{t('validation.termsAndConditions')}</Link> {t('validation.and')} <Link to="/privacy" className="text-[#1AA3B6] font-[650] hover:text-[#0B7285] hover:underline">{t('validation.privacyPolicy')}</Link>
             </label>
           </div>
 

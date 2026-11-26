@@ -27,7 +27,6 @@ import Wishlist from './pages/Whislist';
 import WhatsAppButton from './components/layout/WhatsAppButton';
 import ChatbotWidget from './components/layout/ChatbotWidget';
 import RecentlyViewedWidget from './components/layout/RecentlyViewedWidget';
-import EventModal from './components/common/EventModal';
 
 function App() {
   return (
@@ -69,7 +68,6 @@ function App() {
               <RecentlyViewedWidget />
               <WhatsAppButton />
               <ChatbotWidget />
-              <EventModal />
             </div>
           </Router>
         </CartProvider>

@@ -91,13 +91,13 @@ export default function GlobalInfrastructure() {
         <div className="text-center max-w-3xl mx-auto mb-7 sm:mb-9">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider mb-2.5">
             <FiAward className="text-sm" />
-            Key Advantages
+            {t('about.whyChoose.badge') || 'Key Advantages'}
           </div>
           <h2 className="font-extrabold text-[#12344D] text-2xl sm:text-3xl md:text-[2rem] tracking-tight mb-2.5">
-            Why Choose <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-[#084553]">GLP Pharma Standards?</span>
+            {t('about.whyChoose.title') || 'Why Choose GLP Pharma Standards?'}
           </h2>
           <p className="text-slate-700 font-medium text-sm sm:text-base leading-relaxed">
-            Our commitment to scientific accuracy, comprehensive analytical characterization and responsive technical support has helped us earn the trust of over 1,100 clients across more than 50 countries.
+            {t('about.whyChoose.desc')}
           </p>
         </div>
 
