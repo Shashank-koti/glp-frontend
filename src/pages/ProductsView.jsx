@@ -1,3 +1,4 @@
+import { translateContent, localizedField } from '../i18n/content';
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link, useParams, useNavigate, useSearchParams } from 'react-router-dom';
@@ -379,16 +380,16 @@ export default function ProductsView() {
   const isRedundant = displaySubCategoryStr.toLowerCase() === displayCategoryName.toLowerCase();
 
   const categoryData = subCategory !== 'search'
-    ? (getCategoryContent(subCategory) || (isRedundant ? getCategoryContent(displayCategoryName) : null))
+    ? (getCategoryContent(subCategory, t) || (isRedundant ? getCategoryContent(displayCategoryName, t) : null))
     : null;
 
   const pageTitle = subCategory === 'search'
-    ? `Search Results for "${searchQueryParam}"`
-    : (categoryData ? `${categoryData.title} | GLP Pharma Standards` : `${displaySubCategoryStr} Impurities & Standards | ${displayCategoryName}`);
+    ? t('productsView.searchResultsFor', { query: searchQueryParam })
+    : (categoryData ? `${categoryData.title} | GLP Pharma Standards` : t('productsView.impuritiesStandards', { group: translateContent(t, displaySubCategoryStr), category: translateContent(t, displayCategoryName) }));
 
   const pageDescription = subCategory === 'search'
-    ? `Search results for pharmaceutical impurity standards matching "${searchQueryParam}" from GLP Pharma Standards.`
-    : (categoryData ? `${categoryData.subtitle}. ${categoryData.paragraphs[0]}` : `Buy high-purity ${displaySubCategoryStr} impurity standards, metabolites, and analytical reference standards under ${displayCategoryName} from GLP Pharma Standards.`);
+    ? t('productsView.searchResultsForPharmaceuticalImpurityStandardsMatching', { query: searchQueryParam })
+    : (categoryData ? `${categoryData.subtitle}. ${categoryData.paragraphs[0]}` : t('productsView.buyHighPurityImpurityStandardsMetabolitesAnd', { group: translateContent(t, displaySubCategoryStr), category: translateContent(t, displayCategoryName) }));
 
   const renderFilterControls = (isFullWidth = false) => (
     <div
@@ -399,7 +400,7 @@ export default function ProductsView() {
       <div className="shrink-0 bg-[#F8FBFC] text-[#084553] px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl flex items-center gap-2 font-bold border border-[#EAF2F4] shadow-xs w-full sm:w-auto justify-center text-[12.5px] sm:text-[13px]">
         <FaFlask className="text-[14px] sm:text-[15px] text-[#1AA3B6]" />
         <span>
-          {filteredProducts.length} {filteredProducts.length === 1 ? 'Product' : 'Products'} Found
+          {t(filteredProducts.length === 1 ? 'productsView.foundOne' : 'productsView.foundMany', { total: filteredProducts.length })}
         </span>
       </div>
 
@@ -422,7 +423,7 @@ export default function ProductsView() {
                 }`}
             >
               <span className="shrink-0">{icon}</span>
-              <span className="whitespace-nowrap">{type}</span>
+              <span className="whitespace-nowrap">{translateContent(t, type)}</span>
             </button>
           );
         })}
@@ -451,7 +452,7 @@ export default function ProductsView() {
                     : 'bg-white hover:bg-[#F8FBFC] text-[#12344D] border border-gray-200 shadow-xs hover:shadow-sm hover:text-[#1AA3B6]'
                     }`}
                 >
-                  <FiGrid size={15} /> All
+                  <FiGrid size={15} /> {t('gallery.tabs.all')}
                 </button>
 
                 <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
@@ -499,23 +500,23 @@ export default function ProductsView() {
                   }
                   className="text-slate-600 hover:text-[#1AA3B6] transition-colors"
                 >
-                  {displayCategoryName}
+                  {translateContent(t, displayCategoryName)}
                 </Link>
               </>
             )}
             <FiChevronRight className="text-slate-400 text-[13px] sm:text-[14px] mt-0.5" />
-            <span className="text-[#1AA3B6] font-semibold">{displaySubCategoryStr}</span>
+            <span className="text-[#1AA3B6] font-semibold">{translateContent(t, displaySubCategoryStr)}</span>
           </div>
 
           {/* Main Heading */}
           <div className="mb-3 sm:mb-4">
             <h1 className="block text-[#084553] text-xl sm:text-2xl md:text-3xl leading-[1.2] tracking-[-0.015em] font-extrabold">
-              {categoryData?.title || displaySubCategoryStr}
+              {categoryData?.title || translateContent(t, displaySubCategoryStr)}
             </h1>
 
             {!isRedundant && !categoryData && (
               <span className="block mt-1 sm:mt-1.5 text-[#12344D] text-sm sm:text-base font-bold">
-                {displayCategoryName}
+                {translateContent(t, displayCategoryName)}
               </span>
             )}
           </div>
@@ -583,9 +584,9 @@ export default function ProductsView() {
               </div>
             ) : (
               (() => {
-                const fallbackParas = (pageMeta?.mainProduct?.content ||
-                  pageMeta?.category?.description ||
-                  `Explore our extensive range of high-quality ${categoryData?.title || displaySubCategoryStr} impurities and reference standards, developed to support accurate analytical testing and pharmaceutical research.`
+                const fallbackParas = (localizedField(t, pageMeta?.mainProduct, 'content') ||
+                  localizedField(t, pageMeta?.category, 'description') ||
+                  t('productsView.exploreOurExtensiveRangeOfHighQuality', { title: categoryData?.title || translateContent(t, displaySubCategoryStr) })
                 ).split(/\n+/).filter(Boolean);
 
                 if (fallbackParas.length <= 1) {
@@ -660,7 +661,7 @@ export default function ProductsView() {
                 <div className="shrink-0 bg-[#F8FBFC] text-[#084553] px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl flex items-center gap-2 font-bold border border-[#EAF2F4] shadow-xs justify-center text-[12.5px] sm:text-[13px]">
                   <FaFlask className="text-[14px] sm:text-[15px] text-[#1AA3B6]" />
                   <span>
-                    {filteredProducts.length} {filteredProducts.length === 1 ? 'Product' : 'Products'} Found
+                    {t(filteredProducts.length === 1 ? 'productsView.foundOne' : 'productsView.foundMany', { total: filteredProducts.length })}
                   </span>
                 </div>
 
@@ -683,7 +684,7 @@ export default function ProductsView() {
                           }`}
                       >
                         <span className="shrink-0">{icon}</span>
-                        <span className="whitespace-nowrap">{type}</span>
+                        <span className="whitespace-nowrap">{translateContent(t, type)}</span>
                       </button>
                     );
                   })}
@@ -754,7 +755,7 @@ export default function ProductsView() {
                           {filter.icon}
                         </div>
                         <span className={`text-[12px] sm:text-[14px] font-extrabold text-left truncate sm:whitespace-normal ${isActive ? 'text-[#084553]' : 'text-slate-600'}`}>
-                          {filter.label}
+                          {translateContent(t, filter.label)}
                         </span>
                       </div>
                       <span className={`shrink-0 text-[11px] sm:text-[12.5px] font-black px-2.5 sm:px-3.5 py-1 rounded-full ${isActive ? 'bg-[#084553] text-white' : 'bg-slate-100 text-slate-500'}`}>
@@ -783,13 +784,13 @@ export default function ProductsView() {
               </div>
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1AA3B6]/10 text-[#0B7285] text-xs font-bold uppercase tracking-wider mb-3">
                 <span className="w-2 h-2 rounded-full bg-[#1AA3B6] animate-pulse"></span>
-                Working on this products category
+                {t('productsView.workingOnThisProductsCategory')}
               </span>
               <h3 className="font-extrabold text-[#084553] text-2xl sm:text-3xl mb-2 tracking-tight">
-                We Are Uploading Our Products
+                {t('products.noProdFound')}
               </h3>
               <p className="text-slate-700 text-sm sm:text-[15px] max-w-lg mb-6 leading-relaxed">
-                Our scientific team is actively cataloguing and uploading high-purity reference standards, impurities, and CoA analytical documentation for this category. In the meantime, custom synthesis, batch documentation, and immediate supply are available upon request.
+                {t('productsView.ourScientificTeamIsActivelyCataloguingAnd')}
               </p>
               <div className="flex flex-wrap gap-3 justify-center">
                 <Link
@@ -797,13 +798,13 @@ export default function ProductsView() {
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1AA3B6] hover:bg-[#0B7285] text-white font-bold text-xs sm:text-sm transition-all shadow-sm hover:shadow"
                 >
                   <FiMail size={16} />
-                  Enquire About This Category
+                  {t('productCategoriesView.enquireAboutThisCategory')}
                 </Link>
                 <Link
                   to="/contact"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#F8FBFC] hover:bg-[#EAF2F4] border border-[#D9E8EC] text-[#084553] font-semibold text-xs sm:text-sm transition-all"
                 >
-                  Contact Technical Team
+                  {t('productCategoriesView.contactTechnicalTeam')}
                 </Link>
               </div>
             </div>
@@ -814,7 +815,7 @@ export default function ProductsView() {
               </div>
               <h3 className="font-bold text-[#084553] mb-1.5 text-xl">{t('productsView.noProductsMatched')}</h3>
               <p className="text-slate-600 text-sm max-w-md mb-5 leading-relaxed">
-                We couldn't find any products matching your current search or active filter criteria.
+                {t('productsView.weCouldnTFindAnyProductsMatching')}
               </p>
               <button
                 onClick={() => {
@@ -824,7 +825,7 @@ export default function ProductsView() {
                 }}
                 className="px-5 py-2.5 rounded-xl bg-[#084553] hover:bg-[#0B7285] text-white text-xs sm:text-sm font-bold transition-all shadow-xs cursor-pointer"
               >
-                Reset Filters
+                {t('productsView.resetFilters')}
               </button>
             </div>
           )
@@ -858,12 +859,12 @@ export default function ProductsView() {
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full border-0 tracking-wide shadow-sm flex items-center gap-1.5 ${badgeClass}`}>
                           <span className={`w-1.5 h-1.5 rounded-full ${dotClass}`}></span>
-                          {product.availability || 'In Stock'}
+                          {translateContent(t, product.availability || 'In Stock')}
                         </span>
                         {product._categoryType === 'isotope' && (
                           <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-800 border border-cyan-200 tracking-wide shadow-2xs flex items-center gap-1">
                             <TbAtom size={11} className="text-cyan-600" />
-                            Isotope
+                            {t('productsView.isotope')}
                           </span>
                         )}
                       </div>
@@ -883,12 +884,12 @@ export default function ProductsView() {
                           ? 'bg-rose-50 text-rose-500 border border-rose-200 shadow-sm'
                           : 'bg-[#E8F4F6] text-[#0B7285] border border-transparent hover:bg-rose-50 hover:text-rose-500'
                           }`}
-                        title={isInWishlist(product._id) ? "Remove from Wishlist" : "Add to Wishlist"}
+                        title={isInWishlist(product._id) ? t('wishlist.removeFromWishlist') : t('common.addToWishlist')}
                       >
                         <FiHeart size={15} className={isInWishlist(product._id) ? "fill-rose-500" : ""} />
                       </button>
                       <span className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-[#0f2333] text-white text-[10px] sm:text-[10.5px] font-semibold py-1.5 px-2.5 rounded-md opacity-0 group-hover/wishlist:opacity-100 transition-all duration-200 pointer-events-none whitespace-nowrap z-50 shadow-md leading-none">
-                        {isInWishlist(product._id) ? 'In Wishlist' : 'Add to Wishlist'}
+                        {isInWishlist(product._id) ? t('wishlist.inWishlist') : t('common.addToWishlist')}
                         <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-[#0f2333] rotate-45"></div>
                       </span>
                     </div>
@@ -904,7 +905,7 @@ export default function ProductsView() {
                           e.preventDefault();
                           e.stopPropagation();
                           const url = `${window.location.origin}/products/${product.slug}`;
-                          const text = `GLP Pharma Product Details:\n\nProduct: ${product.name?.split(';')[0] || 'N/A'}\nCAT No.: ${product.specifications?.catalogueNumber || product.catalogueNumber || 'N/A'}\nCAS No.: ${product.specifications?.casNumber || product.casNumber || 'N/A'}\nMolecular Formula: ${product.specifications?.molecularFormula || product.molecularFormula || 'N/A'}\nMolecular Weight: ${product.specifications?.molecularWeight || product.molecularWeight || 'N/A'}\nCategory: ${(product.category?.categoryName || product.category || 'N/A').replace('API IMPURITIES & REFERENCE STANDARDS', 'API Impurities & Reference Standards')}\nAPI Family: ${product.mainProduct?.heading || product.mainProduct?.name || 'N/A'}\nAvailability: ${product.availability || 'In Stock'}\n\nView Product: ${url}`;
+                          const text = t('productDetails.glpPharmaProductDetailsProductCatNo', { name: product.name?.split(';')[0] || 'N/A', catalogue: product.specifications?.catalogueNumber || product.catalogueNumber || 'N/A', cas: product.specifications?.casNumber || product.casNumber || 'N/A', formula: product.specifications?.molecularFormula || product.molecularFormula || 'N/A', weight: product.specifications?.molecularWeight || product.molecularWeight || 'N/A', category: translateContent(t, (product.category?.categoryName || product.category || 'N/A').replace('API IMPURITIES & REFERENCE STANDARDS', 'API Impurities & Reference Standards')), family: product.mainProduct?.heading || product.mainProduct?.name || 'N/A', availability: translateContent(t, product.availability || 'In Stock'), url });
                           window.open(`https://wa.me/919866074638?text=${encodeURIComponent(text)}`, '_blank');
                         }}
                         className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-lg border border-transparent transition-all duration-300 active:scale-90 hover:scale-110 hover:shadow-md bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white cursor-pointer"
@@ -912,7 +913,7 @@ export default function ProductsView() {
                         <FaWhatsapp size={15} />
                       </button>
                       <span className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-[#0f2333] text-white text-[10px] sm:text-[10.5px] font-semibold py-1.5 px-2.5 rounded-md opacity-0 group-hover/whatsapp:opacity-100 transition-all duration-200 pointer-events-none whitespace-nowrap z-50 shadow-md leading-none">
-                        WhatsApp Enquiry
+                        {t('productDetails.whatsAppEnquiry')}
                         <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-[#0f2333] rotate-45"></div>
                       </span>
                     </div>
@@ -935,7 +936,7 @@ export default function ProductsView() {
                         <LuPanelRightDashed size={15} />
                       </button>
                       <span className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-[#0f2333] text-white text-[10.5px] font-semibold py-1.5 px-2.5 rounded-md opacity-0 group-hover/compare:opacity-100 transition-all duration-200 pointer-events-none whitespace-nowrap z-50 shadow-md leading-none">
-                        {compareItems.some(item => item._id === product._id) ? 'Remove From Compare' : 'Add To Compare'}
+                        {compareItems.some(item => item._id === product._id) ? t('productDetails.removeFromCompare2') : t('productDetails.addToCompare2')}
                         <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-[#0f2333] rotate-45"></div>
                       </span>
                     </div>
@@ -1011,7 +1012,7 @@ export default function ProductsView() {
                     className="flex-1 flex items-center justify-center gap-1.5 border border-[#0B7285] text-[#0B7285] font-bold py-2 rounded-[10px] hover:bg-[#F8FBFC] transition-colors text-[14px]"
                   >
                     <FiInfo className="text-sm" />
-                    More Info
+                    {t('products.moreInfo')}
                   </Link>
                   <button
                     onClick={() => addToCart(product)}
@@ -1020,12 +1021,12 @@ export default function ProductsView() {
                     {cartItems.some(item => item.id === product._id) ? (
                       <>
                         <FiCheck className="text-sm" />
-                        Added to RFQ
+                        {t('wishlist.addedToRfq')}
                       </>
                     ) : (
                       <>
                         <FiShoppingCart className="text-sm" />
-                        Add to RFQ
+                        {t('compare.addToRfq')}
                       </>
                     )}
                   </button>

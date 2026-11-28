@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import AboutHero from '../components/about/AboutHero';
 import MissionVision from '../components/about/MissionVision';
 import CoreValues from '../components/about/CoreValues';
@@ -6,11 +7,12 @@ import CompliancePolicies from '../components/about/CompliancePolicies';
 import SEO from '../components/common/SEO';
 
 export default function About() {
+  const { t } = useTranslation();
   return (
     <div className="min-h-screen bg-white">
       <SEO
-        title="About GLP Pharma Standards - Precision, Purity & Integrity"
-        description="Established in 2015 in Hyderabad, India, GLP Pharma Standards is a research-based manufacturer and supplier of pharmaceutical impurity standards, analytical reference materials and custom synthesis."
+        title={t('about.aboutGlpPharmaStandardsPrecisionPurityIntegrity')}
+        description={t('about.establishedIn2015InHyderabadIndiaGlp')}
         canonical="/about"
       />
       <AboutHero />

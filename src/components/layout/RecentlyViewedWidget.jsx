@@ -47,7 +47,7 @@ export default function RecentlyViewedWidget() {
       <button
         onClick={() => setIsOpen(true)}
         className="fixed bottom-36 right-3.5 sm:bottom-40 sm:right-4 z-50 bg-white text-[#1AA3B6] border border-[#1AA3B6]/20 p-2.5 sm:p-3 rounded-full shadow-[0_4px_14px_0_rgba(26,163,182,0.15)] hover:shadow-[0_6px_20px_rgba(26,163,182,0.3)] hover:-translate-y-1 transition-all duration-300 flex items-center justify-center group"
-        aria-label="Recently Viewed Products"
+        aria-label={t('recentlyViewedWidget.recentlyViewedProducts')}
       >
         <FiEye className="text-[20px] sm:text-[24px]" />
 
@@ -130,7 +130,7 @@ export default function RecentlyViewedWidget() {
                       ? 'bg-rose-50 text-rose-500 border-rose-200 shadow-sm'
                       : 'bg-gray-50 text-gray-400 border-gray-100 hover:bg-rose-50 hover:text-rose-500 hover:border-rose-200'
                       }`}
-                    title={isInWishlist(product._id) ? "Remove from Wishlist" : "Add to Wishlist"}
+                    title={isInWishlist(product._id) ? t('wishlist.removeFromWishlist') : t('common.addToWishlist')}
                   >
                     <FiHeart className={isInWishlist(product._id) ? "fill-rose-500" : ""} />
                   </button>

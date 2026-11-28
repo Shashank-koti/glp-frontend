@@ -1,3 +1,4 @@
+import { translateContent } from '../../i18n/content';
 import { motion } from 'framer-motion';
 import {
   FiTarget,
@@ -180,6 +181,7 @@ export default function ServiceList() {
             const serviceData = {
               ...service,
               title: translatedTitle,
+              actionText: translateContent(t, service.actionText),
               subtitle: translatedSub,
               paragraphs: Array.isArray(translatedParas) && translatedParas.length > 0 ? translatedParas : service.paragraphs
             };

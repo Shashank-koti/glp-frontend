@@ -1,3 +1,4 @@
+import { translateContent } from '../../i18n/content';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -62,7 +63,7 @@ export default function RecentlyViewed({ currentProductId }) {
             <div className="flex justify-between items-start mb-3">
               <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full border-0 tracking-wider uppercase shadow-sm flex items-center gap-1.5 ${(product.availability || 'In Stock').toLowerCase() === 'in stock' ? 'bg-[#1AA3B6] text-white' : 'bg-orange-50 text-orange-600 border border-orange-100'}`}>
                 <span className={`w-1.5 h-1.5 rounded-full ${(product.availability || 'In Stock').toLowerCase() === 'in stock' ? 'bg-white animate-pulse' : 'bg-orange-500'}`}></span>
-                {product.availability || 'In Stock'}
+                {translateContent(t, product.availability || 'In Stock')}
               </span>
               <div className="flex items-center gap-2">
                 <div className="relative group/wishlist">
@@ -76,12 +77,12 @@ export default function RecentlyViewed({ currentProductId }) {
                       ? 'bg-rose-50 text-rose-500 border border-rose-200 shadow-sm'
                       : 'bg-[#E8F4F6] text-[#0B7285] hover:bg-rose-50 hover:text-rose-500'
                       }`}
-                    title={isInWishlist(product._id) ? "Remove from Wishlist" : "Add to Wishlist"}
+                    title={isInWishlist(product._id) ? t('wishlist.removeFromWishlist') : t('common.addToWishlist')}
                   >
                     <FiHeart size={16} className={isInWishlist(product._id) ? "fill-rose-500" : ""} />
                   </button>
                   <span className="absolute -top-8 left-1/2 -translate-x-1/2 bg-[#12344D] text-white text-[10px] font-bold py-1 px-2 rounded opacity-0 group-hover/wishlist:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap z-50 shadow-sm">
-                    {isInWishlist(product._id) ? 'In Wishlist' : 'Add to Wishlist'}
+                    {isInWishlist(product._id) ? t('wishlist.inWishlist') : t('common.addToWishlist')}
                     <div className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-[#12344D] rotate-45"></div>
                   </span>
                 </div>
@@ -92,7 +93,7 @@ export default function RecentlyViewed({ currentProductId }) {
                       e.preventDefault();
                       e.stopPropagation();
                       const url = `${window.location.origin}/products/${product.slug}`;
-                      const text = `GLP Pharma Product Details:\n\nProduct: ${product.name?.split(';')[0] || 'N/A'}\nCAT No.: ${product.specifications?.catalogueNumber || product.catalogueNumber || 'N/A'}\nCAS No.: ${product.specifications?.casNumber || product.casNumber || 'N/A'}\nMolecular Formula: ${product.specifications?.molecularFormula || product.molecularFormula || 'N/A'}\nMolecular Weight: ${product.specifications?.molecularWeight || product.molecularWeight || 'N/A'}\nCategory: ${(product.category?.categoryName || product.category || 'N/A').replace('API IMPURITIES & REFERENCE STANDARDS', 'API Impurities & Reference Standards')}\nAPI Family: ${product.mainProduct?.heading || product.mainProduct?.name || 'N/A'}\nAvailability: ${product.availability || 'In Stock'}\n\nView Product: ${url}`;
+                      const text = t('productDetails.glpPharmaProductDetailsProductCatNo', { name: product.name?.split(';')[0] || 'N/A', catalogue: product.specifications?.catalogueNumber || product.catalogueNumber || 'N/A', cas: product.specifications?.casNumber || product.casNumber || 'N/A', formula: product.specifications?.molecularFormula || product.molecularFormula || 'N/A', weight: product.specifications?.molecularWeight || product.molecularWeight || 'N/A', category: translateContent(t, (product.category?.categoryName || product.category || 'N/A').replace('API IMPURITIES & REFERENCE STANDARDS', 'API Impurities & Reference Standards')), family: product.mainProduct?.heading || product.mainProduct?.name || 'N/A', availability: translateContent(t, product.availability || 'In Stock'), url });
                       window.open(`https://wa.me/919866074638?text=${encodeURIComponent(text)}`, '_blank');
                     }}
                     className="p-1.5 rounded-md transition-all duration-300 active:scale-90 hover:scale-110 hover:shadow-md bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white"
@@ -100,7 +101,7 @@ export default function RecentlyViewed({ currentProductId }) {
                     <FaWhatsapp size={16} />
                   </button>
                   <span className="absolute -top-8 left-1/2 -translate-x-1/2 bg-[#12344D] text-white text-[10px] font-bold py-1 px-2 rounded opacity-0 group-hover/whatsapp:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap z-50 shadow-sm">
-                    WhatsApp Enquiry
+                    {t('productDetails.whatsAppEnquiry')}
                     <div className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-[#12344D] rotate-45"></div>
                   </span>
                 </div>

@@ -1,3 +1,4 @@
+import { translateContent } from '../i18n/content';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -91,7 +92,7 @@ export default function QuickEnquiry() {
       <div className="absolute inset-0 z-0 pointer-events-none">
         <img
           src="/images/enquiryBG.png"
-          alt="Background"
+          alt={t('quickEnquiry.background')}
           className="w-full h-full object-cover object-top opacity-60"
         />
       </div>
@@ -141,7 +142,7 @@ export default function QuickEnquiry() {
             )}
             {submitError && (
               <div className="mb-6 p-4 rounded-lg bg-red-50 border border-red-200 text-red-700 font-medium text-sm">
-                {submitError}
+                {translateContent(t, submitError)}
               </div>
             )}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-10 relative">
@@ -330,7 +331,7 @@ export default function QuickEnquiry() {
                         value={formData.quantity}
                         onChange={handleChange}
                         required
-                        placeholder="Quantity (e.g., 25 mg, 50 mg)"
+                        placeholder={t('quickEnquiry.quantityEG25Mg50Mg')}
                         className="w-full pl-11 pr-4 py-2.5 bg-background/50 border border-border rounded-xl text-body focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#1AA3B6]/10 focus:border-[#1AA3B6] transition-all duration-300 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.05)] hover:border-border text-sm"
                       />
                     </div>

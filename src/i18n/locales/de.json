@@ -22,7 +22,12 @@
     "quickEnquiry": "Schnellanfrage",
     "getInTouch": "Kontakt",
     "news": "Aktuelles",
-    "loading": "Wird geladen..."
+    "loading": "Wird geladen...",
+    "noMatches": "Keine Produkte für „{{query}}“ gefunden",
+    "profile": "Profil",
+    "searchByProductNameCasNoCatalogue": "Search By: Product Name., CAS No., Catalogue Number., IUPAC Name., Mol. Formel.",
+    "getInTouch2": "Get In Touch",
+    "getInTouch3": "Nehmen Sie Kontakt auf"
   },
   "contact": {
     "letsConnect": "Lassen Sie uns vernetzen",
@@ -48,10 +53,14 @@
     "ourLocation": "Unser Standort",
     "phone": "Telefon",
     "email": "E-Mail",
-    "businessHours": "Geschäftszeiten"
+    "businessHours": "Geschäftszeiten",
+    "pharmaceuticalLaboratoryBackground": "Pharmazeutischer Laborhintergrund",
+    "plotNo1ShaktiPuramPhase2": "Inhalt: 1, Shakti Puram Phase-2, Prashanti Nagar, Industrial Estate (IE), Kukatpally, Hyderabad, Telangana, Indien, PIN: 500072",
+    "monSat0930amTo0630pm": "Mo.–Sa. 09:30 bis 18:30 Uhr (IST)",
+    "sundayClosed": "Sonntag: geschlossen"
   },
   "footer": {
-    "desc": "Förderung der globalen Gesundheitsversorgung durch innovative pharmazeutische Lösungen, kompromisslose Qualität und wissenschaftliche Exzellenz.",
+    "desc": "GLP Pharma Standards mit Sitz in Hyderabad, Indien, ist ein spezialisierter Hersteller und Lieferant von hochwertigen API-Verunreinigungen, pharmazeutischen Referenzstandards, Arbeitsstandards, Sekundärstandards und Nitrosamin-Verunreinigungen, die über 1,100 Kunden über 50+ Länder.",
     "quickLinks": "Schnelllinks",
     "aboutUs": "Über uns",
     "careers": "Karriere",
@@ -63,13 +72,17 @@
     "impurities": "Verunreinigungsstandards",
     "catalogue": "Produktkatalog",
     "technicalDocs": "Technische Dokumente",
-    "address": "123 Pharma Innovationspark,<br />Wissenschaftsbezirk, Global City 10001",
+    "disclaimer": "Nur für Forschungs- und Analysezwecke: Alle Produkte sind ausschließlich für Forschungs-, Labor- und analytische Anwendungen bestimmt. Nicht für den menschlichen oder tierischen Verzehr geeignet.",
+    "address": "Plot No.:1, Shakti Puram Phase-2, Prashanti Nagar,<br />Industrial Estate(IE), Kukatpally,<br />Hyderabad, Telangana, Indien, PIN: 500072",
     "allRightsReserved": "GLP Pharma. Alle Rechte vorbehalten.",
     "privacyPolicy": "Datenschutzerklärung",
     "termsOfService": "Nutzungsbedingungen",
     "contactUsTitle": "Kontaktieren Sie uns",
-    "companyAddress": "Grundstück Nr. 1, Shakti Puram Phase-2,\nPrashanti Nagar, Industriegebiet (IE),\nKukatpally, Hyderabad,\nTelangana, Indien, PIN: 500072",
-    "disclaimer": "Nur für Forschungs- und Analysezwecke: Alle Produkte sind ausschließlich für Forschungs-, Labor- und analytische Anwendungen bestimmt. Nicht für den menschlichen oder tierischen Verzehr geeignet."
+    "companyAddress": "Abbildung 1: Shakti Puram Phase-2,\nPrashanti Nagar, Industrial Estate (IE),\nKukatpally, Hyderabad,\nTelangana, Indien, PIN: 500072",
+    "glpPharmaLogo": "GLP Pharma Logo",
+    "note": "NOTE :",
+    "allProductsSuppliedByGlpPharmaStandards": "Alle von GLP Pharma Standards gelieferten Produkte sind ausschließlich für Forschungs-, Labor- und Analyseanwendungen bestimmt. Nicht für den menschlichen oder tierischen Verzehr, therapeutische Verwendung, klinische Verabreichung oder nicht autorisierte Anwendungen.",
+    "glpPharmaStandardsAllRightsReserved": "GLP Pharma Standards. Alle Rechte vorbehalten."
   },
   "home": {
     "newsInsights": {
@@ -129,15 +142,15 @@
       },
       "s2": {
         "title": "Kundenspezifische Synthese",
-        "desc": "Maßgeschneiderte Synthese komplexer Moleküle und Referenzstandards zur Erfüllung Ihrer genauen Spezifikationen."
+        "desc": "Erweiterte stereoselektive Synthese, chirale Auflösung und enantiomere Charakterisierung für strukturell komplexe Moleküle und stereoisomere Verunreinigungen."
       },
       "s3": {
         "title": "Qualitätskontrolle",
-        "desc": "Strenge Testprotokolle, die in jeder Charge absolute Reinheit, Konsistenz und Konformität gewährleisten."
+        "desc": "Wissenschaftliche Isolierung, Identifizierung und strukturelle Charakterisierung unbekannter pharmazeutischer Verunreinigungen unter Verwendung chromatographischer Isolierung, LC-MS/MS und NMR."
       },
       "s4": {
         "title": "Regulatorische Unterstützung",
-        "desc": "Umfassende Dokumentation und Unterstützung bei der Navigation durch komplexe globale regulatorische Landschaften."
+        "desc": "Umfassende Strukturcharakterisierung zur Interpretation von HRMS, 1H NMR, 13C NMR, 2D NMR und FT-IR zur Festlegung endgültiger molekularer Zuordnungen."
       }
     },
     "newProducts": {
@@ -150,10 +163,17 @@
       "structurePending": "Struktur ausstehend"
     },
     "companyIntro": {
+      "badge": "Willkommen bei GLP Pharma Standards",
       "about": "Über GLP Pharma",
+      "title": "Willkommen bei GLP Pharma Standards",
+      "highlight": "Ihre verlässliche Quelle für hochwertige API-Verunreinigungen und pharmazeutische Referenzstandards",
       "pioneering": "Wegweisend für die Zukunft der",
       "pharmaceuticals": "Pharmazie",
-      "desc": "Mit mehr als zwei Jahrzehnten kompromisslosen Engagements für Qualität hat sich GLP Pharma als führender globaler Hersteller etabliert.",
+      "desc": "GLP Pharma Standards mit Sitz in Hyderabad, Indien, ist ein spezialisierter Hersteller und Lieferant von hochwertigen API-Verunreinigungen, pharmazeutischen Referenzstandards, Arbeitsstandards, Sekundärstandards und Nitrosamin-Verunreinigungen.",
+      "p1": "GLP Pharma Standards mit Sitz in Hyderabad, Indien, ist ein spezialisierter Hersteller und Lieferant von hochwertigen API-Verunreinigungen, pharmazeutischen Referenzstandards, Arbeitsstandards und Nitrosamin-Verunreinigungen.",
+      "p2": "Unser umfassendes Portfolio umfasst außerdem Peptide, Arzneimittelmetaboliten, stabil isotopenmarkierte Verbindungen, Katalysatoren, pharmazeutische Zwischenprodukte und kundenspezifisch synthetisierte Moleküle.",
+      "p3": "Wir unterstützen globale Arzneimittelhersteller bei der Bereitstellung sicherer, reinerer und vollständig konformer Produkte mit verlässlichen Verunreinigungsstandards für regulatorische Einreichungen.",
+      "p4": "Bei GLP Pharma Standards zeichnen wir uns durch schnelle Anpassung an veränderte Regularien, Kundenanforderungen und technologische Innovationen aus.",
       "points": [
         "US FDA-zugelassene Einrichtungen",
         "EU-GMP-zertifiziert",
@@ -162,120 +182,49 @@
       ],
       "readOurStory": "Lesen Sie unsere ganze Geschichte",
       "yearsOfExcellence": "Jahre der Exzellenz",
-      "inGlobalPharma": "in der globalen Pharmaindustrie",
-      "badge": "Willkommen bei GLP Pharma Standards",
-      "title": "Willkommen bei GLP Pharma Standards",
-      "highlight": "Ihre verlässliche Quelle für hochwertige API-Verunreinigungen und pharmazeutische Referenzstandards",
-      "p1": "GLP Pharma Standards mit Sitz in Hyderabad, Indien, ist ein spezialisierter Hersteller und Lieferant von hochwertigen API-Verunreinigungen, pharmazeutischen Referenzstandards, Arbeitsstandards und Nitrosamin-Verunreinigungen.",
-      "p2": "Unser umfassendes Portfolio umfasst außerdem Peptide, Arzneimittelmetaboliten, stabil isotopenmarkierte Verbindungen, Katalysatoren, pharmazeutische Zwischenprodukte und kundenspezifisch synthetisierte Moleküle.",
-      "p3": "Wir unterstützen globale Arzneimittelhersteller bei der Bereitstellung sicherer, reinerer und vollständig konformer Produkte mit verlässlichen Verunreinigungsstandards für regulatorische Einreichungen.",
-      "p4": "Bei GLP Pharma Standards zeichnen wir uns durch schnelle Anpassung an veränderte Regularien, Kundenanforderungen und technologische Innovationen aus."
+      "inGlobalPharma": "in der globalen Pharmaindustrie"
     },
     "hero": {
       "slide1": {
-        "label": "Forschungsbasiert. Qualitätsgetrieben.",
-        "title": "Pionierforschung",
-        "highlight": "in Pharma-Standards",
-        "desc": "Wir setzen weltweite Maßstäbe mit unseren hochmodernen Anlagen und zukunftsweisender pharmazeutischer Forschung."
+        "label": "Forschungsbasiert • Qualität getrieben",
+        "title": "Ihre vertrauenswürdige Quelle für",
+        "highlight": "API-Verunreinigungen und pharmazeutische Referenzstandards",
+        "desc": "GLP Pharma Standards mit Sitz in Hyderabad, Indien, ist ein spezialisierter Hersteller und Lieferant von hochwertigen API-Verunreinigungen, pharmazeutischen Referenzstandards, Arbeitsstandards, Sekundärstandards und Nitrosamin-Verunreinigungen."
       },
       "slide2": {
-        "label": "Weltweit Vertraut",
-        "title": "Globale Reichweite &",
-        "highlight": "Unerschütterliches Vertrauen",
-        "desc": "Innovationen weltweit verbinden. Ein zuverlässiger Partner für hochwertige API-Verunreinigungen und Referenzstandards weltweit."
+        "label": "Umfassendes Produktportfolio",
+        "title": "Fortschrittliche Forschungschemikalien und",
+        "highlight": "Spezialisierte Custom Synthesis",
+        "desc": "Unser umfassendes Produktportfolio umfasst auch Peptide, Arzneimittelmetaboliten, stabile isotopenmarkierte Verbindungen, Katalysatoren, pharmazeutische Zwischenprodukte und speziell synthetisierte Moleküle."
       },
       "slide3": {
-        "label": "Kompromisslose Standards",
-        "title": "Absolute Qualität",
-        "highlight": "& Präzision",
-        "desc": "Hergestellt in makellosen Umgebungen, um höchste Reinheit und die Einhaltung globaler regulatorischer Standards zu gewährleisten."
+        "label": "Globale regulatorische Compliance",
+        "title": "Bereitstellung von hoher Qualität &",
+        "highlight": "Vollständig konforme Verunreinigungsstandards",
+        "desc": "Wir unterstützen globale Arzneimittelhersteller bei der Veröffentlichung sicherer, reinerer und vollständig konformer Produkte mit Verunreinigungsstandards, denen sie bei behördlichen Einreichungen vertrauen können, was der Welt helfen wird, gesünder zu werden."
       },
       "exploreProducts": "Produkte Entdecken",
       "getInTouch": "Kontakt Aufnehmen",
-      "feature1": "10+ Jahre",
-      "feature1Sub": "Expertise",
-      "feature2": "Große Auswahl an",
-      "feature2Sub": "Qualitätsprodukten",
-      "feature3": "Vollständige Analytische",
-      "feature3Sub": "Unterstützung",
+      "feature1": "20,000+ Normen",
+      "feature1Sub": "Ready Stock für den Versand",
+      "feature2": "1,100+ Kunden",
+      "feature2Sub": "Quer 50+ Länder",
+      "feature3": "11+ Jahre",
+      "feature3Sub": "Syntheseerfahrung",
       "certified": "ZERTIFIZIERT"
-    }
+    },
+    "pharmaceuticalImpurityStandardsApiImpurities": "Pharmazeutische Verunreinigungsnormen und API-Verunreinigungen",
+    "glpPharmaStandardsIsAPremierManufacturer": "GLP Pharma Standards ist ein führender Hersteller und globaler Anbieter von hochreinen pharmazeutischen Verunreinigungsstandards, API-Verunreinigungen, Arzneimittelmetaboliten und kundenspezifischen Synthesemolekülen."
   },
   "about": {
-    "infra": {
-      "title": "Globale Infrastruktur",
-      "worldClass": "Weltklasse",
-      "manufacturing": "Fertigungsindustrie",
-      "desc": "Unsere hochmodernen Produktionsstätten sind so konzipiert, dass sie die cGMP-Standards erfüllen und übertreffen. Ausgestattet mit vollautomatischen Steuerungssystemen und hochentwickelten Containment-Technologien handhaben wir komplexe chemische Synthesen mit absoluter Präzision und Sicherheit.",
-      "p1": "Zero-Discharge-Umweltkapazitäten",
-      "p2": "Reinräume der Klasse 100.000 für die endgültige API-Verarbeitung",
-      "p3": "Spezielle hochwirksame API (HPAPI)-Blöcke",
-      "p4": "Kontinuierliche Überwachung und DCS-Automatisierung",
-      "s1": "Fortgeschrittene Einrichtungen",
-      "s2": "Entwickelte Produkte",
-      "s3": "Belieferte Länder",
-      "s4": "Experten Wissenschaftler",
-      "p5": "Expertise bei komplexen Molekülen, Isolierung von Verunreinigungen und Strukturaufklärung.",
-      "p6": "Schneller und reaktionsschneller technischer Support für die pharmazeutische F&E.",
-      "p7": "Belieferung von Kunden in über 50 Ländern mit Exportqualitätsverbindungen."
-    },
-    "values": {
-      "title": "Unsere Grundwerte",
-      "desc": "Die Prinzipien, die unsere Forschung leiten, unsere Herstellung bestimmen und unsere Kultur prägen.",
-      "v1Title": "Präzision",
-      "v1Desc": "Wissenschaftliche Genauigkeit und Exaktheit in jedem Molekül, das wir synthetisieren, und jedem Prozess, den wir entwerfen.",
-      "v2Title": "Qualität",
-      "v2Desc": "Kompromisslose Standards, die die globalen regulatorischen Anforderungen konsequent übertreffen.",
-      "v3Title": "Globale Reichweite",
-      "v3Desc": "Abbau geografischer Barrieren, um wichtige Medikamente weltweit zugänglich zu machen.",
-      "v4Title": "Patient Zuerst",
-      "v4Desc": "Jede strategische Entscheidung wird durch die letztendliche Auswirkung auf das Leben und die Gesundheitsergebnisse der Patienten getrieben."
-    },
-    "legacy": {
-      "years": "20+",
-      "yearsText": "Jahre wissenschaftlicher Exzellenz",
-      "title1": "Ein Erbe, aufgebaut auf",
-      "title2": "kompromissloser Qualität",
-      "p1": "Seit unserer Gründung wird GLP Pharma von einer einzigen Mission angetrieben: die globalen Gesundheitsergebnisse durch die Kraft fortschrittlicher pharmazeutischer Chemie zu verbessern.",
-      "p2": "Wir stellen nicht nur Inhaltsstoffe her; wir entwickeln Lösungen. Unsere hochmodernen Einrichtungen und brillanten wissenschaftlichen Köpfe arbeiten in Synergie, um komplexe synthetische Herausforderungen zu lösen und sicherzustellen, dass jedes Molekül, das wir produzieren, den strengsten globalen Standards entspricht.",
-      "certTitle": "ISO- & GMP-zertifiziert",
-      "certSub": "Erfüllung globaler regulatorischer Standards",
-      "p3": "Abhängig von den Produkt- und Analyseanforderungen liefert GLP Pharma Standards seine Standards mit Analysenzertifikat (CoA) und relevanten Daten wie HPLC, GC, LC-MS/MS, 1H-NMR, 13C-NMR, FT-IR, CHNS, TGA und XRD. Für ausgewählte Verbindungen werden detaillierte Strukturaufklärungsberichte (SER) bereitgestellt.",
-      "p4": "Unser Engagement für wissenschaftliche Genauigkeit, umfassende analytische Charakterisierung und reaktionsschnellen Support hat uns geholfen, über 1.100 Kunden in mehr als 50 Ländern zu betreuen."
-    },
     "hero": {
       "title": "Ein Erbe, das auf kompromissloser Qualität aufbaut",
-      "desc": "Wir sind ein forschungsorientierter, weltweit führender Anbieter, der sich der Entwicklung, Herstellung und Lieferung hochwertiger pharmazeutischer Wirkstoffe an Gesundheitsdienstleister weltweit verschrieben hat.",
+      "desc": "GLP Pharma Standards wurde 2015 gegründet und hat seinen Hauptsitz in Hyderabad, Indien, und ist ein forschungsbasierter Hersteller und Lieferant von pharmazeutischen Verunreinigungsstandards, analytischen Referenzmaterialien und fortschrittlichen Forschungsverbindungen für die globale Pharmaindustrie.",
+      "established": "Gegründet 2015 • Hyderabad, Indien",
       "card1Val": "50+",
       "card1Text": "Länder, die unsere hochwertigen APIs weltweit nutzen.",
       "card2Val": "99.9%",
-      "card2Text": "Reinheitsgrad in unserem gesamten Katalog von Verunreinigungsstandards.",
-      "established": "Gegründet 2015 • Hyderabad, Indien"
-    },
-    "heroContent": {
-      "p1": "GLP Pharma Standards wurde 2015 mit Hauptsitz in Hyderabad, Indien, gegründet und ist ein forschungsbasierter Hersteller und Lieferant von hochwertigen API-Verunreinigungen, pharmazeutischen Referenzstandards, analytischen Referenzmaterialien und fortschrittlichen Forschungsverbindungen für die globale Pharmaindustrie.",
-      "p2": "Mit einem starken Fundament in der synthetischen organischen Chemie und analytischen Charakterisierung unterstützt GLP Pharma Standards API-Hersteller, Formulierungskonzerne, Auftragsforschungsinstitute (CROs), Forschungseinrichtungen und Prüflabore weltweit bei der Verunreinigungsprofilierung, Methodenentwicklung, Validierung, Stabilitätsprüfungen und Qualitätskontrolle.",
-      "portfolioTitle": "Umfassendes Portfolio an pharmazeutischen Verunreinigungen & Referenzstandards",
-      "portfolioP1": "GLP Pharma Standards ist spezialisiert auf pharmakopöische und nicht-pharmakopöische API-Verunreinigungen und Referenzstandards gemäß USP, EP, BP, JP und IP.",
-      "portfolioP2": "Unser umfangreiches Portfolio umfasst über 20.000 API-Verunreinigungen & Referenzstandards sowie über 5.000 Zwischenprodukt-Verunreinigungen, einschließlich prozessbedingter Verunreinigungen, Abbauprodukte und Arbeitsstandards.",
-      "portfolioP3": "Unser Angebot umfasst außerdem Nitrosamin-Verunreinigungen, stabil isotopenmarkierte Verbindungen, Peptide, Metaboliten und kundenspezifische Synthesen.",
-      "expertiseTitle": "Wissenschaftliche Expertise über Referenzstandards hinaus",
-      "expertiseP1": "Bei GLP Pharma Standards wissen wir, dass pharmazeutische Forschung oft mehr erfordert als handelsübliche Referenzmaterialien. Komplexe Moleküle erfordern spezialisierte Synthesekompetenz.",
-      "expertiseP2": "Unsere Fähigkeiten umfassen kundenspezifische Synthese, chirale Chemie, Isolierung und Strukturaufklärung unbekannter Verunreinigungen sowie Nitrosamin-Untersuchungen.",
-      "expertiseP3": "Durch die Kombination von Synthesechemie und Analytik unterstützt GLP Pharma Standards Kunden bei anspruchsvollen Verbindungen und praxisnahen Lösungen.",
-      "qualityTitle": "Qualität, analytische Exzellenz & Dokumentation",
-      "qualityP1": "GLP Pharma Standards ist ein nach ISO 9001:2015 und ISO 17034:2016 zertifiziertes Unternehmen mit klarem Fokus auf Reinheit, Strukturaufklärung und Dokumentation.",
-      "qualityP2": "Zuverlässige Analysenergebnisse beginnen mit exakt charakterisierten Referenzmaterialien. Unser Ansatz basiert auf wissenschaftlicher Präzision und strengen Qualitätskontrollen.",
-      "qualityP3": "Unsere Materialien werden mit vollständigen Analysenzertifikaten (CoA) geliefert, gestützt durch 1H-NMR, FT-IR, HPLC/GC, Massenspektrometrie, TGA und bei Bedarf Strukturaufklärungsberichte (SER).",
-      "coaTitle": "Unsere umfassende CoA- und analytische Charakterisierung:",
-      "globalTrustedTitle": "Weltweites Vertrauen der pharmazeutischen Industrie",
-      "globalTrustedP1": "Mit über 1.100 Kunden in mehr als 50 Ländern hat GLP Pharma Standards eine starke internationale Präsenz aufgebaut."
-    },
-    "missionVision": {
-      "purposeCommitment": "Zweck & Verpflichtung",
-      "longTermHorizon": "Langfristige Vision",
-      "scientificPrecisionTag": "Wissenschaftliche Präzision • Vollständige Transparenz • Höchste Qualität",
-      "globalReachTag": "Globale Reichweite • Zuverlässiger Partner"
+      "card2Text": "Reinheitsgrad in unserem gesamten Katalog von Verunreinigungsstandards."
     },
     "mission": {
       "title": "Unsere Mission",
@@ -285,6 +234,30 @@
       "title": "Unsere Vision",
       "desc": "Durch kontinuierliche Innovation, technische Kompetenz und kundenorientierten Service weltweit der bevorzugte Partner für pharmazeutische Verunreinigungsstandards, fortschrittliche Forschungsverbindungen und spezialisierte chemische Synthesen zu werden."
     },
+    "values": {
+      "title": "Unsere Grundwerte",
+      "desc": "Bei GLP Pharma Standards erkennen wir an, dass zuverlässige Analyseergebnisse mit der Qualität und Identität der verwendeten Referenzmaterialien beginnen. Wir legen daher Wert auf Reinheit, strukturelle Bestätigung, analytische Charakterisierung und transparente Dokumentation.",
+      "v1Title": "Präzision",
+      "v1Desc": "Wissenschaftliche Genauigkeit und Exaktheit in jedem Molekül, das wir synthetisieren, und jedem Prozess, den wir entwerfen.",
+      "v2Title": "Qualität",
+      "v2Desc": "Purity Streben nach hochreinen Forschungsmaterialien, die für die von unseren Kunden beabsichtigten F & E- und Analyseanwendungen geeignet sind",
+      "v3Title": "Globale Reichweite",
+      "v3Desc": "Aufbau eines dauerhaften Kundenvertrauens durch transparente Kommunikation, verantwortungsvolle Geschäftspraktiken und zuverlässigen technischen Support.",
+      "v4Title": "Patient Zuerst",
+      "v4Desc": "Jede strategische Entscheidung wird durch die letztendliche Auswirkung auf das Leben und die Gesundheitsergebnisse der Patienten getrieben."
+    },
+    "legacy": {
+      "years": "2015",
+      "yearsText": "Gegründet in Hyderabad, Indien",
+      "title1": "Präzision, Reinheit und",
+      "title2": "Wissenschaftliche Exzellenz",
+      "p1": "Wir unterstützen pharmazeutische API-Hersteller, Formulierungsunternehmen, Vertragsforschungsorganisationen (CROs), Forschungseinrichtungen und analytische Prüflabors mit hochreinen Verbindungen und wissenschaftlich charakterisierten Materialien, die für die pharmazeutische Forschung, das Verunreinigungsprofiling, die Entwicklung analytischer Methoden, die Methodenvalidierung und die Qualitätskontrolle unerlässlich sind.",
+      "p2": "Unser umfangreiches Produktportfolio umfasst 20,000+ API Verunreinigungen und Referenzstandards, zusammen mit 5,000+ Zwischenverunreinigungen und analytisch reine Stoffe. Unsere Fähigkeiten erstrecken sich auf Nitrosamin-Verunreinigungen, pharmazeutische Arbeitsstandards, Sekundärstandards, isotopenmarkierte Verbindungen, Peptide, Metaboliten, komplexe Zwischenprodukte und speziell synthetisierte Moleküle.",
+      "p3": "Abhängig von den Produkt- und Analyseanforderungen liefert GLP Pharma Standards seine Verunreinigungsstandards und Referenzverbindungen mit Analysezertifikat (CoA) und relevanten Analysedaten, einschließlich HPLC, GC, LC-MS/MS oder Massenspektrometrie, 1H NMR, 13C NMR, FT-IR, CHNS, Feuchtigkeitsanalyse, TGA und XRD. Detaillierte Strukturaufklärungsberichte (SER) können auch für Verbindungen bereitgestellt werden, die eine zusätzliche strukturelle Bestätigung benötigen.",
+      "p4": "Unser Engagement für wissenschaftliche Genauigkeit, umfassende analytische Charakterisierung und reaktionsschnelle technische Unterstützung hat uns geholfen, 1,100 Kunden in mehr als 50 Ländern. Wir bauen weiterhin langfristige Beziehungen durch technische Kompetenz, zuverlässigen Service und ein Engagement für wissenschaftliche Exzellenz auf.",
+      "certTitle": "1,100+ Globale Kunden",
+      "certSub": "Servieren von über 50 Ländern mit Verbindungen in Exportqualität"
+    },
     "whyChoose": {
       "badge": "Wesentliche Vorteile",
       "title": "Warum GLP Pharma Standards?",
@@ -292,13 +265,30 @@
       "desc": "Unser Bekenntnis zu wissenschaftlicher Präzision, vollständiger analytischer Dokumentation und reaktionsschnellem technischem Support überzeugt Kunden weltweit.",
       "points": [
         "Über 11 Jahre Erfahrung in der Synthese und Bereitstellung von Verunreinigungsstandards",
-        "Umfassendes Portfolio von 20.000+ API-Verunreinigungen und Referenzstandards ab Lager lieferbar",
+        "Umfangreiches Portfolio von 20K+ API-Verunreinigungen und pharmazeutischen Referenzstandards im Bereitschaftslager für den sofortigen Versand verfügbar",
         "Spezialisierte Expertise bei Nitrosamin-Verunreinigungen und Auftragssynthesen",
         "Umfassende analytische Charakterisierung und Dokumentation (CoA, SER, NMR, MS/MS)",
         "Kompetenz bei komplexen chiralen Molekülen, Verunreinigungsisolierung und Strukturaufklärung",
-        "Schneller und zuverlässiger Support durch erfahrene Wissenschaftler",
+        "Sofortige und reaktionsschnelle Unterstützung durch unser erfahrenes technisches Team für alle Anfragen von Kunden",
         "Belieferung von Kunden in über 50 Ländern mit Exportqualitätsstandards"
       ]
+    },
+    "infra": {
+      "title": "Globale Infrastruktur",
+      "worldClass": "Weltklasse",
+      "manufacturing": "Fertigungsindustrie",
+      "desc": "Unsere hochmodernen Produktionsstätten sind so konzipiert, dass sie die cGMP-Standards erfüllen und übertreffen. Ausgestattet mit vollautomatischen Steuerungssystemen und hochentwickelten Containment-Technologien handhaben wir komplexe chemische Synthesen mit absoluter Präzision und Sicherheit.",
+      "p1": "Zero-Discharge-Umweltkapazitäten",
+      "p2": "Reinräume der Klasse 100.000 für die endgültige API-Verarbeitung",
+      "p3": "Spezielle hochwirksame API (HPAPI)-Blöcke",
+      "p4": "Kontinuierliche Überwachung und DCS-Automatisierung",
+      "p5": "Expertise bei komplexen Molekülen, Isolierung von Verunreinigungen und Strukturaufklärung.",
+      "p6": "Schneller und reaktionsschneller technischer Support für die pharmazeutische F&E.",
+      "p7": "Belieferung von Kunden in über 50 Ländern mit Exportqualitätsverbindungen.",
+      "s1": "Fortgeschrittene Einrichtungen",
+      "s2": "Entwickelte Produkte",
+      "s3": "Belieferte Länder",
+      "s4": "Experten Wissenschaftler"
     },
     "policies": {
       "badge": "Compliance & Vorschriften",
@@ -307,12 +297,69 @@
       "researchTitle": "Nur für Forschungs- und Analysezwecke",
       "researchDesc": "Alle von GLP Pharma Standards gelieferten Produkte sind ausschließlich für Forschungs-, Labor- und analytische Zwecke bestimmt. Nicht für therapeutische Anwendungen oder den menschlichen Verzehr zugelassen.",
       "complianceTitle": "Richtlinie für kontrollierte Substanzen",
-      "complianceDesc": "Wir halten alle geltenden Vorschriften zu regulierten chemischen Grundstoffen strikt ein.",
-      "ipTitle": "Achtung des geistigen Eigentums",
-      "ipDesc": "GLP Pharma Standards respektiert die Rechte Dritter und agiert im gesetzlichen Rahmen für Forschungszwecke.",
-      "disclaimerTitle": "Haftungsausschluss",
-      "disclaimerDesc": "Die Materialien werden unter der Voraussetzung bereitgestellt, dass der Käufer die Verantwortung für die ordnungsgemäße Handhabung gemäß den gesetzlichen Bestimmungen übernimmt."
-    }
+      "complianceDesc": "GLP Pharma Standards produziert, liefert, exportiert oder handelt nicht anderweitig mit eingeschränkten, narkotischen, psychotropen, süchtig machenden, verbotenen oder anderen regulierten chemischen Substanzen ohne die geltenden Lizenzen, Genehmigungen und behördlichen Genehmigungen. Alle Transaktionen mit regulierten Stoffen unterliegen den geltenden Gesetzen, Lizenzanforderungen und internen Compliance-Überprüfungen."
+    },
+    "heroContent": {
+      "p1": "GLP Pharma Standards wurde 2015 mit Hauptsitz in Hyderabad, Indien, gegründet und ist ein forschungsbasierter Hersteller und Lieferant von hochwertigen API-Verunreinigungen, pharmazeutischen Referenzstandards, analytischen Referenzmaterialien und fortschrittlichen Forschungsverbindungen für die globale Pharmaindustrie.",
+      "p2": "Mit einem starken Fundament in der synthetischen organischen Chemie und analytischen Charakterisierung unterstützt GLP Pharma Standards API-Hersteller, Formulierungskonzerne, Auftragsforschungsinstitute (CROs), Forschungseinrichtungen und Prüflabore weltweit bei der Verunreinigungsprofilierung, Methodenentwicklung, Validierung, Stabilitätsprüfungen und Qualitätskontrolle.",
+      "portfolioTitle": "Umfassendes Portfolio an pharmazeutischen Verunreinigungen & Referenzstandards",
+      "portfolioP1": "GLP Pharma Standards ist spezialisiert auf pharmakopöielle und nicht-pharmakopöielle API-Verunreinigungen und pharmazeutische Referenzstandards, einschließlich Verunreinigungen, die in den Vereinigten Staaten Pharmacopeia (USP), European Pharmacopoeia (EP), British Pharmacopoeia (BP), Japanese Pharmacopoeia (JP) und Indian Pharmacopoeia (IP) aufgeführt sind.",
+      "portfolioP2": "Unser umfangreiches Portfolio umfasst 20,000+ API Verunreinigungen und Referenzstandards und 5,000+ Zwischenverunreinigungen und analytische Stoffe, einschließlich prozessbezogener Verunreinigungen, Abbauverunreinigungen, API-bezogener Verbindungen, charakterisierter unbekannter Verunreinigungen, pharmazeutischer Arbeitsstandards und sekundärer Referenzstandards.",
+      "portfolioP3": "Unser Angebot erstreckt sich auch auf Nitrosamin-Verunreinigungen, stabile isotopenmarkierte Verbindungen, Peptide, Arzneimittelmetaboliten, komplexe Zwischenprodukte und speziell synthetisierte Moleküle, die verschiedene pharmazeutische Forschungs- und Analyseanforderungen erfüllen.",
+      "expertiseTitle": "Wissenschaftliche Expertise über Referenzstandards hinaus",
+      "expertiseP1": "Bei GLP Pharma Standards verstehen wir, dass die pharmazeutische Forschung oft mehr als kommerziell verfügbare Referenzmaterialien erfordert. Komplexe Verunreinigungen, anspruchsvolle molekulare Strukturen und unbekannte Abbauprodukte erfordern spezialisierte wissenschaftliche Expertise und innovative Syntheseansätze.",
+      "expertiseP2": "Unsere Fähigkeiten erstrecken sich auf kundenspezifische Synthese, komplexe chirale Chemie, Isolierung und Charakterisierung unbekannter Verunreinigungen, Strukturaufklärung, Nitrosamin-bezogene Untersuchungen und spezialisierte Auftragsforschungsprojekte.",
+      "expertiseP3": "Durch die Kombination von Fachwissen in der synthetischen Chemie mit analytischen Forschungsmöglichkeiten unterstützt GLP Pharma Standards Kunden bei der Untersuchung anspruchsvoller Verbindungen und bei der Entwicklung praktischer Lösungen für ihre Forschungsanforderungen.",
+      "qualityTitle": "Qualität, analytische Exzellenz & Dokumentation",
+      "qualityP1": "GLP Pharma Standards ist ein nach ISO 9001:2015 und ISO 17034:2016 zertifiziertes Unternehmen mit klarem Fokus auf Reinheit, Strukturaufklärung und Dokumentation.",
+      "qualityP2": "Wir erkennen an, dass zuverlässige analytische Ergebnisse mit genau identifizierten und charakterisierten Referenzmaterialien beginnen. Unser Ansatz konzentriert sich auf wissenschaftliche Präzision, angemessene Qualitätskontrollen und zuverlässige analytische Nachweise, um die beabsichtigten Anwendungen unserer Verbindungen zu unterstützen.",
+      "qualityP3": "Abhängig von den Produkt- und Analyseanforderungen werden unsere Materialien mit Analysezertifikaten (CoAs) geliefert, die durch relevante Analysedaten unterstützt werden, einschließlich 1H NMR, FT-IR, HPLC/GC, Masse, Potenz durch TGA/MC und zusätzliche Daten wie 13C NMR, 2D NMR, LC-MS, CHNS, XRD usw. Wir bieten auch detaillierte Structure Elucidation Reports (SER) für ausgewählte Verbindungen, die eine zusätzliche strukturelle Bestätigung erfordern.",
+      "coaTitle": "Unsere umfassende CoA- und analytische Charakterisierung:",
+      "globalTrustedTitle": "Weltweites Vertrauen der pharmazeutischen Industrie",
+      "globalTrustedP1": "mit 1,100+ Kunden in mehr als 50 Ländern hat GLP Pharma Standards eine wachsende internationale Präsenz durch die Lieferung von spezialisierten pharmazeutischen Verunreinigungen, Referenzstandards und Forschungsverbindungen aufgebaut."
+    },
+    "missionVision": {
+      "purposeCommitment": "Zweck & Verpflichtung",
+      "longTermHorizon": "Langfristige Vision",
+      "scientificPrecisionTag": "Wissenschaftliche Präzision • Vollständige Transparenz • Höchste Qualität",
+      "globalReachTag": "Globale Reichweite • Zuverlässiger Partner"
+    },
+    "aboutGlpPharmaStandardsPrecisionPurityIntegrity": "Über GLP Pharma Standards - Präzision, Reinheit & Integrität",
+    "establishedIn2015InHyderabadIndiaGlp": "GLP Pharma Standards wurde 2015 in Hyderabad, Indien, gegründet und ist ein forschungsbasierter Hersteller und Lieferant von pharmazeutischen Verunreinigungsstandards, analytischen Referenzmaterialien und kundenspezifischer Synthese.",
+    "lcMsMsMassSpec": "LC-MS/MS / Massenspektrometrie",
+    "1hNmrSpectroscopy": "1H-NMR-Spektroskopie",
+    "13cNmrSpectroscopy": "13C-NMR-Spektroskopie",
+    "ftIrSpectroscopy": "FT-IR-Spektroskopie",
+    "chnsElementalAnalysis": "CHNS-Elementaranalyse",
+    "tgaMoistureAnalysis": "TGA und Feuchtigkeitsanalyse",
+    "xRayDiffractionXrd": "Röntgendiffraktometrie (XRD)",
+    "structureElucidationSer": "Strukturaufklärung (SER)",
+    "advancedPharmaceuticalLaboratory": "Fortgeschrittenes pharmazeutisches Labor",
+    "advancingPharmaceuticalResearchThrough": "Pharmazeutische Forschung voranbringen durch",
+    "precisionPurityIntegrity": "Präzision, Reinheit und Integrität",
+    "ourCommitmentExtendsBeyondProductSupplyWe": "Unser Engagement geht über die Produktversorgung hinaus. Wir legen Wert auf reaktionsschnelle technische Unterstützung, transparente Kommunikation, flexible kundenspezifische Lösungen und langfristige berufliche Beziehungen.",
+    "atGlpPharmaStandardsWeBelieveThat": "Bei GLP Pharma Standards glauben wir, dass jeder hochwertige Referenzstandard zu einer zuverlässigen pharmazeutischen Forschung beiträgt. Durch wissenschaftliche Präzision, Reinheit und Integrität sind wir bestrebt, pharmazeutische Innovationen zu unterstützen und zum Aufbau einer gesünderen Welt beizutragen.",
+    "11YearsSynthesisExperience": "11+ Jahre Syntheseerfahrung",
+    "provenTrackRecordInSynthesizingIsolatingAnd": "Nachgewiesene Erfolgsbilanz bei der Synthese, Isolierung und Bereitstellung pharmazeutischer Verunreinigungsreferenzstandards.",
+    "20000StandardsInReadyStock": "Über 20.000 Standards auf Lager",
+    "extensiveInventoryOfApiImpuritiesAndPharmaceutical": "Umfangreiches Inventar von API-Verunreinigungen und pharmazeutischen Referenzmaterialien für den sofortigen Versand weltweit.",
+    "specializedNitrosamineCustomCapabilities": "Spezialisierte Nitrosamin & Custom Fähigkeiten",
+    "dedicatedExpertiseInNitrosaminesNdsrisPeptidesStable": "Dedizierte Expertise in Nitrosaminen ()NDSRIs), Peptide, stabile Isotope und anspruchsvolle mehrstufige kundenspezifische Synthese.",
+    "comprehensiveAnalyticalCharacterization": "Umfassende analytische Charakterisierung",
+    "completeDocumentationIncludingCoaAndStructureElucidation": "Vollständige Dokumentation einschließlich CoA und Structure Elucidation Reports (SER), unterstützt durch HPLC, GC, LC-MS/MS, 1H/13C NMR und XRD.",
+    "isolationUnknownImpurityElucidation": "Isolation & Unbekannte Verunreinigung Aufklärung",
+    "specializedIsolationAndAnalyticalElucidationOfComplex": "Spezialisierte Isolierung und analytische Aufklärung komplexer Abbauprodukte und prozessbezogener Unbekannter.",
+    "responsiveTechnicalSupport": "Responsive technischer Support",
+    "promptAndDedicatedSupportFromExperiencedDoctoral": "Sofortige und engagierte Unterstützung durch erfahrene Doktoranden und analytische Chemiker für jede Kundenanfrage.",
+    "globalReachAcross50Countries": "Globale Reichweite quer 50+ Länder",
+    "supplyingExportCompliantReferenceMaterialsTo1": "Lieferung exportkonformer Referenzmaterialien an 1,100+ Pharmahersteller und CROs auf 6 Kontinenten.",
+    "yearsExperience": "Jahre Erfahrung",
+    "since2015": "Seit 2015",
+    "readyStockStandards": "Ready-Stock-Standards",
+    "immediateDispatch": "Sofortige Übermittlung",
+    "globalClients": "Globale Kunden",
+    "pharmaBiotechCros": "Pharma, Biotech & CROs",
+    "across6Continents": "Über 6 Kontinente"
   },
   "services": {
     "process": {
@@ -332,106 +379,96 @@
       "ourExpertise": "Unsere Expertise",
       "excellence": "Exzellenz in jeder",
       "stage": "Phase des Lebenszyklus.",
-      "desc": "Wir liefern maßgeschneiderte, skalierbare und konforme Servicemodelle, die auf Ihre komplexesten pharmazeutischen Herausforderungen zugeschnitten sind.",
+      "desc": "GLP Pharma Standards bietet spezialisierte Forschungs- und Entwicklungsdienstleistungen zur Unterstützung von Pharmaherstellern, CROs, analytischen Laboratorien und chemischen Forschungsorganisationen.",
       "exploreCapability": "Fähigkeit entdecken",
       "s1Title": "Auftragsfertigung",
       "s1Sub": "API-Herstellung im kommerziellen Maßstab",
-      "s1Desc": "Kompromisslose Qualität und absolute Einhaltung gesetzlicher Vorschriften für Ihre API-Herstellungsanforderungen im kommerziellen Maßstab. Unsere Einrichtungen sind darauf ausgelegt, komplexe Syntheserouten mit außergewöhnlicher Effizienz zu bewältigen.",
-      "s1f1": "cGMP-konforme Einrichtungen",
-      "s1f2": "Scale-up-Fähigkeiten",
-      "s1f3": "Technologietransfer",
-      "s1f4": "Kontinuierliche Verarbeitung",
+      "s1Paragraphs": [
+        "GLP Pharma Standards bietet kundenspezifische Synthesedienstleistungen für pharmazeutische Forschungsverbindungen, komplexe organische Moleküle, Verunreinigungsstandards, fortgeschrittene Zwischenprodukte und spezialisierte Referenzmaterialien.",
+        "Unser Ansatz konzentriert sich auf die Entwicklung praktischer Synthesewege für Verbindungen, die über herkömmliche kommerzielle Quellen nicht verfügbar sind.",
+        "Von der Routenbewertung über die mehrstufige Synthese bis hin zur Aufreinigung und analytischen Charakterisierung unterstützen wir Projekte mit anspruchsvollen molekularen Strukturen und kundenspezifischen Spezifikationen.",
+        "Unsere Auftragssynthesen sind besonders wertvoll für Pharmahersteller, CROs und Prüflabore, die spezifische Verbindungen in Forschungsmengen benötigen."
+      ],
       "s2Title": "Kundenspezifische Synthese",
       "s2Sub": "Maßgeschneiderte Synthese komplexer Moleküle",
-      "s2Desc": "Expertise in der maßgeschneiderten Synthese komplexer organischer Moleküle, Zwischenprodukte und proprietärer APIs. Wir liefern skalierbare und robuste Prozesse vom Milligramm- bis zum Multikilogramm-Bereich.",
-      "s2f1": "Routensuche",
-      "s2f2": "Prozessoptimierung",
-      "s2f3": "Mehrstufensynthese",
-      "s2f4": "Isotopenmarkierung",
+      "s2Paragraphs": [
+        "Chirale Verbindungen spielen eine entscheidende Rolle in der Arzneimittelentwicklung, da Stereoisomere unterschiedliche biologische und pharmakologische Eigenschaften aufweisen können.",
+        "GLP Pharma Standards bietet spezialisierte Syntheseunterstützung für komplexe chirale Moleküle, stereoisomere Verunreinigungen und chirale Zwischenprodukte.",
+        "Unsere Fähigkeiten umfassen mehrstufige synthetische Strategien, stereoselektive Transformationen, chirale Auflösungs- und Reinigungsansätze, je nach Projektanforderungen.",
+        "Wir unterstützen pharmazeutische Forschungsteams bei der Gewinnung von Verbindungen mit definierten stereochemischen Eigenschaften für die Entwicklung analytischer Methoden, die Identifizierung von Verunreinigungen und Forschungsanwendungen."
+      ],
       "s3Title": "Analytische Tests",
       "s3Sub": "Umfassende Qualitätskontrolle",
-      "s3Desc": "Nutzung modernster Instrumente für umfassendes Verunreinigungsprofiling, Stabilitätsstudien und Qualitätskontrolle zur Gewährleistung der Produktintegrität und Konformität.",
-      "s3f1": "Methodenentwicklung",
-      "s3f2": "Stabilitätsprüfung (ICH)",
-      "s3f3": "Verunreinigungsisolierung",
-      "s3f4": "Genotoxische Bewertung",
+      "s3Paragraphs": [
+        "Unbekannte Verunreinigungen können während der API-Synthese, Formulierung, Stabilitätsprüfungen und Freigabeanalytik auftreten.",
+        "Die Identifizierung dieser Verunreinigungen ist wesentlich für die Produktqualität und die Entwicklung geeigneter Kontrollstrategien.",
+        "GLP Pharma Standards bietet wissenschaftliche Unterstützung bei der Isolierung, Identifizierung und strukturellen Charakterisierung unbekannter Verunreinigungen.",
+        "Je nach Projekt kann unser Ansatz die Anreicherung von Verunreinigungen, chromatographische Isolierung, Reinigung, massenspektrometrische Analyse, NMR-Spektroskopie und andere geeignete Analysetechniken umfassen.",
+        "Sofern machbar, synthetisieren wir identifizierte Verunreinigungen zur Bereitstellung vollständig charakterisierter Referenzmaterialien.",
+        "Unsere Dienstleistungen helfen pharmazeutischen Herstellern und analytischen Labors, komplexe Verunreinigungsprofile zu untersuchen und die Methodenentwicklung, die Verunreinigungsqualifikation und die regulatorische Dokumentation zu unterstützen."
+      ],
       "s4Title": "Regulatorische Unterstützung",
       "s4Sub": "Reibungslose globale Zulassungen",
-      "s4Desc": "Expertenberatung bei der Navigation durch komplexe globale regulatorische Landschaften. Unser engagiertes Team stellt sicher, dass Ihre Einreichungen präzise, umfassend und bereit für reibungslose Zulassungen sind.",
-      "s4f1": "DMF-Kompilierung (eCTD)",
-      "s4f2": "Regulatorische Strategie",
-      "s4f3": "Audit-Bereitschaft",
-      "s4f4": "Anfragebeantwortung",
+      "s4Paragraphs": [
+        "Eine präzise Strukturaufklärung ist unerlässlich bei der Untersuchung pharmazeutischer Verunreinigungen, Abbauprodukte und neuer Forschungsverbindungen.",
+        "GLP Pharma Standards erstellt umfassende Strukturaufklärungsberichte (Structure Elucidation Reports, SER) auf Basis moderner analytischer Datenauswertung.",
+        "Je nach Verbindung und analytischen Anforderungen kann die Untersuchung Massenspektrometrie, 1H-NMR, 13C-NMR, zweidimensionale NMR-Techniken, FT-IR und andere geeignete Charakterisierungsmethoden umfassen.",
+        "Unsere Berichte sind so konzipiert, dass sie eine wissenschaftliche Interpretation der verfügbaren experimentellen Beweise liefern und Kunden dabei helfen, strukturelle Zuordnungen zu verstehen und die Identität von Verbindungen zu bewerten.",
+        "Diese Berichte sind von zentralem Wert für Verunreinigungsuntersuchungen, Entwicklungsdokumentationen und regulatorische Einreichungen."
+      ],
       "s5Title": "NDSRI Nicht-Bildungs-Bewertungsstudien",
       "s5Sub": "Experimentelle Prüfung und regulatorische Rechtfertigung für Nitrosamine",
       "s5Paragraphs": [
-        "Nitrosamin-Wirkstoffverunreinigungen (NDSRIs) stellen einen wesentlichen Aspekt der pharmazeutischen Risikobewertung dar.",
-        "Obwohl bestimmte Strukturen theoretisches Nitrosierungspotenzial aufweisen, hängt die tatsächliche Bildung von Reaktionsbedingungen, Hilfsstoffen und Lagerung ab.",
+        "Nitrosamin-Wirkstoff-bedingte Verunreinigungen (NDSRIs) sind eine wichtige Überlegung bei der Risikobewertung von pharmazeutischen Verunreinigungen und der regulatorischen Bewertung.",
+        "Obwohl bestimmte Arzneistoffe oder verwandte chemische Strukturen ein theoretisches Potenzial für die Nitrosaminbildung darstellen können, hängt die tatsächliche Bildung von Faktoren wie Molekularstruktur, Nitrosierungsmitteln, Reaktionsbedingungen, Formulierungskomponenten und Lagerumgebung ab.",
         "GLP Pharma Standards bietet experimentelle Untersuchungen zur Prüfung der tatsächlichen Bildung oder Nicht-Nachweisbarkeit potenzieller NDSRIs.",
-        "Unsere Dienstleistungen umfassen gezielte Nitrosierungsexperimente, Stresstests, Spurenanalytik und strukturelle Bewertungen.",
-        "Wird ein vermutetes NDSRI nicht gebildet, erstellen wir einen fundierten NDSRI Non-Formation Assessment Report zur Unterstützung von DMF-Einreichungen.",
-        "Diese Berichte unterstützen Zulassungsteams bei der technischen Begründung gegenüber den Behörden.",
-        "Wird eine Bildung beobachtet, unterstützen wir bei der Identifizierung, Quantifizierung und Risikobewertung.",
-        "Der Bericht dient als wissenschaftliche Grundlage für regulatorische Rechtfertigungen."
+        "Unsere Dienstleistungen können gezielte Nitrosierungsexperimente, Untersuchungen zum erzwungenen Abbau, analytisches Screening, strukturelle Bewertung und Bewertung experimenteller Ergebnisse unter definierten Studienbedingungen umfassen.",
+        "Wenn ein vermuteter NDSRI nicht nachgewiesen wird, können wir einen wissenschaftlich unterstützten NDSRI Non-Formation Assessment Report vorlegen, der den experimentellen Ansatz, die Analysemethoden, die Nachweisgrenzen, Beobachtungen und Schlussfolgerungen dokumentiert.",
+        "Solche Berichte können Pharmahersteller und Regulierungsteams bei der Erstellung technischer Begründungen, Risikobewertungen für Verunreinigungen und unterstützender Dokumentation für Drug Master Files (DMFs) und andere behördliche Einreichungen unterstützen.",
+        "Wir untersuchen auch Fälle, in denen Nitrosaminbildung beobachtet wird, und unterstützen die weitere Identifizierung, Charakterisierung und analytische Auswertung.",
+        "Der Bericht kann die regulatorische Begründung eines Kunden unterstützen, aber die Akzeptanz hängt von der vollständigen Risikobewertung, den unterstützenden Daten und den geltenden regulatorischen Anforderungen ab. Es sollte nicht als FDA-zugelassenes Zertifikat oder Ersatz für produktspezifische Bestätigungstests beschrieben werden."
       ],
       "s6Title": "Auftragsforschung & Prozess-F&E",
       "s6Sub": "Kooperative chemische Forschung und Syntheseprozessentwicklung",
       "s6Paragraphs": [
-        "GLP Pharma Standards bietet Auftragsforschungs- und Prozessentwicklungsdienste für Pharma- und CRO-Unternehmen.",
-        "Unsere Aktivitäten umfassen Syntheseroutenprüfung, Machbarkeitsstudien, Reaktionsoptimierung und mehrstufige organische Synthesen.",
-        "Wir bieten projektbasierte Zusammenarbeit sowie dedizierte Vollzeit-Forschungsunterstützung (FTE).",
-        "Durch die Kombination von Synthesekompetenz und flexibler Projektarbeit unterstützen wir anspruchsvolle chemische Vorhaben."
+        "GLP Pharma Standards bietet Vertragsforschungs- und Prozessforschungsdienstleistungen für Pharmaunternehmen, CROs und Spezialchemieorganisationen, die nach maßgeschneiderten Chemielösungen suchen.",
+        "Unsere Forschungsaktivitäten können synthetische Routenforschung, Machbarkeitsstudien, Reaktionsoptimierung, mehrstufige organische Synthese, Zwischenentwicklung und Charakterisierung von Forschungsverbindungen umfassen.",
+        "Wir bieten projektbasierte Zusammenarbeit und dedizierte Full-Time (FT) Forschungsunterstützung, vorbehaltlich des vereinbarten Projektumfangs, der Ressourcen und der technischen Anforderungen.",
+        "Durch die Kombination von synthetischer Chemie mit einem flexiblen Projektansatz unterstützen wir Kunden dabei, komplexe molekulare Ziele zu untersuchen und praxisnahe Forschungslösungen zu entwickeln."
       ],
       "s7Title": "API-Prozessoptimierung & Scale-Up-Services",
       "s7Sub": "Verbesserung der Syntheseeffizienz und des Prozessverständnisses",
       "s7Paragraphs": [
         "Die Prozessoptimierung ist entscheidend für Wirtschaftlichkeit, Selektivität und Reproduzierbarkeit chemischer Synthesen.",
-        "Wir bieten Unterstützung bei der Evaluierung und Optimierung von API-Prozessen hinsichtlich Ausbeute und Verunreinigungsprofil.",
-        "Unser Fokus liegt auf der Steigerung des Umsatzes und der Minimierung prozessbedingter Nebenprodukte.",
-        "Zudem unterstützen wir bei Laborsynthesen und Machbarkeitsbewertungen für das Scale-up.",
-        "Damit bereiten wir wertvolle technische Grundlagen für weitere Entwicklungsschritte vor."
+        "GLP Pharma Standards bietet Forschungsunterstützung für die Bewertung und Optimierung von synthetischen API-Prozessen, einschließlich Reaktionsbedingungen, Reagensauswahl, Verunreinigungsbildung, Zwischenreinigung und synthetische Routenleistung.",
+        "Unser Prozess-R&D-Ansatz konzentriert sich auf die Identifizierung von Möglichkeiten zur Verbesserung der Reaktionsumwandlung, Selektivität, Ausbeute und Reproduzierbarkeit bei gleichzeitigem Verständnis potenzieller prozessbezogener Verunreinigungen.",
+        "Wir unterstützen auch die Prozessentwicklung im Labormaßstab und skalierbare Machbarkeitsbewertungen für ausgewählte synthetische Routen, abhängig von technischen Fähigkeiten und Projektanforderungen.",
+        "Diese Dienste helfen pharmazeutischen Forschungsteams, Prozessverbesserungen zu bewerten und geeignete technische Informationen für weitere Entwicklungsaktivitäten vorzubereiten."
       ],
       "s8Title": "Stabilitätsstudien & Regulatorische Dokumentation",
       "s8Sub": "Analytische Forschung und Dokumentation für die Pharmaentwicklung",
       "s8Paragraphs": [
-        "Stabilitätsprüfungen zeigen das Verhalten chemischer Verbindungen unter verschiedenen Umgebungsbedingungen und identifizieren Abbauwege.",
-        "GLP Pharma Standards bietet analytische Unterstützung für Degradationsstudien und die Identifizierung von Abbauprodukten.",
-        "Wir isolieren und synthetisieren Abbau-Referenzstandards zur verlässlichen Identifizierung.",
-        "Wir liefern vollständige CoAs, Strukturaufklärungsberichte (SER) und studienbezogene technische Berichte.",
-        "Diese Dokumente unterstützen Zulassungsteams effektiv bei regulatorischen Einreichungen."
-      ],
-      "s1Paragraphs": [
-        "GLP Pharma Standards bietet kundenspezifische Synthesedienstleistungen für pharmazeutische Forschungsverbindungen, komplexe organische Moleküle, Verunreinigungsstandards, fortgeschrittene Zwischenprodukte und spezialisierte Referenzmaterialien.",
-        "Unser Ansatz konzentriert sich auf die Entwicklung praktischer Synthesewege für Verbindungen, die über herkömmliche kommerzielle Quellen nicht verfügbar sind.",
-        "Von der Routenbewertung und mehrstufigen Synthese bis hin zur Aufreinigung und analytischen Charakterisierung unterstützen wir anspruchsvolle Projekte.",
-        "Unsere Auftragssynthesen sind besonders wertvoll für Pharmahersteller, CROs und Prüflabore, die spezifische Verbindungen in Forschungsmengen benötigen."
-      ],
-      "s2Paragraphs": [
-        "Chirale Verbindungen spielen eine entscheidende Rolle in der Arzneimittelentwicklung, da Stereoisomere unterschiedliche biologische und pharmakologische Eigenschaften aufweisen können.",
-        "GLP Pharma Standards bietet spezialisierte Syntheseunterstützung für komplexe chirale Moleküle, stereoisomere Verunreinigungen und chirale Zwischenprodukte.",
-        "Unsere Fähigkeiten umfassen stereoselektive Transformationen, chirale Trennung und chromatographische Aufreinigungsmethoden.",
-        "Wir unterstützen Forschungsteams beim Erhalt von Verbindungen mit definierter Stereochemie für die Methodenentwicklung und Verunreinigungsprofilierung."
-      ],
-      "s3Paragraphs": [
-        "Unbekannte Verunreinigungen können während der API-Synthese, Formulierung, Stabilitätsprüfungen und Freigabeanalytik auftreten.",
-        "Die Identifizierung dieser Verunreinigungen ist wesentlich für die Produktqualität und die Entwicklung geeigneter Kontrollstrategien.",
-        "GLP Pharma Standards bietet wissenschaftliche Unterstützung bei der Isolierung, Identifizierung und strukturellen Charakterisierung unbekannter Verunreinigungen.",
-        "Je nach Projekt umfasst unser Ansatz Verunreinigungsanreicherung, chromatographische Trennung, Massenspektrometrie und NMR-Spektroskopie.",
-        "Sofern machbar, synthetisieren wir identifizierte Verunreinigungen zur Bereitstellung vollständig charakterisierter Referenzmaterialien.",
-        "Unsere Dienstleistungen unterstützen Pharmaunternehmen bei komplexen Verunreinigungsprofilen und Zulassungsdokumentationen."
-      ],
-      "s4Paragraphs": [
-        "Eine präzise Strukturaufklärung ist unerlässlich bei der Untersuchung pharmazeutischer Verunreinigungen, Abbauprodukte und neuer Forschungsverbindungen.",
-        "GLP Pharma Standards erstellt umfassende Strukturaufklärungsberichte (Structure Elucidation Reports, SER) auf Basis moderner analytischer Datenauswertung.",
-        "Die Untersuchungen umfassen Massenspektrometrie, 1H-NMR, 13C-NMR, 2D-NMR, FT-IR und weitere geeignete Methoden.",
-        "Unsere Berichte liefern eine fundierte wissenschaftliche Interpretation der experimentellen Daten zur eindeutigen Sicherung der Molekülstruktur.",
-        "Diese Berichte sind von zentralem Wert für Verunreinigungsuntersuchungen, Entwicklungsdokumentationen und regulatorische Einreichungen."
+        "Stabilitätsuntersuchungen helfen pharmazeutischen Forschern zu verstehen, wie sich chemische Verbindungen unter verschiedenen Umwelt- und Lagerbedingungen verhalten, und potenzielle Abbauwege zu identifizieren.",
+        "GLP Pharma Standards bietet analytische Forschungsunterstützung für ausgewählte stabilitätsbezogene Untersuchungen, Abbaustudien und Anforderungen an die Charakterisierung von Verunreinigungen.",
+        "Je nach Projektumfang können unsere Dienstleistungen Untersuchungen zum Stressabbau, die Identifizierung von Abbauprodukten, die Vorbereitung von Referenzmaterialien für Verunreinigungen und die Interpretation relevanter analytischer Ergebnisse umfassen.",
+        "Wir bieten auch wissenschaftliche Dokumentationsunterstützung, einschließlich Analysezertifikate, analytische Charakterisierungsdaten, Strukturaufklärungsberichte und studienspezifische technische Berichte.",
+        "Diese Dienstleistungen sollen pharmazeutische Hersteller, CROs und Analyseteams bei der Forschungsdokumentation und der Erstellung von unterstützenden Informationen für behördliche Einreichungen unterstützen."
       ]
     },
     "hero": {
       "title1": "Beschleunigung der",
       "title2": "pharmazeutischen Innovation",
-      "desc": "Von komplexer kundenspezifischer Synthese bis hin zu Auftragsfertigung im kommerziellen Maßstab bieten wir End-to-End-Dienstleistungen, die auf modernster Technologie und beispielloser wissenschaftlicher Expertise basieren."
+      "desc": "GLP Pharma Standards bietet spezialisierte Forschungs- und Entwicklungsdienstleistungen zur Unterstützung von Pharmaherstellern, CROs, analytischen Laboratorien und chemischen Forschungsorganisationen. Unsere Fähigkeiten umfassen benutzerdefinierte molekulare Synthese, komplexe chirale Chemie, unbekannte Verunreinigungsuntersuchungen, Strukturaufklärung, Nitrosaminbildungsstudien, Prozessforschung und analytische Dokumentationsunterstützung. Wir arbeiten mit Kunden zusammen, um ihre wissenschaftlichen Ziele, technischen Spezifikationen und Projektzeitpläne zu verstehen und bieten maßgeschneiderte Lösungen für anspruchsvolle chemische Forschungsanforderungen."
+    },
+    "actions": {
+      "enquireAboutCustomSynthesis": "Erkundigen Sie sich nach Custom Synthesis",
+      "enquireAboutComplexChiralSynthesis": "Erkundigen Sie sich nach komplexer chiraler Synthese",
+      "submitYourUnknownImpurityInquiry": "Senden Sie Ihre unbekannte Verunreinigung Anfrage",
+      "requestAStructureElucidationReport": "Anfordern eines Strukturaufklärungsberichts",
+      "requestAnNdsriFormationOrNonFormation": "Fordern Sie eine NDSRI-Formations- oder Nicht-Formationsstudie an",
+      "exploreContractResearchOpportunities": "Erkunden Sie die Möglichkeiten der Vertragsforschung",
+      "inquireAboutProcessOptimization": "Erkundigen Sie sich nach Prozessoptimierung",
+      "enquireAboutStabilityDocumentationSupport": "Erkundigen Sie sich nach dem Stabilitäts- und Dokumentationssupport"
     }
   },
   "careers": {
@@ -563,7 +600,7 @@
     "prodSingleFound": "Produkt gefunden",
     "loadingProd": "Produkte werden geladen...",
     "noProdFound": "Wir laden unsere Produkte hoch",
-    "noProdDesc": "Arbeiten an dieser Produktkategorie. Unser Team aktualisiert derzeit den Katalog.",
+    "noProdDesc": "Arbeiten an dieser Produktkategorie. Unser Team lädt und katalogisiert aktiv Standards für diesen Abschnitt. Sie können direkt nach einer benutzerdefinierten Synthese oder sofortiger Verfügbarkeit fragen.",
     "clearFilter": "Filter löschen",
     "commonName": "Trivialname",
     "casNo": "CAS-Nummer",
@@ -610,7 +647,9 @@
     "loginToDownloadCoa": "Anmelden zum COA-Download",
     "loginToDownloadDraftCoa": "Anmelden zum Vorab-COA",
     "downloadCoa": "COA Herunterladen",
-    "downloadDraftCoa": "Vorab-COA"
+    "downloadDraftCoa": "COA-Entwurf",
+    "keepCountry": "„{{country}}“ übernehmen",
+    "selectYourCountry": "Wählen Sie Ihr Land aus"
   },
   "cart": {
     "title": "Warenkorb & Produktanfrage",
@@ -664,7 +703,14 @@
     "sendInquiry": "Anfrage Absenden",
     "inquirySuccess": "Anfrage erfolgreich übermittelt! Wir kontaktieren Sie in Kürze.",
     "emptyCartError": "Ihr Warenkorb ist leer.",
-    "submitFailed": "Fehler beim Senden der Anfrage."
+    "submitFailed": "Fehler beim Senden der Anfrage.",
+    "removeItem": "Entfernt Artikel",
+    "highQualityProducts": "Hochwertige Produkte",
+    "coaAnalytical": "COA & Analytik",
+    "supportingDocuments": "Belegdokumente",
+    "globalShipping": "Weltweiter Versand",
+    "discreetSecure": "Diskret und sicher",
+    "expertSupport": "Expertenunterstützung"
   },
   "compare": {
     "title": "Produkte Vergleichen",
@@ -698,7 +744,7 @@
     "title": "Meine Merkliste",
     "subtitle": "Behalten Sie pharmazeutische Verunreinigungsstandards im Blick.",
     "emptyTitle": "Ihre Merkliste ist leer",
-    "emptyDesc": "Sie haben noch keine Produkte gespeichert. Durchsuchen Sie unseren Katalog.",
+    "emptyDesc": "Sie haben noch keine pharmazeutischen Standards oder Verunreinigungen gespeichert. Durchsuchen Sie unseren Katalog, um Produkte für eine schnelle Anfrage mit Lesezeichen zu versehen.",
     "browseProducts": "Alle Standards ansehen",
     "clearAll": "Merkliste leeren",
     "moveToCart": "Zur Anfrage hinzufügen",
@@ -713,7 +759,9 @@
     "addedToRfq": "Im Angebot",
     "customSynthesisTitle": "Kundenspezifische Synthese oder größere Mengen?",
     "customSynthesisDesc": "Kontaktieren Sie unser wissenschaftliches Team für Spezialanfertigungen.",
-    "submitInquiry": "Anfrage Senden"
+    "submitInquiry": "Anfrage Senden",
+    "removeFromWishlist": "Von der Wunschliste entfernen",
+    "inWishlist": "In der Wunschliste"
   },
   "quickEnquiry": {
     "badge": "Schnellanfrage für Analytik & Synthese",
@@ -755,7 +803,9 @@
     "sending": "Wird gesendet...",
     "sendInquiry": "Anfrage Absenden",
     "loginToSendInquiry": "Anmelden zum Absenden",
-    "successMsg": "Ihre Anfrage wurde erfolgreich übermittelt! Wir melden uns in Kürze."
+    "successMsg": "Ihre Anfrage wurde erfolgreich übermittelt! Wir melden uns in Kürze.",
+    "background": "Hintergrund",
+    "quantityEG25Mg50Mg": "Menge (z. B. 25 mg, 50 mg)"
   },
   "auth": {
     "loginTitle": "Willkommen Zurück",
@@ -801,13 +851,24 @@
     "register": "Registrieren",
     "registering": "Wird registriert...",
     "alreadyAccount": "Bereits registriert?",
-    "passwordsDoNotMatch": "Passwörter stimmen nicht überein"
+    "passwordsDoNotMatch": "Passwörter stimmen nicht überein",
+    "benefits": {
+      "highQuality": "Hohe Qualität",
+      "support": "Unterstützung &",
+      "documents": "Dokumente",
+      "globalDelivery": "Globale Lieferung",
+      "discreet": "diskret und",
+      "secure": "sicher",
+      "qualityAssured": "Qualitätsgesichert",
+      "highestPurity": "Höchste Reinheit",
+      "standards": "Normen"
+    }
   },
   "galleryPage": {
     "breadcrumb": "Infrastruktur & Galerie",
     "badge": "F&E-Infrastruktur & Forschungslabore",
     "title": "Modernste",
-    "subtitle": "Einblick in die chemischen Synthesesuiten und analytischen Prüflabore von GLP Pharma Standards in Hyderabad, Indien.",
+    "subtitle": "Machen Sie eine visuelle Tour durch die High-Containment-Synthetic-Chemie-Suiten von GLP Pharma Standards, präparative Chromatographie-Buchten und analytische Testlabors in Hyderabad, Indien.",
     "card1Title": "Syntheselabore",
     "card1Desc": "Mehrstufige organische Synthesen mit modernen Abzugssystemen",
     "card2Title": "Präparative Reinigung",
@@ -823,7 +884,7 @@
     "expandHighRes": "Hochauflösende Großansicht",
     "ctaBadge": "Kundenspezifische Synthese & Isolierung",
     "ctaTitle": "Benötigen Sie kundenspezifische Verunreinigungsstandards?",
-    "ctaDesc": "Unsere Chemiker synthetisieren und isolieren Zielsubstanzen mit vollständigen COA-, HPLC-, NMR- und Massenspektrometrie-Zertifikaten.",
+    "ctaDesc": "Unsere F & E-Wissenschaftler in Hyderabad und hochmoderne synthetische Anlagen können Zielverunreinigungen und Referenzstandards synthetisieren, isolieren und liefern, die mit umfassender COA, HPLC, NMR und Massenspektrometrie zertifiziert sind.",
     "ctaSubmitBtn": "Schnellanfrage (RFQ) stellen",
     "ctaContactBtn": "Laborteam kontaktieren",
     "photoOf": "von",
@@ -842,21 +903,26 @@
     "ctaFeature2": "Audit- und behördenkonform",
     "ctaFeature3": "Vom Milligramm- bis Kilogrammbereich",
     "ctaButton": "Schnellanfrage Senden",
-    "contactLabButton": "Laborteam Kontaktieren"
+    "contactLabButton": "Laborteam Kontaktieren",
+    "rDInfrastructureLaboratoryGallery": "R&D Infrastruktur & Laboratorium",
+    "exploreGlpPharmaStandardsStateOfThe": "Erkunden Sie die hochmoderne Forschungseinrichtung von GLP Pharma Standards, Suiten für synthetische Chemie, präparative Chromatographieeinheiten und analytische Testlabors in Hyderabad, Indien.",
+    "closeEsc": "Schließen (Esc)",
+    "previousPhotoLeftArrow": "Vorheriges Foto (Linker Pfeil)",
+    "nextPhotoRightArrow": "Nächstes Foto (Right Arrow)"
   },
   "careersOpen": {
     "badge": "Karriere bei GLP Pharma",
     "title": "Werden Sie Teil Unseres Teams",
-    "p1": "GLP Pharma Standards sucht engagierte Talente, die Herausforderungen lieben und Resultate erzielen.",
-    "p2": "Bringen Sie Ihre Leidenschaft ein und wachsen Sie in einem modernen, flexiblen Umfeld.",
-    "notice": "In Kürze werden weitere Stellen ausgeschrieben. Schauen Sie regelmäßig vorbei.",
+    "p1": "GLP Pharma Standards ist auf der Suche nach energischen und talentierten Menschen, die Herausforderungen mögen, die etwas bewegen wollen und die eine Erfolgsbilanz bei der Bereitstellung von Ergebnissen haben.",
+    "p2": "Wenn Sie Eifer haben, etwas zu verändern, sind Sie herzlich eingeladen, der GLP Pharma Standards-Familie beizutreten. Wir versichern Ihnen, dass Sie ein transparentes und flexibles Arbeitsumfeld schaffen, um die Balance zwischen Arbeit und Leben und Talent zu schaffen, um grenzüberschreitend zu gedeihen.",
+    "notice": "In Kürze werden weitere Karriereeröffnungen folgen. Einfach weiter einchecken ... es könnte nur der Beginn einer aufregenden Phase in Ihrem Leben sein.",
     "sendTo": "Senden Sie Ihre Bewerbung an:",
     "sendApp": "Bewerbung senden an:"
   },
   "ourClients": {
     "badge": "VERTRAUENSVOLLE PARTNERSCHAFTEN",
     "title": "Unsere Renommierten Kunden",
-    "subtitle": "Wir sind stolz darauf, führende Pharmaunternehmen weltweit mit Verunreinigungsstandards höchster Güte zu beliefern."
+    "subtitle": "Wir sind stolz darauf, mit Branchenführern zusammenzuarbeiten und erstklassige pharmazeutische Lösungen für Unternehmen weltweit anzubieten."
   },
   "recentlyViewed": {
     "title": "Zuletzt Angesehen",
@@ -890,7 +956,12 @@
     "globalComplianceTitle": "Globale Konformität",
     "globalComplianceDesc": "ISO, GMP & Regulatorisch",
     "parentApisList": "Liste der Haupt-APIs",
-    "exploreProducts": "Produkte entdecken"
+    "exploreProducts": "Produkte entdecken",
+    "showLess": "Weniger anzeigen",
+    "readFullOverviewTechnicalDetails": "Lesen Sie den vollständigen Überblick und technische Details",
+    "ourScientificTeamIsActivelyCataloguingAnd": "Unser wissenschaftliches Team katalogisiert und lädt pharmazeutische Referenzstandards, Zwischenverunreinigungen und Dokumentationen für diese Kategorie aktiv hoch.",
+    "enquireAboutThisCategory": "Erkundigen Sie sich nach dieser Kategorie",
+    "contactTechnicalTeam": "Kontakt Technisches Team"
   },
   "productsView": {
     "breadcrumbHome": "Startseite",
@@ -905,7 +976,19 @@
     "catNo": "Kat.-Nr.",
     "casNumber": "CAS-Nummer",
     "molFormula": "Summenformel",
-    "molWeight": "Molgewicht"
+    "molWeight": "Molgewicht",
+    "foundOne": "{{total}} Produkt gefunden",
+    "foundMany": "{{total}} Produkte gefunden",
+    "searchResultsFor": "Suchergebnisse für „{{query}}“",
+    "impuritiesStandards": "Verunreinigungen und Standards für {{group}} | {{category}}",
+    "searchResultsForPharmaceuticalImpurityStandardsMatching": "Suchergebnisse für pharmazeutische Verunreinigungsstandards von GLP Pharma Standards, die mit „{{query}}“ übereinstimmen.",
+    "buyHighPurityImpurityStandardsMetabolitesAnd": "Kaufen Sie hochreine Verunreinigungsstandards, Metaboliten und analytische Referenzstandards für {{group}} in der Kategorie {{category}} bei GLP Pharma Standards.",
+    "exploreOurExtensiveRangeOfHighQuality": "Entdecken Sie unser umfassendes Sortiment hochwertiger Verunreinigungen und Referenzstandards für {{title}}, die für präzise analytische Prüfungen und die pharmazeutische Forschung entwickelt wurden.",
+    "workingOnThisProductsCategory": "Arbeiten an dieser Produktkategorie",
+    "ourScientificTeamIsActivelyCataloguingAnd": "Unser wissenschaftliches Team katalogisiert und lädt aktiv hochreine Referenzstandards, Verunreinigungen und analytische CoA-Dokumentation für diese Kategorie hoch. In der Zwischenzeit sind benutzerdefinierte Synthese, Batch-Dokumentation und sofortige Lieferung auf Anfrage verfügbar.",
+    "weCouldnTFindAnyProductsMatching": "Wir konnten keine Produkte finden, die Ihren aktuellen Such- oder aktiven Filterkriterien entsprechen.",
+    "resetFilters": "Reset-Filter",
+    "isotope": "Isotop"
   },
   "productDetails": {
     "breadcrumbHome": "Startseite",
@@ -944,7 +1027,82 @@
     "enterEmail": "Geben Sie Ihre E-Mail-Adresse ein",
     "enterPhone": "Geben Sie Ihre Telefonnummer ein",
     "enterPoNumber": "Bestell- oder Referenznummer eingeben",
-    "requirementDetails": "Bitte geben Sie Details zu Ihrem Bedarf, Menge, Verwendungszweck usw. an."
+    "requirementDetails": "Bitte geben Sie Details zu Ihrem Bedarf, Menge, Verwendungszweck usw. an.",
+    "supplyDescription": "GLP Pharma Standards liefert {{name}} | {{cas}} mit vollständigen Analyse- und Charakterisierungsdaten sowie einem detaillierten COA. Das Produkt wird in kundenspezifischen Packungsgrößen geliefert. Bitte kontaktieren Sie uns für weitere Einzelheiten.",
+    "secureCheckout": "Ihre Daten sind sicher und werden nur zur Bearbeitung Ihrer Checkout-Anfrage verwendet.",
+    "loadingProduct2": "Beladungsprodukt...",
+    "weCouldnTFindTheProductDetails": "Wir konnten die Produktdetails, nach denen Sie gesucht haben, nicht finden. Es kann verschoben oder entfernt worden sein.",
+    "browseAllProducts": "Alle Produkte durchsuchen",
+    "glpPharmaProductDetailsProductCatNo": "GLP Pharma Produktdetails:\n\nProdukt: {{name}}\nKatalog-Nr.: {{catalogue}}\nCAS-Nr.: {{cas}}\nSummenformel: {{formula}}\nMolekulargewicht: {{weight}}\nKategorie: {{category}}\nAPI-Familie: {{family}}\nVerfügbarkeit: {{availability}}\n\nProdukt anzeigen: {{url}}",
+    "removeFromCompare": "Entfernen aus Vergleichen",
+    "highPurityWithCertifiedAnalyticalDocumentationCoa": "Hochreiner Stoff {{cleanName}}{{cas}} ({{type}}) mit zertifizierter analytischer Dokumentation (COA/MSDS). Erhältlich bei GLP Pharma Standards.",
+    "nbspCasNbsp": "&nbsp;| CAS :&nbsp;",
+    "pleaseProvideTheDocumentForCatNo": "Bitte stellen Sie das Dokument {{reqDoc}} für {{name}} bereit (Katalog-Nr.: {{catalogue}}, CAS: {{cas}}).",
+    "logIn": "Anmelden",
+    "interestedInThisProduct": "Interessiert an diesem Produkt?",
+    "getCustomPricingVerifiedBatchAvailabilityCoa": "Erhalten Sie benutzerdefinierte Preise, verifizierte Batch-Verfügbarkeit, COA/MSDS Dokumentation und Großauftragsangebot.",
+    "iupacName": "IUPAC-Bezeichnung",
+    "alternateCas": "Alternatives CAS",
+    "synonyms": "Synonyme",
+    "purityHplcGcLcms": "Reinheit (HPLC / GC / LCMS)",
+    "countryOfOrigin": "Ursprungsland",
+    "analyticalDataIncluded": "Inklusive Analysedaten",
+    "glpPharmaStandardsProvides": "GLP Pharma Standards bietet",
+    "with1hNmrD2oExchangeMassHplc": "mit 1H-NMR / D2O-Austausch, Masse, HPLC / GC, IR, Potenz nach TGA / Feuchtigkeitsgehalt und Analysezertifikat (COA). Diese Charakterisierungsdaten entsprechen den regulatorischen Richtlinien.",
+    "additionalDataLike13cNmr2dNmr": "Weitere Daten wie 13C-NMR, 2D NMR, COSY, GC-MS / LC-MS, CHNS, SOR, XRD und ein Strukturaufklärungsbericht (SER) werden auf Anfrage bereitgestellt.",
+    "usageNote": "Verwendungshinweis",
+    "thisProductIsForLaboratoryResearchAnd": "Dieses Produkt ist ausschließlich für Labor-, Forschungs- und Analysezwecke bestimmt. Es ist weder für diagnostische oder therapeutische Zwecke noch zum Verzehr durch Menschen oder Tiere vorgesehen.",
+    "disclaimer": "Disclaimer",
+    "thePaslProductInformationReflectsExistingKnowledge": "Die PASL-Produktinformationen spiegeln das vorhandene Wissen zum Zeitpunkt der Erstellung der Webseite wider. Der Käufer oder Benutzer ist dafür verantwortlich, die Artikelgenauigkeit zum Zeitpunkt der Bestellung zu überprüfen, da sich die Spezifikationen ohne vorherige Ankündigung ändern können.",
+    "relatedProducts": "Verbundene Produkte",
+    "removeFromCompare2": "Entfernen aus Vergleichen",
+    "addToCompare2": "Add To Vergleichen",
+    "moreInfo": "Mehr Infos",
+    "productApplicationsRegulatorySearchTerms": "Produktanwendungen & regulatorische Suchbegriffe",
+    "usefulProductSupplierAndRegulatorySearchTerms": "Nützliche Produkt-, Lieferanten- und regulatorische Suchbegriffe für diesen Referenzstandard.",
+    "buyHighQualityCas": "Hochwertiges CAS {{cas}} kaufen",
+    "purchaseCas": "CAS {{cas}} kaufen",
+    "casSuppliers": "Lieferanten für CAS {{cas}}",
+    "casManufacturers": "Hersteller von CAS {{cas}}",
+    "casPrice": "Preis für CAS {{cas}}",
+    "orderCas": "CAS {{cas}} bestellen",
+    "enquireCas": "CAS {{cas}} anfragen",
+    "casCost": "Kosten für CAS {{cas}}",
+    "casSupplier": "Lieferant für CAS {{cas}}",
+    "casDistributor": "Vertriebspartner für CAS {{cas}}",
+    "casForMethodValidation": "CAS {{cas}} für die Methodenvalidierung",
+    "casForAndaFiling": "CAS {{cas}} für ANDA-Einreichungen",
+    "casForForcedDegradationStudies": "CAS {{cas}} für forcierte Abbaustudien",
+    "casIdentificationStandards": "Identifizierungsstandards für CAS {{cas}}",
+    "casForDmfFiling": "CAS {{cas}} für DMF-Einreichungen",
+    "casReferenceStandard": "Referenzstandard für CAS {{cas}}",
+    "buyHighQuality": "Hochwertiges {{name}} kaufen",
+    "purchase": "{{name}} kaufen",
+    "suppliers": "Lieferanten für {{name}}",
+    "manufacturers": "Hersteller von {{name}}",
+    "price": "Preis für {{name}}",
+    "order": "{{name}} bestellen",
+    "enquire": "{{name}} anfragen",
+    "cost": "Kosten für {{name}}",
+    "supplier": "Lieferant für {{name}}",
+    "distributor": "Vertriebspartner für {{name}}",
+    "forMethodValidation": "{{name}} für die Methodenvalidierung",
+    "forAndaFiling": "{{name}} für ANDA-Einreichungen",
+    "forForcedDegradationStudies": "{{name}} für forcierte Abbaustudien",
+    "identificationStandards": "Identifizierungsstandards für {{name}}",
+    "forDmfFiling": "{{name}} für DMF-Einreichungen",
+    "referenceStandard": "Referenzstandard für {{name}}",
+    "pleaseLogInOrCreateAnAccount": "Bitte loggen Sie sich ein oder erstellen Sie ein Konto, um die",
+    "logInToDownload": "Melden Sie sich beim Download an",
+    "createAnAccount": "Erstellen Sie ein Konto",
+    "checkoutRequest": "Check-in-Anfrage",
+    "poNumberRefNumber": "PO-Nummer / Ref. Nummer",
+    "productInInquiry": "Produkt in Anfrage",
+    "processingCheckout": "Bestellung wird verarbeitet…",
+    "proceedToCheckout": "Weiter zum Checkout",
+    "loginForDocument": "Bitte melden Sie sich an, um {{document}} herunterzuladen.",
+    "familyStandards": " | Standards für {{family}}",
+    "tierRequest": "Ich bitte um ein Angebot für {{unit}} {{name}} (CAS: {{cas}})."
   },
   "chatbot": {
     "assistantTitle": "GLP KI-Assistent",
@@ -955,7 +1113,23 @@
     "sendMessage": "Nachricht senden",
     "viewProductDetails": "Vollständige Produktdetails anzeigen",
     "relatedImpurities": "Verwandte Verunreinigungen / Standards:",
-    "searchingDatabase": "Suche in GLP-Datenbank..."
+    "searchingDatabase": "Suche in GLP-Datenbank...",
+    "glpAssistant": "GLP Assistent",
+    "aiImpurityProductSearch": "AI Impurity & Produktsuche",
+    "startNewChat2": "Starten Sie den neuen Chat",
+    "targetProduct": "Zielprodukt",
+    "clickToAskAiOrView": "Klicken Sie, um AI oder View zu fragen",
+    "askAbout": "Nach {{name}} fragen",
+    "suggestedQuestions": "Vorgeschlagene Fragen:",
+    "openAiChatbot": "Open AI Chatbot",
+    "askGlpAiAssistant": "Fragen Sie GLP AI Assistant!",
+    "helloIAmTheGlpPharmaAi": "Hallo! Ich bin der ** GLP Pharma AI Assistant **.\n\nFragen Sie mich nach pharmazeutischen Verunreinigungsstandards, API-Verunreinigungen, Katalognummern oder CAS-Nummern.",
+    "hereIsTheRequestedInformation": "Hier sind die angeforderten Informationen.",
+    "sorryIEncounteredAnIssueConnectingTo": "Sorry, ich habe ein Problem mit dem AI Assistant festgestellt. Bitte überprüfen Sie Ihre Verbindung oder wenden Sie sich an unser Team unter **info@glppharmastandards.com**.",
+    "atenololImpurities": "Verunreinigungen von Atenolol",
+    "paracetamolImpurities": "Verunreinigungen von Paracetamol",
+    "dabigatranImpurities": "Verunreinigungen von Dabigatran",
+    "tellMeMore": "Mehr über {{name}} erfahren"
   },
   "validation": {
     "required": "Erforderlich",
@@ -965,6 +1139,522 @@
     "agreeTerms": "Ich stimme den",
     "termsAndConditions": "Allgemeinen Geschäftsbedingungen",
     "and": "und der",
-    "privacyPolicy": "Datenschutzerklärung zu"
+    "privacyPolicy": "Datenschutzerklärung zu",
+    "fillField": "Bitte füllen Sie dieses Feld aus.",
+    "chooseOption": "Bitte wählen Sie einen Eintrag aus der Liste.",
+    "checkBox": "Bitte aktivieren Sie dieses Kästchen, um fortzufahren.",
+    "emailAddress": "Bitte geben Sie eine E-Mail-Adresse ein."
+  },
+  "catalogueGuides": {
+    "api-impurities-and-reference-standards": {
+      "title": "API-Verunreinigungen und pharmazeutische Referenzstandards",
+      "subtitle": "Zuverlässige Analysematerialien für die pharmazeutische Forschung und Qualitätskontrolle",
+      "paragraphs": [
+        "API-Verunreinigungen sind unerwünschte chemische Substanzen, die in pharmazeutischen Wirkstoffen (APIs) oder fertigen pharmazeutischen Produkten enthalten sein können. Diese Verunreinigungen können von Ausgangsstoffen, synthetischen Zwischenprodukten, Nebenreaktionen, Abbauwegen, Herstellungsverfahren oder Lagerbedingungen stammen.",
+        "Die Identifizierung, Charakterisierung und Kontrolle von pharmazeutischen Verunreinigungen sind für die Aufrechterhaltung der Wirkstoffqualität, die Festlegung von Verunreinigungsspezifikationen und die Unterstützung der Einhaltung gesetzlicher Vorschriften unerlässlich.",
+        "Pharmazeutische Verunreinigungsreferenzstandards sind charakterisierte Verbindungen, die zur Identifizierung, Quantifizierung und Überwachung spezifischer Verunreinigungen während analytischer Tests verwendet werden. Sie spielen eine wichtige Rolle bei der Profilierung von Verunreinigungen, bei der Entwicklung analytischer Methoden, bei der Validierung von Methoden, bei stabilitätsanzeigenden Studien und bei der routinemäßigen Qualitätskontrolle.",
+        "Für API-Hersteller unterstützen diese Standards prozessbezogene Verunreinigungsuntersuchungen und Verunreinigungskontrollstrategien. Für Formulierungshersteller helfen sie, Abbauprodukte zu bewerten und die Produktstabilität zu überwachen. CROs und Analyselaboratorien verwenden Verunreinigungsstandards, um Methoden wie HPLC, UPLC, GC und LC-MS zu entwickeln und zu validieren.",
+        "GLP Pharma Standards bietet ein umfangreiches Portfolio an API-Verunreinigungen, Abbauverunreinigungen, prozessbezogenen Verunreinigungen, pharmazeutischen Referenzstandards, Arbeitsstandards und Sekundärstandards.",
+        "Unsere Verbindungen werden mit einem Analysezertifikat und relevanten analytischen Charakterisierungsdaten geliefert, je nach Produktverfügbarkeit und Anforderungen. Wir bieten auch kundenspezifische Synthese, Isolierung und Charakterisierung von Verunreinigungen, die kommerziell nicht leicht verfügbar sind.",
+        "GLP Pharma Standards bietet Referenzstandards für Verunreinigungen an, die mit USP, EP, BP, IP, JP und anderen wichtigen Pharmakopöen konform sind.",
+        "Entdecken Sie unser umfangreiches Sortiment an API-Verunreinigungen und pharmazeutischen Referenzstandards unten."
+      ],
+      "ctaText": "Erkunden Sie unseren API-Verunreinigungen & Referenzstandards Katalog"
+    },
+    "nitroso-impurities": {
+      "title": "Nitrosaminverunreinigungen und NDSRI-Referenznormen",
+      "subtitle": "Hohe Reinheitsstandards für die Bewertung mutagener Spurenverunreinigungen",
+      "paragraphs": [
+        "Nitrosamin-Verunreinigungen sind eine Klasse von chemischen Verbindungen, die die N-Nitroso-funktionelle Gruppe (-N=O) enthalten, die an ein Amin gebunden ist. Sie können sich bilden, wenn Amine mit Nitrosierungsmitteln wie Nitriten unter sauren Bedingungen während der Arzneimittelsynthese, Formulierung oder Lagerung reagieren.",
+        "Diese Kategorie umfasst kleinmolekulare Nitrosamine und Nitrosamin-Drug-Substance-Related Impurities (NDSRIs) - Nitrosamine, die strukturell mit einer API oder ihren Fragmenten verwandt sind."
+      ],
+      "specialSection": {
+        "heading": "Warum sind FDA und andere globale Gesundheitsbehörden besonders auf Nitrosamine?",
+        "paragraphs": [
+          "Nitrosamine werden von der US-amerikanischen FDA, EMA und anderen globalen Gesundheitsbehörden aufgrund ihrer außergewöhnlich hohen mutagenen und karzinogenen Potenz sogar bei sehr niedrigen Nanogramm-Werten unter die \"Cohort of Concern\" eingestuft. Aufgrund dieses Risikos unterliegen sie strengen Grenzwerten, einer strengen Risikobewertung und analytischen Untersuchungen auf Spurenebene in pharmazeutischen Produkten.",
+          "Pharmazeutische Hersteller und Analyselaboratorien verwenden Nitrosamin-Referenzstandards für die Entwicklung von Methoden, die Analyse auf Spurenebene, die Identifizierung von Verunreinigungen, Bestätigungstests und behördliche Vorlagen.",
+          "GLP Pharma Standards liefert spezialisierte Nitrosamin-Verunreinigungsstandards und NDSRI-Forschungsverbindungen, einschließlich der kundenspezifischen Synthese komplexer Nitrosamine mit vollständiger analytischer Charakterisierung. Wir unterstützen auch Nitrosaminbildungsstudien mit gezielter Forschung und dokumentierten analytischen Erkenntnissen."
+        ]
+      },
+      "ctaText": "Entdecken Sie unsere Nitrosamin Verunreinigungen & NDSRI Standards"
+    },
+    "peptides": {
+      "title": "Peptide & Peptide-Related Impurity Standards",
+      "subtitle": "Präzisionsreferenzstandards für komplexe Peptidtherapeutika",
+      "paragraphs": [
+        "Peptide sind Verbindungen, die aus Aminosäuren bestehen, die durch Peptidbindungen verbunden sind und in der pharmazeutischen Forschung, therapeutischen Entwicklung und biochemischen Anwendungen weit verbreitet sind.",
+        "Die Kontrolle der Verunreinigung in Peptiden ist entscheidend, da selbst kleine Veränderungen die Wirksamkeit und Immunogenität beeinflussen können. Peptidbezogene Verunreinigungen können während der Synthese, Reinigung, Formulierung oder Lagerung auftreten. Hierzu können Deletionssequenzen, Insertionssequenzen, verkürzte Peptide, oxidierte Peptide, deamidierte Produkte und andere strukturell modifizierte Peptidvarianten gehören.",
+        "Eine genaue Charakterisierung von Peptidverunreinigungen ist wichtig für die Entwicklung analytischer Methoden, das Profiling von Verunreinigungen und die Beurteilung der pharmazeutischen Qualität.",
+        "GLP Pharma Standards bietet Peptid-bezogene Verunreinigungsstandards, modifizierte Peptide, speziell synthetisierte Peptid-Forschungsverbindungen, Peptidfragmente und Deletionssequenzen zur Unterstützung von Pharmaherstellern, Biotechnologie-Unternehmen und Forschungslabors.",
+        "Unsere Fähigkeiten umfassen die Entwicklung ausgewählter komplexer Peptidverunreinigungen und deren Charakterisierung mit geeigneten Analysetechniken, einschließlich chromatographischer und massenspektrometrischer Methoden."
+      ],
+      "ctaText": "Erkunden Sie Peptide & Peptid Impurity Standards"
+    },
+    "isotope-labelled-compounds": {
+      "title": "Stabile isotopenmarkierte Verbindungen",
+      "subtitle": "Präzisionsmaterialien für Advanced Analytical Research",
+      "paragraphs": [
+        "Stabile isotopenmarkierte Verbindungen sind Moleküle, in denen ein oder mehrere Atome durch stabile Isotope wie Deuterium (2H), Kohlenstoff-13 (13C), Stickstoff-15 (15N) oder Sauerstoff-18 (18O) ersetzt sind.",
+        "Diese Verbindungen werden häufig als interne Standards in der LC-MS/MS- und GC-MS-Analyse, der Entwicklung bioanalytischer Methoden, der pharmakokinetischen Forschung, metabolischen Studien und quantitativen analytischen Tests verwendet.",
+        "Stabile, mit Isotopen gekennzeichnete interne Standards können die analytische Zuverlässigkeit verbessern, indem sie die Verluste bei der Probenvorbereitung, Matrixeffekte und Variationen der Instrumentenreaktion kompensieren.",
+        "GLP Pharma Standards bietet ausgewählte stabile isotopenmarkierte pharmazeutische Verbindungen, Verunreinigungsstandards und maßgeschneiderte Forschungsmoleküle. Unsere Fähigkeiten umfassen die Beschaffung und kundenspezifische Synthese von markierten Verbindungen für spezialisierte analytische Anwendungen."
+      ],
+      "ctaText": "Erkunden Sie stabile isotopenmarkierte Verbindungen"
+    },
+    "metabolites": {
+      "title": "Arzneimittelmetaboliten und Metaboliten-Referenzstandards",
+      "subtitle": "Unterstützung des Arzneimittelmetabolismus und der bioanalytischen Forschung",
+      "paragraphs": [
+        "Arzneimittelmetaboliten sind Verbindungen, die gebildet werden, wenn ein Arzneimittel innerhalb eines biologischen Systems eine chemische oder enzymatische Transformation erfährt. Metabolismus kann strukturell modifizierte Verbindungen durch Oxidation, Reduktion, Hydrolyse, Konjugation und andere biochemische Wege produzieren.",
+        "Metabolitenreferenzstandards sind für Studien zum Arzneimittelstoffwechsel, pharmakokinetische Untersuchungen, Metabolitenidentifizierung, Entwicklung bioanalytischer Methoden und analytische Charakterisierung wertvoll.",
+        "GLP Pharma Standards liefert ausgewählte Arzneimittelmetaboliten, Metaboliten-bezogene Verunreinigungen und maßgeschneiderte Metabolitenforschungsverbindungen für pharmazeutische und Vertragsforschungsanwendungen.",
+        "Unsere technischen Fähigkeiten unterstützen die Synthese und Charakterisierung komplexer Metabolitenstrukturen, einschließlich ausgewählter Oxidations-, Hydroxylierungs-, Demethylierungs- und anderer Biotransformationsprodukte."
+      ],
+      "ctaText": "Erkunden Sie Arzneimittelmetaboliten & Metabolite Standards"
+    },
+    "cro-molecules": {
+      "title": "CRO Moleküle & Dedicated Contract Research Projekte",
+      "subtitle": "Maßgeschneiderte Molekularforschung und Vollzeit-Projektunterstützung",
+      "paragraphs": [
+        "GLP Pharma Standards bietet kundenspezifische molekulare Synthese und spezielle Forschungsunterstützung für Vertragsforschungsorganisationen (CROs), Pharmaunternehmen und spezialisierte chemische Forschungsteams.",
+        "Wir übernehmen Projekte mit: Komplexe organische Moleküle, Forschungszwischenprodukte, Verunreinigungsverbindungen und andere maßgeschneiderte chemische Strukturen. Alle Projekte werden basierend auf den spezifischen Anforderungen des Kunden, der Zielstruktur, der Menge und dem Zeitplan ausgeführt."
+      ],
+      "specialSection": {
+        "heading": "Dedizierte Vollzeit (FT) Projektunterstützung",
+        "paragraphs": [
+          "Zusätzlich zur individuellen Synthese von Verbindungen bietet GLP Pharma Standards dedizierte Full-Time (FT) projektbasierte Forschungsunterstützung für langfristige Programme, die fokussiertes Fachwissen in der synthetischen Chemie, technische Koordination und vertrauliche Projektdurchführung erfordern."
+        ],
+        "subheading": "Warum mit GLP für CRO-Projekte zusammenarbeiten?",
+        "points": [
+          "Dediziertes Chemie-Team für Ihr Projekt",
+          "Vertrauliche & IP-geschützte Ausführung",
+          "Regelmäßige technische Updates",
+          "Flexible Engagement-Modelle"
+        ]
+      },
+      "ctaText": "Entdecken Sie unsere CRO-Moleküle"
+    },
+    "phyto-chemicals": {
+      "title": "Phytochemikalien und Referenznormen für natürliche Produkte",
+      "subtitle": "Forschungsmaterialien für die Analyse natürlicher Produkte",
+      "paragraphs": [
+        "Phytochemikalien sind natürlich vorkommende chemische Bestandteile, die in Pflanzen vorkommen. Dazu gehören Alkaloide, Flavonoide, Terpenoide, Glykoside, phenolische Verbindungen und andere Naturstoffklassen.",
+        "Diese Verbindungen werden in der Naturproduktforschung, der botanischen Analyse, der phytochemischen Profilierung, der Entwicklung analytischer Methoden und der Qualitätsbewertung pflanzlicher Materialien verwendet.",
+        "GLP Pharma Standards liefert ausgewählte phytochemische Referenzmaterialien und natürliche Produktforschungsverbindungen für pharmazeutische, analytische und akademische Forschungsanwendungen.",
+        "Unsere Angebote unterstützen die Identifizierung, Charakterisierung und quantitative Analyse von pflanzlichen chemischen Bestandteilen."
+      ],
+      "ctaText": "Erkunden Sie Phytochemikalien und natürliche Produktstandards"
+    },
+    "intermediates": {
+      "title": "Pharmazeutische Zwischenprodukte und komplexe organische Moleküle",
+      "subtitle": "Fortgeschrittene Intermediate für pharmazeutische Forschung und Synthese",
+      "paragraphs": [
+        "Pharmazeutische Zwischenprodukte sind chemische Verbindungen, die während der mehrstufigen Synthese von pharmazeutischen Wirkstoffen und anderen komplexen organischen Molekülen hergestellt werden.",
+        "Komplexe Zwischenprodukte können spezielles Reaktionsdesign, mehrstufige Synthese, stereochemische Steuerung und fortschrittliche Reinigungstechniken erfordern.",
+        "GLP Pharma Standards bietet eine Reihe von pharmazeutischen Zwischenprodukten und verfügt über Fähigkeiten zur Entwicklung und Lieferung strukturell komplexer, fortschrittlicher und kundenspezifisch synthetisierter Zwischenprodukte für die pharmazeutische Forschung und Prozessentwicklung.",
+        "Wir unterstützen Kunden mit anspruchsvollen molekularen Strukturen, einschließlich chiraler, heterocyclischer, hochpotenter Zwischenprodukte und Verbindungen, die spezielle synthetische Ansätze erfordern, vorbehaltlich der technischen Machbarkeit."
+      ],
+      "ctaText": "Entdecken Sie unsere pharmazeutischen Intermediates"
+    },
+    "catalysts": {
+      "title": "Katalysatoren für die pharmazeutische und chemische Forschung",
+      "subtitle": "Unterstützung der effizienten und selektiven chemischen Synthese",
+      "paragraphs": [
+        "Katalysatoren sind Substanzen, die chemische Reaktionen beschleunigen, ohne in der Gesamtreaktion verbraucht zu werden. Sie sind essentiell für die Entwicklung pharmazeutischer Prozesse, die organische Synthese und die Herstellung von chemischen Spezialverbindungen.",
+        "Katalysatoren können Reaktionseffizienz, Selektivität, Umsatz und Prozessleistung verbessern. Je nach Anwendung können sie bei der Hydrierung, Oxidation, Reduktion, Kreuzkupplung und asymmetrischen Synthese eingesetzt werden.",
+        "GLP Pharma Standards bietet ausgewählte Katalysatoren und katalysatorbezogene Forschungsmaterialien für pharmazeutische und spezielle chemische Anwendungen an.",
+        "Wir unterstützen Forschungslaboratorien und Prozessentwicklungsteams mit Materialien, die ihren Anforderungen an synthetische Forschung entsprechen, je nach technischer Machbarkeit und Verfügbarkeit."
+      ],
+      "ctaText": "Entdecken Sie Katalysatoren und Forschungschemikalien"
+    },
+    "fine-chemicals": {
+      "title": "Feine Chemikalien & Spezialforschung Chemikalien",
+      "subtitle": "Auftragsbasierte Versorgung für Forschungs- und Industrieanwendungen",
+      "paragraphs": [
+        "Feinchemikalien sind hochwertige chemische Substanzen, die nach definierten Spezifikationen für spezialisierte Anwendungen in der pharmazeutischen Forschung, der chemischen Synthese und der Laborentwicklung hergestellt oder geliefert werden.",
+        "GLP Pharma Standards kann ausgewählte Feinchemikalien und Spezialforschungsverbindungen auf einer auftragsbasierten Lieferbasis anbieten, je nach Kundenanforderungen, Produktverfügbarkeit und technischer Machbarkeit.",
+        "Senden Sie uns Ihre Struktur / CAS / Spezifikation, und wir werden die Machbarkeit, den Zeitplan und die Preisgestaltung bewerten.",
+        "Unsere Beschaffungs- und Lieferunterstützung umfasst eine Vielzahl von organischen Verbindungen, Spezialreagenzien und Forschungschemikalien, die in der chemischen und pharmazeutischen Entwicklung verwendet werden."
+      ],
+      "ctaText": "Erkundigen Sie sich nach Feinchemikalien"
+    },
+    "agro-chemicals": {
+      "title": "Agrochemikalien und landwirtschaftliche Forschungsverbindungen",
+      "subtitle": "Maßgeschneidertes Angebot für agrochemische Forschungsanwendungen",
+      "paragraphs": [
+        "Agrochemikalien umfassen chemische Substanzen, die in der Agrarchemie, der Pflanzenschutzforschung und verwandten analytischen Anwendungen verwendet oder untersucht werden.",
+        "Die agrochemische Forschung kann Wirkstoffe, synthetische Zwischenprodukte, Abbauprodukte, Verunreinigungsreferenzmaterialien und andere chemische Spezialstoffe umfassen.",
+        "GLP Pharma Standards kann auf Bestellung liefern: Agrochemikalien - Wirkstoffe, Zwischenprodukte, Verunreinigungen und Referenzstandards für agrochemische F & E und analytische Tests.",
+        "Wir unterstützen Formulierungsentwicklung, Rückstandsstudien und die Generierung regulatorischer Daten für Pflanzenschutzmittel.",
+        "Die Lieferung unterliegt der Verfügbarkeit der Produkte, den regulatorischen Anforderungen und der technischen Machbarkeit."
+      ],
+      "ctaText": "Erkundigen Sie sich nach agrochemischen Forschungsmaterialien"
+    },
+    "phytochemicals": {
+      "title": "Phytochemikalien und Referenznormen für natürliche Produkte",
+      "subtitle": "Forschungsmaterialien für die Analyse natürlicher Produkte",
+      "paragraphs": [
+        "Phytochemikalien sind natürlich vorkommende chemische Bestandteile, die in Pflanzen vorkommen. Dazu gehören Alkaloide, Flavonoide, Terpenoide, Glykoside, phenolische Verbindungen und andere Naturstoffklassen.",
+        "Diese Verbindungen werden in der Naturproduktforschung, der botanischen Analyse, der phytochemischen Profilierung, der Entwicklung analytischer Methoden und der Qualitätsbewertung pflanzlicher Materialien verwendet.",
+        "GLP Pharma Standards liefert ausgewählte phytochemische Referenzmaterialien und natürliche Produktforschungsverbindungen für pharmazeutische, analytische und akademische Forschungsanwendungen.",
+        "Unsere Angebote unterstützen die Identifizierung, Charakterisierung und quantitative Analyse von pflanzlichen chemischen Bestandteilen."
+      ],
+      "ctaText": "Erkunden Sie Phytochemikalien und natürliche Produktstandards"
+    }
+  },
+  "galleryPhotos": {
+    "photo1": {
+      "title": "Präzision Chemische Extraktion & Lösungsanalyse",
+      "description": "Quantitative chemische Bewertung und Phasentrennung mit kalibrierten volumetrischen Glaswaren in unserer analytischen Testsuite.",
+      "category": "Analytische Prüfung & Nasschemie",
+      "badge": "Analysesuite"
+    },
+    "photo2": {
+      "title": "Micro-Pipetting & Colorimetric Assay Profiling",
+      "description": "Vorbereitung der Proben auf Verunreinigungen und volumetrische Assays nach strengen Standardprüfprotokollen.",
+      "category": "Qualitätskontrolle & Assay Validation",
+      "badge": "Qualitätskontrolle"
+    },
+    "photo3": {
+      "title": "Rotationsvakuumverdampfung und Lösungsmittelrückgewinnung",
+      "description": "Kontrollierte Niedertemperatur-Lösungsmitteldestillation, die die Integrität von hitzeempfindlichen API-Verunreinigungen und Zwischenprodukten sicherstellt.",
+      "category": "Organische Synthese & Isolation",
+      "badge": "Synthesis Lab"
+    },
+    "photo4": {
+      "title": "Hochpräzise volumetrische Reagenstitration",
+      "description": "Sorgfältige quantitative Titration und Reagenzstandardisierung für Verunreinigungsreferenzmaterialien.",
+      "category": "Analytische Prüfung & Qualitätssicherung",
+      "badge": "Nasschemie"
+    },
+    "photo5": {
+      "title": "Multidisziplinäres R&D-Forschungsteam",
+      "description": "Erfahrene synthetische Chemiker und analytische Forscher, die Synthesewege vor unseren modernen Dunstabzugshauben untersuchen.",
+      "category": "R&D Infrastruktur & Zusammenarbeit",
+      "badge": "Forschungsteam"
+    },
+    "photo6": {
+      "title": "Chemical Fume Hood Reaktionsarbeitsplatz",
+      "description": "Ausgestattet mit digitalen magnetischen Heizrührern, Rückflusskühlern und Laminarabgas mit hohem Durchfluss für eine sichere Reaktionshandhabung.",
+      "category": "Organische Synthese & Reaktionsüberwachung",
+      "badge": "Abschaum Hood Bay"
+    },
+    "photo7": {
+      "title": "Digitales pH- und elektroanalytisches Potentiometer",
+      "description": "Hochgenaue pH-Werte und elektrochemische Verifizierung in wässrigen und organischen Reaktionsmatrizen.",
+      "category": "Instrumentierung & QC Testing",
+      "badge": "Instrumentierung"
+    },
+    "photo8": {
+      "title": "Automatische Rotationsdestillations- und Kondensationseinheit",
+      "description": "Fortgeschrittene vakuumgesteuerte Rotationsverdampfung, die eine hochreine Konzentration von Verbindungen für Gramm- bis Multi-Gramm-Chargen ermöglicht.",
+      "category": "Prozesschemie & Lösemittel-Stripping",
+      "badge": "Destillationssuite"
+    },
+    "photo9": {
+      "title": "präparative Säulenchromatographie und Reinigung",
+      "description": "Stationäre Phasensäulenfraktionierung zur Isolierung von Spurenisomeren und komplexen Verunreinigungen, um > zu erreichen95-98% chemische Reinheit.",
+      "category": "Reinigung & Spurenverunreinigung Isolation",
+      "badge": "Reinigungslabor"
+    },
+    "photo10": {
+      "title": "Automatisierte Flash Chromatography Workstation",
+      "description": "Digitaler Touchscreen-Fraktionssammler mit automatisierter Gradienten-Elution und UV-Detektor für schnelle, wiederholbare Compound-Reinigung.",
+      "category": "Fortgeschrittene Chromatographie und Isolation",
+      "badge": "Flash-Chromatographie"
+    },
+    "photo11": {
+      "title": "präparative Separation & Flash Chromatography Lab",
+      "description": "Vollständige Labor-Perspektive von automatisierten Flash-Reinigungsgeräten, die von Lösungsmittelreservoirs und speziellen Analysesäulen unterstützt werden.",
+      "category": "Fortgeschrittene Chromatographie und Isolation",
+      "badge": "Vorbereitendes Labor"
+    },
+    "photo12": {
+      "title": "Physikalische und optische analytische Inspektionsstation",
+      "description": "Spezialisierte optische und thermische Prüfgeräte, die eine strenge Überprüfung der physikalischen Parameter für jeden synthetisierten Standard gewährleisten.",
+      "category": "Spektroskopische und physikalische Charakterisierung",
+      "badge": "Charakterisierung"
+    }
+  },
+  "catalogueCopy": {
+    "metabolites": {
+      "subtitle": "Unterstützung von Arzneimittelmetabolismus, Pharmakokinetik und bioanalytischer Forschung",
+      "description": "GLP Pharma Standards liefert ausgewählte Arzneimittelmetaboliten, Metaboliten-bezogene Verunreinigungen und maßgeschneiderte Metabolitenforschungsverbindungen für pharmazeutische und Vertragsforschungsanwendungen. Unsere technischen Fähigkeiten unterstützen die Synthese und Charakterisierung komplexer Metabolitenstrukturen, einschließlich ausgewählter Oxidations-, Hydroxylierungs-, Demethylierungs- und anderer Biotransformationsprodukte."
+    },
+    "cro-molecules": {
+      "description": "Wir übernehmen Projekte mit: Komplexe organische Moleküle, Forschungszwischenprodukte, Verunreinigungsverbindungen und andere maßgeschneiderte chemische Strukturen. Alle Projekte werden basierend auf den spezifischen Anforderungen des Kunden, der Zielstruktur, der Menge und dem Zeitplan ausgeführt.",
+      "description2": "Dedizierte Full-Time (FT) Projektunterstützung:",
+      "description3": "• Engagiertes Chemie-Team für Ihr Projekt",
+      "description4": "• Vertrauliche und IP-geschützte Ausführung",
+      "description5": "• Regelmäßige technische Updates und Projekt-Meilenstein-Tracking",
+      "description6": "• Flexible Engagement Modelle"
+    },
+    "intermediates": {
+      "description": "Pharmazeutische Zwischenprodukte sind chemische Verbindungen, die während der mehrstufigen Synthese von pharmazeutischen Wirkstoffen und anderen komplexen organischen Molekülen hergestellt werden. Komplexe Zwischenprodukte können spezielles Reaktionsdesign, mehrstufige Synthese, stereochemische Steuerung und fortschrittliche Reinigungstechniken erfordern.",
+      "description2": "GLP Pharma Standards bietet eine Reihe von pharmazeutischen Zwischenprodukten und verfügt über Fähigkeiten zur Entwicklung und Lieferung strukturell komplexer, fortschrittlicher und kundenspezifisch synthetisierter Zwischenprodukte für die pharmazeutische Forschung und Prozessentwicklung. Wir unterstützen Kunden mit anspruchsvollen molekularen Strukturen, einschließlich chiraler, heterocyclischer, hochpotenter Zwischenprodukte und Verbindungen, die spezielle synthetische Ansätze erfordern, vorbehaltlich der technischen Machbarkeit."
+    },
+    "groups": {
+      "apisAndIntermediates": "APIs und Intermediates"
+    },
+    "fine-chemicals": {
+      "description": "GLP Pharma Standards bietet ausgewählte Feinchemikalien und Spezialforschungsverbindungen auf einer auftragsbasierten Lieferbasis an, je nach Kundenanforderungen, Produktverfügbarkeit und technischer Machbarkeit. Senden Sie uns Ihre Struktur, CAS-Nummer oder Spezifikation, und wir werden die Machbarkeit, den Zeitplan und die Preisgestaltung bewerten. Unsere Beschaffungs- und Lieferunterstützung umfasst eine Vielzahl von organischen Verbindungen, Spezialreagenzien und Forschungschemikalien, die in der chemischen und pharmazeutischen Entwicklung verwendet werden."
+    },
+    "agro-chemicals": {
+      "subtitle": "Maßgeschneidertes Angebot für agrochemische Forschung, Pflanzenschutz & Rückstandsanalyse",
+      "description": "Agrochemikalien umfassen chemische Substanzen, die in der Agrarchemie, der Pflanzenschutzforschung und verwandten analytischen Anwendungen verwendet oder untersucht werden. Die agrochemische Forschung kann Wirkstoffe, synthetische Zwischenprodukte, Abbauprodukte, Verunreinigungsreferenzmaterialien und andere chemische Spezialstoffe umfassen.",
+      "description2": "GLP Pharma Standards liefert auf Auftragsbasis: Agrochemikalien - Wirkstoffe, Zwischenprodukte, Verunreinigungen und Referenzstandards für agrochemische Forschung und Entwicklung sowie analytische Tests. Wir unterstützen die Formulierungsentwicklung, Rückstandsstudien und die Generierung regulatorischer Daten für Pflanzenschutzmittel, je nach Produktverfügbarkeit, regulatorischen Anforderungen und technischer Machbarkeit."
+    },
+    "catalysts": {
+      "subtitle": "Unterstützung der effizienten, hochkonversionsfähigen und selektiven chemischen Synthese",
+      "description": "Katalysatoren verbessern Reaktionseffizienz, Selektivität, Umsatz und Prozessleistung. Je nach Anwendung können sie bei der Hydrierung, Oxidation, Reduktion, Kreuzkupplung und asymmetrischen Synthese eingesetzt werden.",
+      "description2": "GLP Pharma Standards bietet ausgewählte Katalysatoren und katalysatorbezogene Forschungsmaterialien für pharmazeutische und spezielle chemische Anwendungen an. Wir unterstützen Forschungslaboratorien und Prozessentwicklungsteams mit Materialien, die ihren Anforderungen an synthetische Forschung entsprechen, je nach technischer Machbarkeit und Verfügbarkeit."
+    },
+    "phyto-chemicals": {
+      "subtitle": "Forschungsmaterialien für Natural Product Analysis & Botanical Profiling",
+      "description": "GLP Pharma Standards liefert ausgewählte phytochemische Referenzmaterialien und natürliche Produktforschungsverbindungen für pharmazeutische, analytische und akademische Forschungsanwendungen. Unsere Angebote unterstützen die Identifizierung, Charakterisierung und quantitative Analyse von pflanzlichen chemischen Bestandteilen."
+    },
+    "peptides": {
+      "description": "Die Kontrolle der Verunreinigung in Peptiden ist entscheidend, da selbst kleine Veränderungen die Wirksamkeit und Immunogenität beeinflussen können. Peptidbezogene Verunreinigungen können während der Synthese, Reinigung, Formulierung oder Lagerung auftreten. Hierzu können Deletionssequenzen, Insertionssequenzen, verkürzte Peptide, oxidierte Peptide, deamidierte Produkte und andere strukturell modifizierte Peptidvarianten gehören. Eine genaue Charakterisierung von Peptidverunreinigungen ist wichtig für die Entwicklung analytischer Methoden, das Profiling von Verunreinigungen und die Beurteilung der pharmazeutischen Qualität.",
+      "description2": "GLP Pharma Standards bietet Peptid-bezogene Verunreinigungsstandards, modifizierte Peptide, speziell synthetisierte Peptid-Forschungsverbindungen, Peptidfragmente und Deletionssequenzen zur Unterstützung von Pharmaherstellern, Biotechnologie-Unternehmen und Forschungslabors. Unsere Fähigkeiten umfassen die Entwicklung ausgewählter komplexer Peptidverunreinigungen und deren Charakterisierung mit geeigneten Analysetechniken, einschließlich chromatographischer und massenspektrometrischer Methoden."
+    },
+    "isotope-labelled-compounds": {
+      "subtitle": "Precision Interne Standards für Advanced Analytical & Bioanalytical Research",
+      "description": "Diese Verbindungen werden häufig als interne Standards in der LC-MS/MS- und GC-MS-Analyse, der Entwicklung bioanalytischer Methoden, der pharmakokinetischen Forschung, metabolischen Studien und quantitativen analytischen Tests verwendet. Stabile, mit Isotopen gekennzeichnete interne Standards verbessern die analytische Zuverlässigkeit, indem sie die Verluste bei der Probenvorbereitung, Matrixeffekte und Variationen der Instrumentenreaktion kompensieren."
+    },
+    "nitroso-impurities": {
+      "description": "Nitrosamin-Verunreinigungen sind eine Klasse von chemischen Verbindungen, die die N-Nitroso-funktionelle Gruppe (-N=O) enthalten, die an ein Amin gebunden ist. Sie können sich bilden, wenn Amine mit Nitrosierungsmitteln wie Nitriten unter sauren Bedingungen während der Arzneimittelsynthese, Formulierung oder Lagerung reagieren. Diese Kategorie umfasst kleinmolekulare Nitrosamine und Nitrosamin-Drug-Substance-Related Impurities (NDSRIs) - Nitrosamine, die strukturell mit einer API oder ihren Fragmenten verwandt sind.",
+      "description2": "Warum sind die US FDA, EMA und globale Gesundheitsbehörden besonders auf Nitrosamine?"
+    },
+    "api-impurities-and-reference-standards": {
+      "description": "API-Verunreinigungen sind unerwünschte chemische Substanzen, die in pharmazeutischen Wirkstoffen (APIs) oder fertigen pharmazeutischen Produkten enthalten sein können. Diese Verunreinigungen können von Ausgangsstoffen, synthetischen Zwischenprodukten, Nebenreaktionen, Abbauwegen, Herstellungsverfahren oder Lagerbedingungen stammen. Die Identifizierung, Charakterisierung und Kontrolle von pharmazeutischen Verunreinigungen sind für die Aufrechterhaltung der Wirkstoffqualität, die Festlegung von Verunreinigungsspezifikationen und die Unterstützung der Einhaltung gesetzlicher Vorschriften unerlässlich.",
+      "description2": "GLP Pharma Standards bietet ein umfangreiches Portfolio an API-Verunreinigungen, Abbauverunreinigungen, prozessbezogenen Verunreinigungen, pharmazeutischen Referenzstandards, Arbeitsstandards und Sekundärstandards. Unsere Verbindungen werden mit einem Analysezertifikat und relevanten analytischen Charakterisierungsdaten geliefert, je nach Produktverfügbarkeit und Anforderungen. Wir bieten auch kundenspezifische Synthese, Isolierung und Charakterisierung von Verunreinigungen, die kommerziell nicht leicht verfügbar sind."
+    }
+  },
+  "catalogueValues": {
+    "offWhiteToPaleYellowWaxySolid": "Wachsartiger Feststoff, cremeweiß bis blassgelb",
+    "paleYellowSolid": "Feststoff, blassgelb",
+    "offWhiteToPaleYellowSemiSolid": "Halbfest bis fest, cremeweiß bis blassgelb",
+    "colorlessLowMeltingSolid": "Feststoff mit niedrigem Schmelzpunkt, farblos",
+    "paleYellowToPaleBrownOilyLiquid": "Ölige Flüssigkeit, blassgelb bis blassbraun",
+    "offWhiteToPaleYellowColorSolid": "Feststoff, cremeweiß bis blassgelb",
+    "whiteToOffWhiteColorPowder": "Pulver, weiß bis cremeweiß",
+    "paleYellowToYellowSolid": "Feststoff, blassgelb bis gelb",
+    "yellowToBrownColorSolid": "Feststoff, gelb bis braun",
+    "paleBeigeToDarkBrownColorSolid": "Feststoff, blassbeige bis dunkelbraun",
+    "offWhiteToWhiteColourSolid": "Feststoff, cremeweiß bis weiß",
+    "palePurpleToBlueshGreenColorSolid": "Feststoff, blassviolett bis bläulich grün",
+    "storeAt2CTo8C": "Bei 2°C bis 8°C lagern. Vor Licht und Feuchtigkeit schützen.",
+    "paleYellowToColorlessLiquid": "Flüssigkeit, blassgelb bis farblos",
+    "whiteToBrownColorSolid": "Feststoff, weiß bis braun",
+    "whiteToOffWhiteLowMeltingSolid": "Niedrigschmelzender Feststoff bis Feststoff, weiß bis cremeweiß",
+    "whiteToOffWhiteCrystalSolidTo": "Kristalliner Feststoff bis halbfester Stoff, weiß bis cremeweiß",
+    "yellowSolid": "Feststoff, gelb",
+    "colorLessToPaleYellowColorLiquid": "Flüssigkeit, farblos bis blassgelb",
+    "whiteToOffWhiteColorHygroscopicSolid": "Hygroskopischer Feststoff, weiß bis cremeweiß",
+    "metabolite": "Metabolit",
+    "offWhiteToGrayColorHygroscopicSolid": "Hygroskopischer Feststoff, cremeweiß bis grau",
+    "offWhiteToWhiteColorPowder": "Pulver, cremeweiß bis weiß",
+    "offWhiteToPaleYellowSolid": "Feststoff, cremeweiß bis blassgelb",
+    "whiteToOffWhiteColorHygroscopicSolid2": "Hygroskopischer Feststoff, weiß bis cremeweiß",
+    "20CRefrigerator": "Kühlgerät bei -20°C",
+    "offWhiteColorSolidToPaleYellow": "Feststoff, cremeweiß bis blassgelb",
+    "offWhiteToPaleYellowHygroscopicSolid": "Hygroskopischer Feststoff, cremeweiß bis blassgelb",
+    "paleYellowToPaleBrownColorSolid": "Feststoff, blassgelb bis blassbraun",
+    "paleBrownToLightBeigeSolid": "Feststoff, blassbraun bis hellbeige",
+    "offWhiteToWhiteSolid": "Feststoff, cremeweiß bis weiß",
+    "lightYellowToPaleBrownColorSolid": "Feststoff, hellgelb bis blassbraun",
+    "yellowToPaleYellowColorLiquid": "Flüssigkeit, gelb bis blassgelb",
+    "offWhiteSolid": "Feststoff, cremeweiß",
+    "paleYellowToOffWhiteColorSolid": "Feststoff, blassgelb bis cremeweiß",
+    "paleYellowToPaleBrownColorHygroscopic": "Hygroskopischer Feststoff, blassgelb bis blassbraun",
+    "underSynthesis": "In Synthese",
+    "paleYellowToYellowColorGummyLiquid": "Gummiartige Flüssigkeit, blassgelb bis gelb",
+    "offWhiteToWhiteColorSolid": "Feststoff, cremeweiß bis weiß",
+    "paleYellowToYellowColorLiquid": "Flüssigkeit, blassgelb bis gelb",
+    "paleBrownToBrownColorLiquid": "Flüssigkeit, blassbraun bis braun",
+    "paleBrownToBrownColorLowMelting": "Feststoff mit niedrigem Schmelzpunkt, blassbraun bis braun",
+    "stableIsotope": "Stabiles Isotop",
+    "colorlessToPaleYellowColorLiquid": "Flüssigkeit, farblos bis blassgelb",
+    "colorLessToPaleYellowColorOil": "Öl, farblos bis blassgelb",
+    "offWhiteColorSolid": "Feststoff, cremeweiß",
+    "whiteToPaleYellowColorSolid": "Feststoff, weiß bis blassgelb",
+    "peptideImpurity": "Peptidverunreinigung",
+    "offWhiteToWhiteColorSolid2": "Feststoff, cremeweiß bis weiß",
+    "colorLessToPaleYellowLiquid": "Flüssigkeit, farblos bis blassgelb",
+    "brownToLightBrownColorSolid": "Feststoff, braun bis hellbraun",
+    "colorLessToPaleYellowThickOil": "Dickflüssiges Öl, farblos bis blassgelb",
+    "yellowToPaleBrownColorSolid": "Feststoff, gelb bis blassbraun",
+    "orangeToBrownColorLiquid": "Flüssigkeit, orange bis braun",
+    "offWhiteToPaleBrownColorSolid": "Feststoff, cremeweiß bis blassbraun",
+    "colourlessGel": "Gel, farblos",
+    "offWhiteToPaleBrownColorSolid2": "Feststoff, cremeweiß bis blassbraun",
+    "offWhiteToWhiteColorSolid3": "Feststoff, cremeweiß bis weiß",
+    "whiteToPaleBeigeSolid": "Feststoff, weiß bis blassbeige",
+    "offWhiteToPaleYellowSolid2": "Feststoff, cremeweiß bis blassgelb",
+    "offWhiteToWhiteColorPowder2": "Pulver, cremeweiß bis weiß",
+    "whiteToOffWhiteColorSemiSolid": "Halbfester Stoff, weiß bis cremeweiß",
+    "paleYellowToYellowColorLiquidTo": "Flüssigkeit bis niedrigschmelzender Feststoff, blassgelb bis gelb",
+    "28CRefrigeratorUnderInertAtmosphere": "Kühlschrank, 2-8°C, unter Inertgas",
+    "28CHygroscopicUnderInertAtmosphere": "2-8°C, hygroskopisch, unter Inertgas",
+    "paleBrownToBrownColorSolid": "Feststoff, blassbraun bis braun",
+    "brownToPaleBrownColorSolid": "Feststoff, braun bis blassbraun",
+    "paleYellowToOrangeColorLiquid": "Flüssigkeit, blassgelb bis orange",
+    "offWhiteToYellowColorSolid": "Feststoff, cremeweiß bis gelb",
+    "redColorSolid": "Feststoff, rot",
+    "28CRefrigerator": "Kühlschrank, 2-8°C",
+    "yellowToGreenColorSolid": "Feststoff, gelb bis grün",
+    "paleYellowToYellowColorStickyLiquid": "Klebrige Flüssigkeit, blassgelb bis gelb",
+    "offWhiteToPaleYellowColorHygroscopic": "Gummiartiger, hygroskopischer Feststoff, cremeweiß bis blassgelb",
+    "whiteToPaleBrownColorSolid": "Feststoff, weiß bis blassbraun",
+    "28CRefrigeratorHandleUnderInert": "Kühlschrank, 2-8°C. Unter Inertgas handhaben.",
+    "whiteToOffWhiteColorSolid": "Feststoff, weiß bis cremeweiß",
+    "offWhiteToPaleYellowColorSolid2": "Fest bis halbfest, cremeweiß bis blassgelb",
+    "darkPinkSolidToRedColorSolid": "Feststoff, dunkelrosa bis rot",
+    "offWhiteToLightYellowColorSolid": "Feststoff, cremeweiß bis hellgelb",
+    "paleYellowToBrownColorSolid": "Feststoff, blassgelb bis braun",
+    "offWhiteToWhiteColorCrystallineHygroscopic": "Kristalliner, hygroskopischer Feststoff, cremeweiß bis weiß",
+    "paleYellowToYellowColorSolid": "Feststoff, blassgelb bis gelb",
+    "yellowToPaleYellowColorSolid": "Feststoff, gelb bis blassgelb",
+    "paleYellowToColorlessClearLiquid": "Klare Flüssigkeit, blassgelb bis farblos",
+    "paleYellowLowMeltingSolid": "Feststoff mit niedrigem Schmelzpunkt, blassgelb",
+    "offWhiteToPaleYellowColorSolid3": "Feststoff, cremeweiß bis blassgelb",
+    "colorlessOil": "Öl, farblos",
+    "brownColorLiquidToSemiSolid": "Flüssig bis halbfest, braun",
+    "28CHygroscopicRefrigeratorUnderInert": "2-8°C, hygroskopisch, im Kühlschrank unter Inertgas",
+    "offWhiteToPaleYellowColorSticky": "Klebrige Flüssigkeit, cremeweiß bis blassgelb",
+    "whiteToOffWhiteColorSolid2": "Feststoff, weiß bis cremeweiß",
+    "brownToThickBrownColorSolid": "Feststoff, braun bis kräftig braun",
+    "yellowToOrangeColorLiquid": "Flüssigkeit, gelb bis orange",
+    "whiteSolid": "Feststoff, weiß",
+    "whiteToOffWhiteColorLowMelting": "Feststoff mit niedrigem Schmelzpunkt, weiß bis cremeweiß",
+    "storeAt2CTo8C2": "Bei 2°C bis 8°C dunkel und trocken lagern",
+    "whiteToOffWhiteSolid": "Feststoff, weiß bis cremeweiß",
+    "offWhiteToLightPinkColorSolid": "Feststoff, cremeweiß bis hellrosa",
+    "yellowColorSolid": "Feststoff, gelb",
+    "brownToDarkBrownColorLiquid": "Flüssigkeit, braun bis dunkelbraun",
+    "orangeToDarkOrangeColorSolid": "Feststoff, orange bis dunkelorange",
+    "colorlessToPaleYellowLiquid": "Flüssigkeit, farblos bis blassgelb",
+    "offWhiteToPaleBrownSolid": "Feststoff, cremeweiß bis blassbraun",
+    "lightBrownToBrownColorSolid": "Feststoff, hellbraun bis braun",
+    "offWhiteToPaleBeigeColorSolid": "Feststoff, cremeweiß bis blassbeige",
+    "paleYellowToYellowColorPowder": "Pulver, blassgelb bis gelb",
+    "offWhiteToWhiteColorLowMelting": "Feststoff mit niedrigem Schmelzpunkt, cremeweiß bis weiß",
+    "brownToBlackColorSolid": "Feststoff, braun bis schwarz",
+    "offWhiteToPaleYellowColorHygroscopic2": "Hygroskopischer Feststoff, cremeweiß bis blassgelb",
+    "brownToDrackBrownColorLiquid": "Flüssigkeit, braun bis dunkelbraun",
+    "yellowToPaleBrownColorLiquid": "Flüssigkeit, gelb bis blassbraun",
+    "aWhiteToOffWhiteColorPowder": "Pulver, weiß bis cremeweiß",
+    "brownToDarkBrownColorSolid": "Feststoff, braun bis dunkelbraun",
+    "apiImpurity": "API-Verunreinigung",
+    "darkPinkToRedColorSolid": "Feststoff, dunkelrosa bis rot",
+    "brownToThickBrownColorViscousLiquid": "Viskose Flüssigkeit, braun bis kräftig braun",
+    "nitrosamineImpurity": "Nitrosamin-Verunreinigung",
+    "whiteToOffWhiteStickyHygroscopicLiquid": "Klebrige, hygroskopische Flüssigkeit, weiß bis cremeweiß",
+    "brownToThickBrownSolid": "Feststoff, braun bis kräftig braun",
+    "yellowToBrownColorLiquid": "Flüssigkeit, gelb bis braun",
+    "solid": "Feststoff",
+    "brownToYellowColorStickyLiquid": "Klebrige Flüssigkeit, braun bis gelb",
+    "whiteToColorlessToLowMeltingSolid": "Feststoff mit niedrigem Schmelzpunkt, weiß bis farblos",
+    "whiteToOffWhiteSolid2": "Feststoff, weiß bis cremeweiß",
+    "offWhiteToOffWhiteColorSolid": "Feststoff, cremeweiß bis cremeweiß",
+    "colorLessLiquidToOffWhiteLow": "Farblose Flüssigkeit bis cremeweißer Feststoff mit niedrigem Schmelzpunkt",
+    "thickLiquid": "Dickflüssige Flüssigkeit",
+    "offWhiteToPaleYellowColorLiquid": "Flüssigkeit, cremeweiß bis blassgelb",
+    "offWhiteToWhiteColorSolid4": "Feststoff, cremeweiß bis weiß",
+    "offWhiteToWhiteColorCrystallineSolid": "Kristalliner Feststoff, cremeweiß bis weiß",
+    "apiImpurities": "API-Verunreinigungen",
+    "apiImpuritiesAndReferenceStandards": "API-Verunreinigungen und Referenzstandards",
+    "nitrosoImpurities": "Nitroso-Verunreinigungen",
+    "intermediates": "Zwischenprodukte",
+    "searchResults": "Suchergebnisse",
+    "document": "Dokument",
+    "bestValue": "Bester Wert",
+    "popular": "Populär",
+    "pharmaceuticalReferenceStandards": "Pharmazeutische Referenznormen",
+    "possibleNitrosoStandards": "Mögliche Nitroso-Standards",
+    "stableIsotopes": "Stabile Isotope",
+    "standardPack": "Standardpackung",
+    "india": "Indien",
+    "ambient": "Umgebungstemperatur",
+    "whitePowder": "Pulver, weiß",
+    "impurityStandard": "Verunreinigungsstandard",
+    "highQualityPharmaceuticalImpuritiesAndReferenceStandards": "Hochwertige pharmazeutische Verunreinigungen und Referenzstandards für genaue Forschung und Analyse."
+  },
+  "compareProducts": {
+    "item": "Position",
+    "items": "Positionen",
+    "removeFromCompare": "Entfernen aus dem Vergleich"
+  },
+  "lifeAtGLP": {
+    "lifeAtGlp1": "Leben bei GLP 1",
+    "lifeAtGlp3": "Leben bei GLP 3"
+  },
+  "events": {
+    "glpPharmaStandardsCphiWeAreLive": "GLP Pharma Standards CPHI Wir sind Live"
+  },
+  "productShareButton": {
+    "glpPharmaProductDetails": "GLP Pharma - Produktdetails\n\n",
+    "product": "Produkt: {{name}}\n",
+    "catNo": "Katalog-Nr.: {{catNo}}\n",
+    "casNo": "CAS-Nr.: {{casNo}}\n",
+    "molFormula": "Summenformel: {{formula}}\n",
+    "molWeight": "Molekulargewicht: {{molWeight}}\n",
+    "availability": "Verfügbarkeit: {{availability}}\n\n",
+    "link": "Link: {{url}}",
+    "shareProduct": "Anteilsprodukt",
+    "shareOnWhatsapp": "Teilen auf WhatsApp",
+    "copiedDetails": "Kopierte Details!",
+    "copyDetails": "Kopierdetails"
+  },
+  "logisticsPartners": {
+    "globalReach": "WELTWEITE REICHWEITE",
+    "ourLogisticsPartners": "Unsere Logistikpartner",
+    "weEnsureSafeSecureAndTimelyDelivery": "Wir gewährleisten eine sichere und zeitnahe Lieferung unserer Premium-Pharmaprodukte weltweit durch unser Netzwerk von weltweit anerkannten Logistikdienstleistungen.",
+    "logo": "Logo von {{brand}}"
+  },
+  "newlySynthesizedProducts": {
+    "previousSlide": "Vorherige Slide",
+    "nextSlide": "Nächster Slide"
+  },
+  "recentlyViewedWidget": {
+    "recentlyViewedProducts": "Kürzlich angesehene Produkte"
+  },
+  "whatsAppButton": {
+    "chatOnWhatsapp": "Chat auf WhatsApp",
+    "chatWithUs": "Chatten Sie mit uns!"
+  },
+  "feedback": {
+    "loginFailed": "Login fehlgeschlagen",
+    "googleLoginFailed": "Google Login fehlgeschlagen",
+    "registrationFailed": "Registrierung fehlgeschlagen",
+    "clientAlreadyExists": "Der Client existiert bereits",
+    "invalidClientData": "Ungültige Kundendaten",
+    "invalidEmailOrPassword": "Ungültige E-Mail oder Passwort",
+    "notAuthorizedAccountNotFound": "Nicht autorisiert, Konto nicht gefunden",
+    "notAuthorizedInvalidOrExpiredToken": "Nicht autorisiert, ungültig oder abgelaufenes Token",
+    "notAuthorizedNoTokenProvided": "Nicht autorisiert, kein Token bereitgestellt",
+    "networkError": "Netzwerkfehler",
+    "failedToSubmitInquiry": "Versäumnis, eine Anfrage einzureichen",
+    "messageSentSuccessfullyOurTeamWillContact": "Nachricht erfolgreich verschickt! Unser Team wird Sie in Kürze kontaktieren.",
+    "failedToSendMessage": "Es ist nicht gelungen, Nachrichten zu senden.",
+    "quoteRequestSubmittedSuccessfully": "Angebotsanfrage erfolgreich eingereicht!",
+    "failedToSubmitQuoteRequest": "Keine Angebotsanfrage eingereicht."
+  },
+  "seo": {
+    "defaultTitle": "Pharmazeutische Verunreinigungsstandards & API-Verunreinigungen | GLP Pharma Standards",
+    "defaultDescription": "GLP Pharma Standards ist ein Hersteller und Lieferant von pharmazeutischen Verunreinigungsstandards, API-Verunreinigungen, Arzneimittelmetaboliten, Nitroso-Verunreinigungen, Referenzstandards und kundenspezifischen Molekülen.",
+    "socialDescription": "Hochwertige pharmazeutische Verunreinigungsstandards, API-Verunreinigungen, Arzneimittelmetaboliten, Referenzstandards, kundenspezifische Moleküle und spezialisierte pharmazeutische Forschungslösungen.",
+    "twitterDescription": "Hersteller und Lieferant von pharmazeutischen Verunreinigungsstandards, API-Verunreinigungen, Metaboliten, Referenzstandards und kundenspezifischen synthetisierten Molekülen.",
+    "organizationDescription": "GLP Pharma Standards ist ein forschungsbasiertes Pharmaunternehmen, das sich auf pharmazeutische Verunreinigungsstandards, API-Verunreinigungen, Arzneimittelmetaboliten, Referenzstandards, Nitroso-Verunreinigungen, genotoxische Verunreinigungen, stabile isotopenmarkierte Verbindungen und kundenspezifische Molekülsynthese spezialisiert hat.",
+    "topics": [
+      "Pharmazeutische Verunreinigungsstandards",
+      "API-Verunreinigungen",
+      "Arzneimittelmetaboliten",
+      "Nitroso-Verunreinigungen",
+      "Gentoxische Verunreinigungen",
+      "Referenznormen",
+      "Benutzerdefinierte Molekülsynthese",
+      "Stabile isotopenmarkierte Verbindungen"
+    ]
   }
 }

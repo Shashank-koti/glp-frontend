@@ -22,7 +22,12 @@
     "quickEnquiry": "Quick Enquiry",
     "getInTouch": "Get in Touch",
     "news": "News",
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "noMatches": "No products found for \"{{query}}\"",
+    "profile": "Profile",
+    "searchByProductNameCasNoCatalogue": "Search By : Product Name., CAS No., Catalogue Number., IUPAC Name., Mol. Formula.",
+    "getInTouch2": "Get In Touch",
+    "getInTouch3": "Get in touch"
   },
   "contact": {
     "letsConnect": "Let's Connect",
@@ -48,7 +53,11 @@
     "ourLocation": "Our Location",
     "phone": "Phone",
     "email": "Email",
-    "businessHours": "Business Hours"
+    "businessHours": "Business Hours",
+    "pharmaceuticalLaboratoryBackground": "Pharmaceutical laboratory background",
+    "plotNo1ShaktiPuramPhase2": "Plot No: 1, Shakti Puram Phase-2, Prashanti Nagar, Industrial Estate (IE), Kukatpally, Hyderabad, Telangana, India, PIN: 500072",
+    "monSat0930amTo0630pm": "Mon-Sat 09:30am to 06:30pm (IST)",
+    "sundayClosed": "Sunday: Closed"
   },
   "footer": {
     "desc": "GLP Pharma Standards, based in Hyderabad, India, is a specialized manufacturer and supplier of high-quality API impurities, pharmaceutical reference standards, working standards, secondary standards and nitrosamine impurities, serving over 1,100 clients across 50+ countries.",
@@ -69,7 +78,11 @@
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service",
     "contactUsTitle": "Contact Us",
-    "companyAddress": "Plot No: 1, Shakti Puram Phase-2,\nPrashanti Nagar, Industrial Estate (IE),\nKukatpally, Hyderabad,\nTelangana, India, PIN: 500072"
+    "companyAddress": "Plot No: 1, Shakti Puram Phase-2,\nPrashanti Nagar, Industrial Estate (IE),\nKukatpally, Hyderabad,\nTelangana, India, PIN: 500072",
+    "glpPharmaLogo": "GLP Pharma Logo",
+    "note": "NOTE :",
+    "allProductsSuppliedByGlpPharmaStandards": "All products supplied by GLP Pharma Standards are intended exclusively for research, laboratory and analytical applications only. Not for human or animal consumption, therapeutic use, clinical administration, or unauthorized applications.",
+    "glpPharmaStandardsAllRightsReserved": "GLP Pharma Standards. All Rights Reserved."
   },
   "home": {
     "newsInsights": {
@@ -199,7 +212,9 @@
       "feature3": "11+ Years",
       "feature3Sub": "Synthesis Experience",
       "certified": "CERTIFIED"
-    }
+    },
+    "pharmaceuticalImpurityStandardsApiImpurities": "Pharmaceutical Impurity Standards & API Impurities",
+    "glpPharmaStandardsIsAPremierManufacturer": "GLP Pharma Standards is a premier manufacturer and global supplier of high-purity pharmaceutical impurity standards, API impurities, drug metabolites, and custom synthesis molecules."
   },
   "about": {
     "hero": {
@@ -308,7 +323,43 @@
       "longTermHorizon": "Long-Term Horizon",
       "scientificPrecisionTag": "Scientific Precision • Complete Transparency • Uncompromising Quality",
       "globalReachTag": "Global Reach • Trusted Partner"
-    }
+    },
+    "aboutGlpPharmaStandardsPrecisionPurityIntegrity": "About GLP Pharma Standards - Precision, Purity & Integrity",
+    "establishedIn2015InHyderabadIndiaGlp": "Established in 2015 in Hyderabad, India, GLP Pharma Standards is a research-based manufacturer and supplier of pharmaceutical impurity standards, analytical reference materials and custom synthesis.",
+    "lcMsMsMassSpec": "LC-MS/MS / Mass Spec",
+    "1hNmrSpectroscopy": "1H NMR Spectroscopy",
+    "13cNmrSpectroscopy": "13C NMR Spectroscopy",
+    "ftIrSpectroscopy": "FT-IR Spectroscopy",
+    "chnsElementalAnalysis": "CHNS Elemental Analysis",
+    "tgaMoistureAnalysis": "TGA & Moisture Analysis",
+    "xRayDiffractionXrd": "X-Ray Diffraction (XRD)",
+    "structureElucidationSer": "Structure Elucidation (SER)",
+    "advancedPharmaceuticalLaboratory": "Advanced Pharmaceutical Laboratory",
+    "advancingPharmaceuticalResearchThrough": "Advancing Pharmaceutical Research Through",
+    "precisionPurityIntegrity": "Precision, Purity & Integrity",
+    "ourCommitmentExtendsBeyondProductSupplyWe": "Our commitment extends beyond product supply. We emphasize responsive technical support, transparent communication, flexible customer-specific solutions and long-term professional relationships.",
+    "atGlpPharmaStandardsWeBelieveThat": "At GLP Pharma Standards, we believe that every high-quality reference standard contributes to reliable pharmaceutical research. Through scientific precision, purity and integrity, we strive to support pharmaceutical innovation and help build a healthier world.",
+    "11YearsSynthesisExperience": "11+ Years Synthesis Experience",
+    "provenTrackRecordInSynthesizingIsolatingAnd": "Proven track record in synthesizing, isolating, and supplying pharmaceutical impurity reference standards.",
+    "20000StandardsInReadyStock": "20,000+ Standards in Ready Stock",
+    "extensiveInventoryOfApiImpuritiesAndPharmaceutical": "Extensive inventory of API impurities and pharmaceutical reference materials maintained for immediate dispatch worldwide.",
+    "specializedNitrosamineCustomCapabilities": "Specialized Nitrosamine & Custom Capabilities",
+    "dedicatedExpertiseInNitrosaminesNdsrisPeptidesStable": "Dedicated expertise in nitrosamines (NDSRIs), peptides, stable isotopes, and challenging multi-step custom synthesis.",
+    "comprehensiveAnalyticalCharacterization": "Comprehensive Analytical Characterization",
+    "completeDocumentationIncludingCoaAndStructureElucidation": "Complete documentation including CoA and Structure Elucidation Reports (SER) backed by HPLC, GC, LC-MS/MS, 1H/13C NMR, and XRD.",
+    "isolationUnknownImpurityElucidation": "Isolation & Unknown Impurity Elucidation",
+    "specializedIsolationAndAnalyticalElucidationOfComplex": "Specialized isolation and analytical elucidation of complex degradation products and process-related unknowns.",
+    "responsiveTechnicalSupport": "Responsive Technical Support",
+    "promptAndDedicatedSupportFromExperiencedDoctoral": "Prompt and dedicated support from experienced doctoral scientists and analytical chemists for every client inquiry.",
+    "globalReachAcross50Countries": "Global Reach Across 50+ Countries",
+    "supplyingExportCompliantReferenceMaterialsTo1": "Supplying export-compliant reference materials to 1,100+ pharmaceutical manufacturers and CROs across 6 continents.",
+    "yearsExperience": "Years Experience",
+    "since2015": "Since 2015",
+    "readyStockStandards": "Ready Stock Standards",
+    "immediateDispatch": "Immediate Dispatch",
+    "globalClients": "Global Clients",
+    "pharmaBiotechCros": "Pharma, Biotech & CROs",
+    "across6Continents": "Across 6 Continents"
   },
   "services": {
     "process": {
@@ -408,6 +459,16 @@
       "title1": "Specialized Scientific Solutions for",
       "title2": "Complex Pharmaceutical Challenges",
       "desc": "GLP Pharma Standards offers specialized research and development services to support pharmaceutical manufacturers, CROs, analytical laboratories and chemical research organizations. Our capabilities encompass custom molecular synthesis, complex chiral chemistry, unknown impurity investigations, structure elucidation, nitrosamine formation studies, process research and analytical documentation support. We work collaboratively with customers to understand their scientific objectives, technical specifications and project timelines, providing customized solutions for challenging chemical research requirements."
+    },
+    "actions": {
+      "enquireAboutCustomSynthesis": "Enquire About Custom Synthesis",
+      "enquireAboutComplexChiralSynthesis": "Enquire About Complex Chiral Synthesis",
+      "submitYourUnknownImpurityInquiry": "Submit Your Unknown Impurity Inquiry",
+      "requestAStructureElucidationReport": "Request a Structure Elucidation Report",
+      "requestAnNdsriFormationOrNonFormation": "Request an NDSRI Formation or Non-Formation Study",
+      "exploreContractResearchOpportunities": "Explore Contract Research Opportunities",
+      "inquireAboutProcessOptimization": "Inquire About Process Optimization",
+      "enquireAboutStabilityDocumentationSupport": "Enquire About Stability & Documentation Support"
     }
   },
   "careers": {
@@ -586,7 +647,9 @@
     "loginToDownloadCoa": "Login to Download COA",
     "loginToDownloadDraftCoa": "Login to Download Draft COA",
     "downloadCoa": "Download COA",
-    "downloadDraftCoa": "Draft COA"
+    "downloadDraftCoa": "Draft COA",
+    "keepCountry": "Keep \"{{country}}\"",
+    "selectYourCountry": "Select your country"
   },
   "cart": {
     "title": "Cart & Product Inquiry",
@@ -640,7 +703,14 @@
     "sendInquiry": "Send Inquiry",
     "inquirySuccess": "Inquiry submitted successfully! We will contact you soon.",
     "emptyCartError": "Your cart is empty.",
-    "submitFailed": "Failed to submit inquiry."
+    "submitFailed": "Failed to submit inquiry.",
+    "removeItem": "Remove Item",
+    "highQualityProducts": "High Quality Products",
+    "coaAnalytical": "COA & Analytical",
+    "supportingDocuments": "Supporting Documents",
+    "globalShipping": "Global Shipping",
+    "discreetSecure": "Discreet & Secure",
+    "expertSupport": "Expert Support"
   },
   "compare": {
     "title": "Compare Products",
@@ -689,7 +759,9 @@
     "addedToRfq": "Added to RFQ",
     "customSynthesisTitle": "Need custom synthesis or bulk quantities?",
     "customSynthesisDesc": "Contact our technical team for custom synthesis and bulk quotation for all items in your wishlist.",
-    "submitInquiry": "Submit Inquiry"
+    "submitInquiry": "Submit Inquiry",
+    "removeFromWishlist": "Remove from Wishlist",
+    "inWishlist": "In Wishlist"
   },
   "quickEnquiry": {
     "badge": "Fast Track Analytical & Custom Inquiry",
@@ -731,7 +803,9 @@
     "sending": "Sending...",
     "sendInquiry": "Send Inquiry",
     "loginToSendInquiry": "Login to Send Inquiry",
-    "successMsg": "Your inquiry has been submitted successfully! We will get back to you soon."
+    "successMsg": "Your inquiry has been submitted successfully! We will get back to you soon.",
+    "background": "Background",
+    "quantityEG25Mg50Mg": "Quantity (e.g., 25 mg, 50 mg)"
   },
   "auth": {
     "loginTitle": "Welcome Back",
@@ -777,7 +851,18 @@
     "register": "Register",
     "registering": "Registering...",
     "alreadyAccount": "Already have an account?",
-    "passwordsDoNotMatch": "Passwords do not match"
+    "passwordsDoNotMatch": "Passwords do not match",
+    "benefits": {
+      "highQuality": "High Quality",
+      "support": "Support &",
+      "documents": "Documents",
+      "globalDelivery": "Global Delivery",
+      "discreet": "Discreet &",
+      "secure": "Secure",
+      "qualityAssured": "Quality Assured",
+      "highestPurity": "Highest Purity",
+      "standards": "Standards"
+    }
   },
   "galleryPage": {
     "breadcrumb": "Infrastructure & Gallery",
@@ -818,7 +903,12 @@
     "ctaFeature2": "Regulatory Audit Ready",
     "ctaFeature3": "Milligram to Kilogram Scale",
     "ctaButton": "Submit Quick RFQ / Enquiry",
-    "contactLabButton": "Contact Our Lab Team"
+    "contactLabButton": "Contact Our Lab Team",
+    "rDInfrastructureLaboratoryGallery": "R&D Infrastructure & Laboratory Gallery",
+    "exploreGlpPharmaStandardsStateOfThe": "Explore GLP Pharma Standards' state-of-the-art research facility, synthetic chemistry suites, preparative chromatography units, and analytical testing laboratories in Hyderabad, India.",
+    "closeEsc": "Close (Esc)",
+    "previousPhotoLeftArrow": "Previous Photo (Left Arrow)",
+    "nextPhotoRightArrow": "Next Photo (Right Arrow)"
   },
   "careersOpen": {
     "badge": "Careers at GLP Pharma",
@@ -866,7 +956,12 @@
     "globalComplianceTitle": "Global Compliance",
     "globalComplianceDesc": "ISO, GMP & Regulatory",
     "parentApisList": "List of Parent API's",
-    "exploreProducts": "Explore Products"
+    "exploreProducts": "Explore Products",
+    "showLess": "Show Less",
+    "readFullOverviewTechnicalDetails": "Read Full Overview & Technical Details",
+    "ourScientificTeamIsActivelyCataloguingAnd": "Our scientific team is actively cataloguing and uploading pharmaceutical reference standards, intermediate impurities, and documentation for this category.",
+    "enquireAboutThisCategory": "Enquire About This Category",
+    "contactTechnicalTeam": "Contact Technical Team"
   },
   "productsView": {
     "breadcrumbHome": "Home",
@@ -881,7 +976,19 @@
     "catNo": "CAT No.",
     "casNumber": "CAS Number",
     "molFormula": "Mol. Formula",
-    "molWeight": "Mol. Weight"
+    "molWeight": "Mol. Weight",
+    "foundOne": "{{total}} Product Found",
+    "foundMany": "{{total}} Products Found",
+    "searchResultsFor": "Search Results for \"{{query}}\"",
+    "impuritiesStandards": "{{group}} Impurities & Standards | {{category}}",
+    "searchResultsForPharmaceuticalImpurityStandardsMatching": "Search results for pharmaceutical impurity standards matching \"{{query}}\" from GLP Pharma Standards.",
+    "buyHighPurityImpurityStandardsMetabolitesAnd": "Buy high-purity {{group}} impurity standards, metabolites, and analytical reference standards under {{category}} from GLP Pharma Standards.",
+    "exploreOurExtensiveRangeOfHighQuality": "Explore our extensive range of high-quality {{title}} impurities and reference standards, developed to support accurate analytical testing and pharmaceutical research.",
+    "workingOnThisProductsCategory": "Working on this products category",
+    "ourScientificTeamIsActivelyCataloguingAnd": "Our scientific team is actively cataloguing and uploading high-purity reference standards, impurities, and CoA analytical documentation for this category. In the meantime, custom synthesis, batch documentation, and immediate supply are available upon request.",
+    "weCouldnTFindAnyProductsMatching": "We couldn't find any products matching your current search or active filter criteria.",
+    "resetFilters": "Reset Filters",
+    "isotope": "Isotope"
   },
   "productDetails": {
     "breadcrumbHome": "Home",
@@ -920,7 +1027,82 @@
     "enterEmail": "Enter your email",
     "enterPhone": "Enter your phone number",
     "enterPoNumber": "Enter PO Number or Reference Number",
-    "requirementDetails": "Please provide details about your requirement, quantity, intended use, etc."
+    "requirementDetails": "Please provide details about your requirement, quantity, intended use, etc.",
+    "supplyDescription": "GLP Pharma Standards supplies {{name}} | {{cas}} with complete analytical / characterization data along with a detailed COA. This product will be supplied in custom pack sizes as per client's requirement. Please contact us for more details.",
+    "secureCheckout": "Your information is secure and will only be used to process your checkout request.",
+    "loadingProduct2": "Loading Product...",
+    "weCouldnTFindTheProductDetails": "We couldn't find the product details you were looking for. It may have been moved or removed.",
+    "browseAllProducts": "Browse All Products",
+    "glpPharmaProductDetailsProductCatNo": "GLP Pharma Product Details:\n\nProduct: {{name}}\nCAT No.: {{catalogue}}\nCAS No.: {{cas}}\nMolecular Formula: {{formula}}\nMolecular Weight: {{weight}}\nCategory: {{category}}\nAPI Family: {{family}}\nAvailability: {{availability}}\n\nView Product: {{url}}",
+    "removeFromCompare": "Remove from Compare",
+    "highPurityWithCertifiedAnalyticalDocumentationCoa": "High-purity {{cleanName}}{{cas}} {{type}} with certified analytical documentation (COA/MSDS). Available from GLP Pharma Standards.",
+    "nbspCasNbsp": "&nbsp;| CAS :&nbsp;",
+    "pleaseProvideTheDocumentForCatNo": "Please provide the {{reqDoc}} document for {{name}} (CAT No: {{catalogue}}, CAS: {{cas}}).",
+    "logIn": "Log In",
+    "interestedInThisProduct": "Interested in this product?",
+    "getCustomPricingVerifiedBatchAvailabilityCoa": "Get custom pricing, verified batch availability, COA/MSDS documentation, and bulk order quotation.",
+    "iupacName": "IUPAC Name",
+    "alternateCas": "Alternate CAS",
+    "synonyms": "Synonyms",
+    "purityHplcGcLcms": "Purity (HPLC / GC / LCMS)",
+    "countryOfOrigin": "Country of Origin",
+    "analyticalDataIncluded": "Analytical Data Included",
+    "glpPharmaStandardsProvides": "GLP Pharma Standards provides",
+    "with1hNmrD2oExchangeMassHplc": "with 1H-NMR / D2O Exchange, Mass, HPLC / GC, IR, Potency by TGA / Moisture Content and Certificate of Analysis (COA). This characterization data is compliant with regulatory guidelines.",
+    "additionalDataLike13cNmr2dNmr": "Additional data like 13C-NMR, 2D NMR, COSY, GC-MS / LC-MS, CHNS, SOR, XRD, Structural Elucidation Report (SER) etc. will be provided upon request.",
+    "usageNote": "Usage Note",
+    "thisProductIsForLaboratoryResearchAnd": "This Product is For Laboratory, Research and Analytical Use Only. Not intended for diagnostic, therapeutic or consumption purposes in humans or animals.",
+    "disclaimer": "Disclaimer",
+    "thePaslProductInformationReflectsExistingKnowledge": "The PASL product information reflects existing knowledge at the time of webpage creation. The purchaser or user is responsible for verifying item accuracy at the time of order, as specifications may change without notice.",
+    "relatedProducts": "Related Products",
+    "removeFromCompare2": "Remove From Compare",
+    "addToCompare2": "Add To Compare",
+    "moreInfo": "More info",
+    "productApplicationsRegulatorySearchTerms": "Product Applications & Regulatory Search Terms",
+    "usefulProductSupplierAndRegulatorySearchTerms": "Useful product, supplier and regulatory search terms for this reference standard.",
+    "buyHighQualityCas": "Buy high quality CAS {{cas}}",
+    "purchaseCas": "Purchase CAS {{cas}}",
+    "casSuppliers": "CAS {{cas}} Suppliers",
+    "casManufacturers": "CAS {{cas}} Manufacturers",
+    "casPrice": "CAS {{cas}} Price",
+    "orderCas": "Order CAS {{cas}}",
+    "enquireCas": "Enquire CAS {{cas}}",
+    "casCost": "CAS {{cas}} Cost",
+    "casSupplier": "CAS {{cas}} Supplier",
+    "casDistributor": "CAS {{cas}} Distributor",
+    "casForMethodValidation": "CAS {{cas}} for Method Validation",
+    "casForAndaFiling": "CAS {{cas}} for ANDA Filing",
+    "casForForcedDegradationStudies": "CAS {{cas}} for Forced Degradation Studies",
+    "casIdentificationStandards": "CAS {{cas}} Identification Standards",
+    "casForDmfFiling": "CAS {{cas}} for DMF Filing",
+    "casReferenceStandard": "CAS {{cas}} Reference Standard",
+    "buyHighQuality": "Buy high quality {{name}}",
+    "purchase": "Purchase {{name}}",
+    "suppliers": "{{name}} Suppliers",
+    "manufacturers": "{{name}} Manufacturers",
+    "price": "{{name}} Price",
+    "order": "Order {{name}}",
+    "enquire": "Enquire {{name}}",
+    "cost": "{{name}} Cost",
+    "supplier": "{{name}} Supplier",
+    "distributor": "{{name}} Distributor",
+    "forMethodValidation": "{{name}} for Method Validation",
+    "forAndaFiling": "{{name}} for ANDA Filing",
+    "forForcedDegradationStudies": "{{name}} for Forced Degradation Studies",
+    "identificationStandards": "{{name}} Identification Standards",
+    "forDmfFiling": "{{name}} for DMF Filing",
+    "referenceStandard": "{{name}} Reference Standard",
+    "pleaseLogInOrCreateAnAccount": "Please log in or create an account to securely download the",
+    "logInToDownload": "Log In to Download",
+    "createAnAccount": "Create an Account",
+    "checkoutRequest": "Checkout Request",
+    "poNumberRefNumber": "PO Number / Ref. Number",
+    "productInInquiry": "Product in Inquiry",
+    "processingCheckout": "Processing Checkout...",
+    "proceedToCheckout": "Proceed to Checkout",
+    "loginForDocument": "Please log in to download {{document}}.",
+    "familyStandards": " | {{family}} Standards",
+    "tierRequest": "I would like to request a quote for {{unit}} of {{name}} (CAS: {{cas}})."
   },
   "chatbot": {
     "assistantTitle": "GLP AI Assistant",
@@ -931,7 +1113,23 @@
     "sendMessage": "Send Message",
     "viewProductDetails": "View Full Product Details",
     "relatedImpurities": "Related Impurities / Standards:",
-    "searchingDatabase": "Searching GLP database..."
+    "searchingDatabase": "Searching GLP database...",
+    "glpAssistant": "GLP Assistant",
+    "aiImpurityProductSearch": "AI Impurity & Product Search",
+    "startNewChat2": "Start New Chat",
+    "targetProduct": "Target Product",
+    "clickToAskAiOrView": "Click to ask AI or view",
+    "askAbout": "Ask about {{name}}",
+    "suggestedQuestions": "Suggested Questions:",
+    "openAiChatbot": "Open AI Chatbot",
+    "askGlpAiAssistant": "Ask GLP AI Assistant!",
+    "helloIAmTheGlpPharmaAi": "Hello! I am the **GLP Pharma AI Assistant**.\n\nAsk me about pharmaceutical impurity standards, API impurities, catalogue numbers, or CAS numbers.",
+    "hereIsTheRequestedInformation": "Here is the requested information.",
+    "sorryIEncounteredAnIssueConnectingTo": "Sorry, I encountered an issue connecting to the AI Assistant. Please verify your connection or reach out to our team at **info@glppharmastandards.com**.",
+    "atenololImpurities": "Atenolol Impurities",
+    "paracetamolImpurities": "Paracetamol Impurities",
+    "dabigatranImpurities": "Dabigatran Impurities",
+    "tellMeMore": "Tell me more about {{name}}"
   },
   "validation": {
     "required": "Required",
@@ -941,6 +1139,522 @@
     "agreeTerms": "I agree to the",
     "termsAndConditions": "Terms & Conditions",
     "and": "and",
-    "privacyPolicy": "Privacy Policy"
+    "privacyPolicy": "Privacy Policy",
+    "fillField": "Please fill out this field.",
+    "chooseOption": "Please select an item in the list.",
+    "checkBox": "Please check this box if you want to proceed.",
+    "emailAddress": "Please enter an email address."
+  },
+  "catalogueGuides": {
+    "api-impurities-and-reference-standards": {
+      "title": "API Impurities & Pharmaceutical Reference Standards",
+      "subtitle": "Reliable Analytical Materials for Pharmaceutical Research and Quality Control",
+      "paragraphs": [
+        "API impurities are unwanted chemical substances that may be present in active pharmaceutical ingredients (APIs) or finished pharmaceutical products. These impurities may originate from starting materials, synthetic intermediates, side reactions, degradation pathways, manufacturing processes or storage conditions.",
+        "The identification, characterization and control of pharmaceutical impurities are essential for maintaining drug substance quality, establishing impurity specifications and supporting regulatory compliance.",
+        "Pharmaceutical impurity reference standards are characterized compounds used to identify, quantify and monitor specific impurities during analytical testing. They play an important role in impurity profiling, analytical method development, method validation, stability-indicating studies and routine quality control.",
+        "For API manufacturers, these standards support process-related impurity investigations and impurity control strategies. For formulation manufacturers, they help evaluate degradation products and monitor product stability. CROs and analytical laboratories use impurity standards to develop and validate methods such as HPLC, UPLC, GC and LC-MS.",
+        "GLP Pharma Standards offers an extensive portfolio of API impurities, degradation impurities, process-related impurities, pharmaceutical reference standards, working standards and secondary standards.",
+        "Our compounds are supplied with a Certificate of Analysis and relevant analytical characterization data, according to product availability and requirements. We also offer custom synthesis, isolation and characterization of impurities that are not readily available commercially.",
+        "GLP Pharma Standards offers impurity reference standards compliant with USP, EP, BP, IP, JP and other major pharmacopoeias.",
+        "Explore our extensive range of API Impurities & Pharmaceutical Reference Standards below."
+      ],
+      "ctaText": "Explore Our API Impurities & Reference Standards Catalogue"
+    },
+    "nitroso-impurities": {
+      "title": "Nitrosamine Impurities & NDSRI Reference Standards",
+      "subtitle": "High-Purity Standards for Trace-Level Mutagenic Impurity Assessment",
+      "paragraphs": [
+        "Nitrosamine impurities are a class of chemical compounds containing the N-nitroso functional group (-N=O) bonded to an amine. They can form when amines react with nitrosating agents, such as nitrites under acidic conditions, during drug synthesis, formulation, or storage.",
+        "This category includes small-molecule nitrosamines and Nitrosamine Drug Substance-Related Impurities (NDSRIs) - nitrosamines that are structurally related to an API or its fragments."
+      ],
+      "specialSection": {
+        "heading": "Why is FDA and other global health agencies being particular on Nitrosamines?",
+        "paragraphs": [
+          "Nitrosamines are classified by the US FDA, EMA and other global health agencies under the \"Cohort of Concern\" because of their exceptionally high mutagenic and carcinogenic potency, even at very low, nanogram levels. Because of this risk, they are subject to strict limits, rigorous risk assessment, and trace-level analytical testing in pharmaceutical products.",
+          "Pharmaceutical manufacturers and analytical laboratories use nitrosamine reference standards for method development, trace-level analysis, impurity identification, confirmatory testing, and regulatory submissions.",
+          "GLP Pharma Standards supplies specialized nitrosamine impurity standards and NDSRI research compounds, including custom synthesis of complex nitrosamines with complete analytical characterization. We also support nitrosamine formation studies with targeted research and documented analytical findings."
+        ]
+      },
+      "ctaText": "Explore our Nitrosamine Impurities & NDSRI Standards"
+    },
+    "peptides": {
+      "title": "Peptides & Peptide-Related Impurity Standards",
+      "subtitle": "Precision Reference Standards for Complex Peptide Therapeutics",
+      "paragraphs": [
+        "Peptides are compounds composed of amino acids linked through peptide bonds and are widely used in pharmaceutical research, therapeutic development and biochemical applications.",
+        "Impurity control in peptides is critical because even small changes can affect efficacy and immunogenicity. Peptide-related impurities may arise during synthesis, purification, formulation or storage. These may include deletion sequences, insertion sequences, truncated peptides, oxidized peptides, deamidated products and other structurally modified peptide variants.",
+        "Accurate characterization of peptide impurities is important for analytical method development, impurity profiling and pharmaceutical quality assessment.",
+        "GLP Pharma Standards provides peptide-related impurity standards, modified peptides, custom-synthesized peptide research compounds, peptide fragments & deletion sequences to support pharmaceutical manufacturers, biotechnology companies and research laboratories.",
+        "Our capabilities include the development of selected complex peptide impurities and their characterization using suitable analytical techniques, including chromatographic and mass spectrometric methods."
+      ],
+      "ctaText": "Explore Peptides & Peptide Impurity Standards"
+    },
+    "isotope-labelled-compounds": {
+      "title": "Stable Isotope Labelled Compounds",
+      "subtitle": "Precision Materials for Advanced Analytical Research",
+      "paragraphs": [
+        "Stable isotope labelled compounds are molecules in which one or more atoms are replaced with stable isotopes such as deuterium (²H), carbon-13 (¹³C), nitrogen-15 (¹⁵N) or oxygen-18 (¹⁸O).",
+        "These compounds are widely used as internal standards in LC-MS/MS and GC-MS analysis, bioanalytical method development, pharmacokinetic research, metabolic studies and quantitative analytical testing.",
+        "Stable isotope labelled internal standards can improve analytical reliability by helping compensate for sample preparation losses, matrix effects and variations in instrument response.",
+        "GLP Pharma Standards offers selected stable isotope labelled pharmaceutical compounds, impurity standards and customized research molecules. Our capabilities include sourcing and custom synthesis of labelled compounds for specialized analytical applications."
+      ],
+      "ctaText": "Explore Stable Isotope Labelled Compounds"
+    },
+    "metabolites": {
+      "title": "Drug Metabolites & Metabolite Reference Standards",
+      "subtitle": "Supporting Drug Metabolism and Bioanalytical Research",
+      "paragraphs": [
+        "Drug metabolites are compounds formed when a drug undergoes chemical or enzymatic transformation within a biological system. Metabolism can produce structurally modified compounds through oxidation, reduction, hydrolysis, conjugation and other biochemical pathways.",
+        "Metabolite reference standards are valuable for drug metabolism studies, pharmacokinetic investigations, metabolite identification, bioanalytical method development and analytical characterization.",
+        "GLP Pharma Standards supplies selected drug metabolites, metabolite-related impurities and customized metabolite research compounds for pharmaceutical and contract research applications.",
+        "Our technical capabilities support the synthesis and characterization of complex metabolite structures, including selected oxidation, hydroxylation, demethylation and other biotransformation products."
+      ],
+      "ctaText": "Explore Drug Metabolites & Metabolite Standards"
+    },
+    "cro-molecules": {
+      "title": "CRO Molecules & Dedicated Contract Research Projects",
+      "subtitle": "Customized Molecular Research and Full-Time Project Support",
+      "paragraphs": [
+        "GLP Pharma Standards provides custom molecular synthesis and dedicated research support for Contract Research Organizations (CROs), pharmaceutical companies, and specialized chemical research teams.",
+        "We undertake projects involving: Complex organic molecules, Research intermediates, Impurity compounds, and Other customized chemical structures. All projects are executed based on client’s specific requirements, target structure, quantity, and timeline."
+      ],
+      "specialSection": {
+        "heading": "Dedicated Full-Time (FT) Project Support",
+        "paragraphs": [
+          "In addition to individual compound synthesis, GLP Pharma Standards offers dedicated Full-Time (FT) project-based research support for long-term programs requiring focused synthetic chemistry expertise, technical coordination, and confidential project execution."
+        ],
+        "subheading": "Why Partner With GLP for CRO Projects?",
+        "points": [
+          "Dedicated chemistry team for your project",
+          "Confidential & IP-protected execution",
+          "Regular technical updates",
+          "Flexible engagement models"
+        ]
+      },
+      "ctaText": "Explore our CRO Molecules"
+    },
+    "phyto-chemicals": {
+      "title": "Phytochemicals & Natural Product Reference Standards",
+      "subtitle": "Research Materials for Natural Product Analysis",
+      "paragraphs": [
+        "Phytochemicals are naturally occurring chemical constituents found in plants. They include alkaloids, flavonoids, terpenoids, glycosides, phenolic compounds and other classes of natural substances.",
+        "These compounds are used in natural product research, botanical analysis, phytochemical profiling, analytical method development and quality assessment of plant-derived materials.",
+        "GLP Pharma Standards supplies selected phytochemical reference materials and natural product research compounds for pharmaceutical, analytical and academic research applications.",
+        "Our offerings support the identification, characterization and quantitative analysis of plant-derived chemical constituents."
+      ],
+      "ctaText": "Explore Phytochemicals & Natural Product Standards"
+    },
+    "intermediates": {
+      "title": "Pharmaceutical Intermediates & Complex Organic Molecules",
+      "subtitle": "Advanced Intermediates for Pharmaceutical Research and Synthesis",
+      "paragraphs": [
+        "Pharmaceutical intermediates are chemical compounds produced during the multistep synthesis of active pharmaceutical ingredients and other complex organic molecules.",
+        "Complex intermediates may require specialized reaction design, multistep synthesis, stereochemical control and advanced purification techniques.",
+        "GLP Pharma Standards offers a range of pharmaceutical intermediates and has capabilities to develop and supply structurally complex, advanced and custom-synthesized intermediates for pharmaceutical research and process development.",
+        "We support customers with challenging molecular structures, including chiral, heterocyclic, high-potency intermediates, and compounds requiring specialized synthetic approaches, subject to technical feasibility."
+      ],
+      "ctaText": "Explore our Pharmaceutical Intermediates"
+    },
+    "catalysts": {
+      "title": "Catalysts for Pharmaceutical & Chemical Research",
+      "subtitle": "Supporting Efficient and Selective Chemical Synthesis",
+      "paragraphs": [
+        "Catalysts are substances that accelerate chemical reactions without being consumed in the overall reaction. They are essential in pharmaceutical process development, organic synthesis and the manufacture of specialty chemical compounds.",
+        "Catalysts can improve reaction efficiency, selectivity, conversion and process performance. Depending on the application, they may be used in hydrogenation, oxidation, reduction, cross-coupling and asymmetric synthesis.",
+        "GLP Pharma Standards offers selected catalysts and catalyst-related research materials for pharmaceutical and specialty chemical applications.",
+        "We support research laboratories and process development teams with materials suited to their synthetic research requirements, subject to technical feasibility and availability."
+      ],
+      "ctaText": "Explore Catalysts & Research Chemicals"
+    },
+    "fine-chemicals": {
+      "title": "Fine Chemicals & Specialty Research Chemicals",
+      "subtitle": "Order-Based Supply for Research and Industrial Applications",
+      "paragraphs": [
+        "Fine chemicals are high-value chemical substances manufactured or supplied to defined specifications for specialized applications in pharmaceutical research, chemical synthesis and laboratory development.",
+        "GLP Pharma Standards can offer selected fine chemicals and specialty research compounds on an order-based supply basis, according to customer requirements, product availability and technical feasibility.",
+        "Send us your structure / CAS / specification, and we will assess feasibility, timeline, and pricing.",
+        "Our sourcing and supply support covers a variety of organic compounds, specialty reagents and research chemicals used in chemical and pharmaceutical development."
+      ],
+      "ctaText": "Enquire About Fine Chemicals"
+    },
+    "agro-chemicals": {
+      "title": "Agro Chemicals & Agricultural Research Compounds",
+      "subtitle": "Customized Supply for Agrochemical Research Applications",
+      "paragraphs": [
+        "Agrochemicals include chemical substances used or investigated in agricultural chemistry, crop protection research, and related analytical applications.",
+        "Agrochemical research may involve active compounds, synthetic intermediates, degradation products, impurity reference materials, and other specialty chemical substances.",
+        "GLP Pharma Standards can supply on an order basis: agrochemicals - active ingredients, intermediates, impurities, and reference standards for agrochemical R&D and analytical testing.",
+        "We support formulation development, residue studies, and regulatory data generation for crop protection products.",
+        "Supply is subject to product availability, regulatory requirements, and technical feasibility."
+      ],
+      "ctaText": "Enquire About Agrochemical Research Materials"
+    },
+    "phytochemicals": {
+      "title": "Phytochemicals & Natural Product Reference Standards",
+      "subtitle": "Research Materials for Natural Product Analysis",
+      "paragraphs": [
+        "Phytochemicals are naturally occurring chemical constituents found in plants. They include alkaloids, flavonoids, terpenoids, glycosides, phenolic compounds and other classes of natural substances.",
+        "These compounds are used in natural product research, botanical analysis, phytochemical profiling, analytical method development and quality assessment of plant-derived materials.",
+        "GLP Pharma Standards supplies selected phytochemical reference materials and natural product research compounds for pharmaceutical, analytical and academic research applications.",
+        "Our offerings support the identification, characterization and quantitative analysis of plant-derived chemical constituents."
+      ],
+      "ctaText": "Explore Phytochemicals & Natural Product Standards"
+    }
+  },
+  "galleryPhotos": {
+    "photo1": {
+      "title": "Precision Chemical Extraction & Solution Analysis",
+      "description": "Quantitative chemical evaluation and phase separation using calibrated volumetric glassware in our analytical testing suite.",
+      "category": "Analytical Testing & Wet Chemistry",
+      "badge": "Analytical Suite"
+    },
+    "photo2": {
+      "title": "Micro-Pipetting & Colorimetric Assay Profiling",
+      "description": "Impurity sample preparation and volumetric assays under rigorous standard testing protocols.",
+      "category": "Quality Control & Assay Validation",
+      "badge": "Quality Control"
+    },
+    "photo3": {
+      "title": "Rotary Vacuum Evaporation & Solvent Recovery",
+      "description": "Controlled low-temperature solvent distillation ensuring the integrity of heat-sensitive API impurities and intermediates.",
+      "category": "Organic Synthesis & Isolation",
+      "badge": "Synthesis Lab"
+    },
+    "photo4": {
+      "title": "High-Precision Volumetric Reagent Titration",
+      "description": "Careful quantitative titration and reagent standardisation for impurity reference materials.",
+      "category": "Analytical Testing & Quality Assurance",
+      "badge": "Wet Chemistry"
+    },
+    "photo5": {
+      "title": "Multidisciplinary R&D Scientific Research Team",
+      "description": "Senior synthetic chemists and analytical researchers reviewing synthesis pathways in front of our modern fume hood bays.",
+      "category": "R&D Infrastructure & Collaboration",
+      "badge": "Research Team"
+    },
+    "photo6": {
+      "title": "Chemical Fume Hood Reaction Workstation",
+      "description": "Equipped with digital magnetic heating stirrers, reflux condensers, and high-flow laminar exhaust for safe reaction handling.",
+      "category": "Organic Synthesis & Reaction Monitoring",
+      "badge": "Fume Hood Bay"
+    },
+    "photo7": {
+      "title": "Digital pH & Electro-Analytical Potentiometer",
+      "description": "High-accuracy pH and electrochemical verification across aqueous and organic reaction matrices.",
+      "category": "Instrumentation & QC Testing",
+      "badge": "Instrumentation"
+    },
+    "photo8": {
+      "title": "Automated Rotary Distillation & Condensation Unit",
+      "description": "Advanced vacuum-controlled rotary evaporation enabling high-purity compound concentration for gram to multi-gram batches.",
+      "category": "Process Chemistry & Solvent Stripping",
+      "badge": "Distillation Suite"
+    },
+    "photo9": {
+      "title": "Preparative Column Chromatography & Purification",
+      "description": "Stationary phase column fractionation isolating trace isomers and complex impurities to reach >95-98% chemical purity.",
+      "category": "Purification & Trace Impurity Isolation",
+      "badge": "Purification Lab"
+    },
+    "photo10": {
+      "title": "Automated Flash Chromatography Workstation",
+      "description": "Digital touch-screen fraction collector with automated gradient elution and UV detector for fast, repeatable compound purification.",
+      "category": "Advanced Chromatography & Isolation",
+      "badge": "Flash Chromatography"
+    },
+    "photo11": {
+      "title": "Preparative Separation & Flash Chromatography Lab",
+      "description": "Full bench perspective of automated flash purification instruments supported by solvent reservoirs and dedicated analytical columns.",
+      "category": "Advanced Chromatography & Isolation",
+      "badge": "Preparative Lab"
+    },
+    "photo12": {
+      "title": "Physical & Optical Analytical Inspection Station",
+      "description": "Specialized optical and thermal testing instrumentation ensuring rigorous physical parameter verification for each synthesized standard.",
+      "category": "Spectroscopic & Physical Characterization",
+      "badge": "Characterization"
+    }
+  },
+  "catalogueCopy": {
+    "metabolites": {
+      "subtitle": "Supporting Drug Metabolism, Pharmacokinetics and Bioanalytical Research",
+      "description": "GLP Pharma Standards supplies selected drug metabolites, metabolite-related impurities and customized metabolite research compounds for pharmaceutical and contract research applications. Our technical capabilities support the synthesis and characterization of complex metabolite structures, including selected oxidation, hydroxylation, demethylation and other biotransformation products."
+    },
+    "cro-molecules": {
+      "description": "We undertake projects involving: Complex organic molecules, Research intermediates, Impurity compounds, and Other customized chemical structures. All projects are executed based on client's specific requirements, target structure, quantity, and timeline.",
+      "description2": "Dedicated Full-Time (FT) Project Support:",
+      "description3": "• Dedicated chemistry team for your project",
+      "description4": "• Confidential & IP-protected execution",
+      "description5": "• Regular technical updates and project milestone tracking",
+      "description6": "• Flexible engagement models"
+    },
+    "intermediates": {
+      "description": "Pharmaceutical intermediates are chemical compounds produced during the multistep synthesis of active pharmaceutical ingredients and other complex organic molecules. Complex intermediates may require specialized reaction design, multistep synthesis, stereochemical control and advanced purification techniques.",
+      "description2": "GLP Pharma Standards offers a range of pharmaceutical intermediates and has capabilities to develop and supply structurally complex, advanced and custom-synthesized intermediates for pharmaceutical research and process development. We support customers with challenging molecular structures, including chiral, heterocyclic, high-potency intermediates, and compounds requiring specialized synthetic approaches, subject to technical feasibility."
+    },
+    "groups": {
+      "apisAndIntermediates": "APIs and Intermediates"
+    },
+    "fine-chemicals": {
+      "description": "GLP Pharma Standards offers selected fine chemicals and specialty research compounds on an order-based supply basis, according to customer requirements, product availability and technical feasibility. Send us your structure, CAS number, or specification, and we will assess feasibility, timeline, and pricing. Our sourcing and supply support covers a variety of organic compounds, specialty reagents and research chemicals used in chemical and pharmaceutical development."
+    },
+    "agro-chemicals": {
+      "subtitle": "Customized Supply for Agrochemical Research, Crop Protection & Residue Analysis",
+      "description": "Agrochemicals include chemical substances used or investigated in agricultural chemistry, crop protection research, and related analytical applications. Agrochemical research may involve active compounds, synthetic intermediates, degradation products, impurity reference materials, and other specialty chemical substances.",
+      "description2": "GLP Pharma Standards supplies on an order basis: agrochemicals - active ingredients, intermediates, impurities, and reference standards for agrochemical R&D and analytical testing. We support formulation development, residue studies, and regulatory data generation for crop protection products, subject to product availability, regulatory requirements, and technical feasibility."
+    },
+    "catalysts": {
+      "subtitle": "Supporting Efficient, High-Conversion and Selective Chemical Synthesis",
+      "description": "Catalysts improve reaction efficiency, selectivity, conversion and process performance. Depending on the application, they may be used in hydrogenation, oxidation, reduction, cross-coupling and asymmetric synthesis.",
+      "description2": "GLP Pharma Standards offers selected catalysts and catalyst-related research materials for pharmaceutical and specialty chemical applications. We support research laboratories and process development teams with materials suited to their synthetic research requirements, subject to technical feasibility and availability."
+    },
+    "phyto-chemicals": {
+      "subtitle": "Research Materials for Natural Product Analysis & Botanical Profiling",
+      "description": "GLP Pharma Standards supplies selected phytochemical reference materials and natural product research compounds for pharmaceutical, analytical and academic research applications. Our offerings support the identification, characterization and quantitative analysis of plant-derived chemical constituents."
+    },
+    "peptides": {
+      "description": "Impurity control in peptides is critical because even small changes can affect efficacy and immunogenicity. Peptide-related impurities may arise during synthesis, purification, formulation or storage. These may include deletion sequences, insertion sequences, truncated peptides, oxidized peptides, deamidated products and other structurally modified peptide variants. Accurate characterization of peptide impurities is important for analytical method development, impurity profiling and pharmaceutical quality assessment.",
+      "description2": "GLP Pharma Standards provides peptide-related impurity standards, modified peptides, custom-synthesized peptide research compounds, peptide fragments & deletion sequences to support pharmaceutical manufacturers, biotechnology companies and research laboratories. Our capabilities include the development of selected complex peptide impurities and their characterization using suitable analytical techniques, including chromatographic and mass spectrometric methods."
+    },
+    "isotope-labelled-compounds": {
+      "subtitle": "Precision Internal Standards for Advanced Analytical & Bioanalytical Research",
+      "description": "These compounds are widely used as internal standards in LC-MS/MS and GC-MS analysis, bioanalytical method development, pharmacokinetic research, metabolic studies and quantitative analytical testing. Stable isotope labelled internal standards improve analytical reliability by helping compensate for sample preparation losses, matrix effects and variations in instrument response."
+    },
+    "nitroso-impurities": {
+      "description": "Nitrosamine impurities are a class of chemical compounds containing the N-nitroso functional group (-N=O) bonded to an amine. They can form when amines react with nitrosating agents, such as nitrites under acidic conditions, during drug synthesis, formulation, or storage. This category includes small-molecule nitrosamines and Nitrosamine Drug Substance-Related Impurities (NDSRIs) - nitrosamines that are structurally related to an API or its fragments.",
+      "description2": "Why are the US FDA, EMA, and global health agencies particular on Nitrosamines?"
+    },
+    "api-impurities-and-reference-standards": {
+      "description": "API impurities are unwanted chemical substances that may be present in active pharmaceutical ingredients (APIs) or finished pharmaceutical products. These impurities may originate from starting materials, synthetic intermediates, side reactions, degradation pathways, manufacturing processes or storage conditions. The identification, characterization and control of pharmaceutical impurities are essential for maintaining drug substance quality, establishing impurity specifications and supporting regulatory compliance.",
+      "description2": "GLP Pharma Standards offers an extensive portfolio of API impurities, degradation impurities, process-related impurities, pharmaceutical reference standards, working standards and secondary standards. Our compounds are supplied with a Certificate of Analysis and relevant analytical characterization data, according to product availability and requirements. We also offer custom synthesis, isolation and characterization of impurities that are not readily available commercially."
+    }
+  },
+  "catalogueValues": {
+    "offWhiteToPaleYellowWaxySolid": "Off White To Pale Yellow Waxy Solid",
+    "paleYellowSolid": "Pale Yellow Solid",
+    "offWhiteToPaleYellowSemiSolid": "Off White to Pale Yellow Semi Solid to Solid",
+    "colorlessLowMeltingSolid": "Colorless Low Melting Solid",
+    "paleYellowToPaleBrownOilyLiquid": "Pale Yellow to Pale Brown Oily Liquid",
+    "offWhiteToPaleYellowColorSolid": "Off-White to Pale Yellow Color Solid",
+    "whiteToOffWhiteColorPowder": "White To Off White Color Powder",
+    "paleYellowToYellowSolid": "Pale Yellow to Yellow Solid",
+    "yellowToBrownColorSolid": "Yellow to Brown Color Solid",
+    "paleBeigeToDarkBrownColorSolid": "Pale Beige to Dark Brown Color Solid",
+    "offWhiteToWhiteColourSolid": "Off-White to White colour solid",
+    "palePurpleToBlueshGreenColorSolid": "Pale Purple to Bluesh Green Color Solid",
+    "storeAt2CTo8C": "Store at 2°C to 8°C. Protect from light and moisture",
+    "paleYellowToColorlessLiquid": "Pale Yellow to Colorless Liquid",
+    "whiteToBrownColorSolid": "White To Brown Color Solid",
+    "whiteToOffWhiteLowMeltingSolid": "White to Off White Low-Melting Solid to Solid",
+    "whiteToOffWhiteCrystalSolidTo": "White to Off White Crystal Solid to semi solid",
+    "yellowSolid": "Yellow Solid",
+    "colorLessToPaleYellowColorLiquid": "Color Less to Pale Yellow Color Liquid",
+    "whiteToOffWhiteColorHygroscopicSolid": "White To Off White Color Hygroscopic Solid",
+    "metabolite": "Metabolite",
+    "offWhiteToGrayColorHygroscopicSolid": "Off White To Gray Color Hygroscopic Solid",
+    "offWhiteToWhiteColorPowder": "Off White to White Color Powder",
+    "offWhiteToPaleYellowSolid": "Off-White to Pale Yellow Solid",
+    "whiteToOffWhiteColorHygroscopicSolid2": "White to Off-White Color Hygroscopic Solid",
+    "20CRefrigerator": "-20°C Refrigerator",
+    "offWhiteColorSolidToPaleYellow": "Off-White Color Solid to Pale yellow solid",
+    "offWhiteToPaleYellowHygroscopicSolid": "Off White to Pale Yellow Hygroscopic Solid",
+    "paleYellowToPaleBrownColorSolid": "Pale Yellow to Pale Brown Color Solid",
+    "paleBrownToLightBeigeSolid": "Pale Brown to Light Beige Solid",
+    "offWhiteToWhiteSolid": "Off White To White Solid",
+    "lightYellowToPaleBrownColorSolid": "Light Yellow to Pale Brown Color Solid",
+    "yellowToPaleYellowColorLiquid": "Yellow To Pale Yellow Color Liquid",
+    "offWhiteSolid": "Off White Solid",
+    "paleYellowToOffWhiteColorSolid": "Pale Yellow to Off White Color Solid",
+    "paleYellowToPaleBrownColorHygroscopic": "Pale Yellow to Pale Brown Color Hygroscopic Solid",
+    "underSynthesis": "Under Synthesis",
+    "paleYellowToYellowColorGummyLiquid": "Pale Yellow to Yellow Color Gummy Liquid",
+    "offWhiteToWhiteColorSolid": "Off-White to White Color solid",
+    "paleYellowToYellowColorLiquid": "Pale Yellow to Yellow Color Liquid",
+    "paleBrownToBrownColorLiquid": "Pale Brown to Brown Color Liquid",
+    "paleBrownToBrownColorLowMelting": "Pale Brown to Brown Color low melting Solid",
+    "stableIsotope": "Stable Isotope",
+    "colorlessToPaleYellowColorLiquid": "Colorless to Pale Yellow Color Liquid",
+    "colorLessToPaleYellowColorOil": "Color less To Pale Yellow Color Oil",
+    "offWhiteColorSolid": "Off White Color Solid",
+    "whiteToPaleYellowColorSolid": "White to Pale Yellow Color Solid",
+    "peptideImpurity": "Peptide Impurity",
+    "offWhiteToWhiteColorSolid2": "Off White to White Color Solid",
+    "colorLessToPaleYellowLiquid": "Color less to Pale Yellow Liquid",
+    "brownToLightBrownColorSolid": "Brown To Light Brown Color Solid",
+    "colorLessToPaleYellowThickOil": "Color less to Pale Yellow thick Oil",
+    "yellowToPaleBrownColorSolid": "Yellow To Pale Brown Color Solid",
+    "orangeToBrownColorLiquid": "Orange to Brown Color Liquid",
+    "offWhiteToPaleBrownColorSolid": "Off White to Pale Brown Color Solid",
+    "colourlessGel": "Colourless Gel",
+    "offWhiteToPaleBrownColorSolid2": "Off-White to Pale Brown Color Solid",
+    "offWhiteToWhiteColorSolid3": "Off White-to-White Color Solid",
+    "whiteToPaleBeigeSolid": "White to Pale Beige Solid",
+    "offWhiteToPaleYellowSolid2": "Off White to Pale Yellow Solid",
+    "offWhiteToWhiteColorPowder2": "Off White-to-White color Powder",
+    "whiteToOffWhiteColorSemiSolid": "White to off white color semi solid",
+    "paleYellowToYellowColorLiquidTo": "Pale Yellow to Yellow Color Liquid to Low Melting Solid",
+    "28CRefrigeratorUnderInertAtmosphere": "2-8°C Refrigerator, Under Inert Atmosphere",
+    "28CHygroscopicUnderInertAtmosphere": "2-8°C Hygroscopic, Under Inert Atmosphere",
+    "paleBrownToBrownColorSolid": "Pale Brown to Brown Color Solid",
+    "brownToPaleBrownColorSolid": "Brown To Pale Brown Color Solid",
+    "paleYellowToOrangeColorLiquid": "Pale Yellow to Orange Color Liquid",
+    "offWhiteToYellowColorSolid": "Off White to Yellow Color Solid",
+    "redColorSolid": "Red Color Solid",
+    "28CRefrigerator": "2-8°C Refrigerator",
+    "yellowToGreenColorSolid": "Yellow to green color solid",
+    "paleYellowToYellowColorStickyLiquid": "Pale Yellow-to-Yellow Color Sticky Liquid",
+    "offWhiteToPaleYellowColorHygroscopic": "Off-White to Pale Yellow Color Hygroscopic Gummy Solid",
+    "whiteToPaleBrownColorSolid": "White to Pale Brown Color Solid",
+    "28CRefrigeratorHandleUnderInert": "2-8°C Refrigerator, Handle Under inert atmosphere",
+    "whiteToOffWhiteColorSolid": "White to Off-White Color Solid",
+    "offWhiteToPaleYellowColorSolid2": "Off white to Pale yellow Color Solid to semi solid",
+    "darkPinkSolidToRedColorSolid": "Dark Pink Solid to Red Color Solid",
+    "offWhiteToLightYellowColorSolid": "Off White to Light Yellow Color Solid",
+    "paleYellowToBrownColorSolid": "Pale Yellow to Brown Color Solid",
+    "offWhiteToWhiteColorCrystallineHygroscopic": "Off White to White Color Crystalline Hygroscopic Solid",
+    "paleYellowToYellowColorSolid": "Pale Yellow to Yellow Color Solid",
+    "yellowToPaleYellowColorSolid": "Yellow To Pale Yellow Color Solid",
+    "paleYellowToColorlessClearLiquid": "Pale Yellow to Colorless Clear liquid",
+    "paleYellowLowMeltingSolid": "Pale Yellow Low Melting Solid",
+    "offWhiteToPaleYellowColorSolid3": "Off White to Pale Yellow Color Solid",
+    "colorlessOil": "Colorless oil",
+    "brownColorLiquidToSemiSolid": "Brown Color Liquid to Semi Solid",
+    "28CHygroscopicRefrigeratorUnderInert": "2-8°C Hygroscopic, Refrigerator, under inert atmosphere",
+    "offWhiteToPaleYellowColorSticky": "Off White to Pale Yellow Color Sticky Liquid",
+    "whiteToOffWhiteColorSolid2": "White to Off White Color Solid",
+    "brownToThickBrownColorSolid": "Brown To Thick Brown Color Solid",
+    "yellowToOrangeColorLiquid": "Yellow to Orange Color Liquid",
+    "whiteSolid": "White Solid",
+    "whiteToOffWhiteColorLowMelting": "White to Off White Color low melting  Solid",
+    "storeAt2CTo8C2": "Store at 2°C to 8°C in dark, dry place",
+    "whiteToOffWhiteSolid": "White to Off White Solid",
+    "offWhiteToLightPinkColorSolid": "Off White to light Pink Color Solid",
+    "yellowColorSolid": "Yellow Color Solid",
+    "brownToDarkBrownColorLiquid": "Brown to Dark Brown Color Liquid",
+    "orangeToDarkOrangeColorSolid": "Orange to Dark Orange Color Solid",
+    "colorlessToPaleYellowLiquid": "Colorless to Pale Yellow Liquid",
+    "offWhiteToPaleBrownSolid": "Off-White to Pale Brown Solid",
+    "lightBrownToBrownColorSolid": "Light Brown to Brown Color Solid",
+    "offWhiteToPaleBeigeColorSolid": "Off White to Pale Beige Color Solid",
+    "paleYellowToYellowColorPowder": "Pale yellow to yellow color powder",
+    "offWhiteToWhiteColorLowMelting": "Off White to White Color Low Melting  Solid",
+    "brownToBlackColorSolid": "Brown to Black Color Solid",
+    "offWhiteToPaleYellowColorHygroscopic2": "Off White to Pale Yellow Color Hygroscopic Solid",
+    "brownToDrackBrownColorLiquid": "Brown To Drack Brown Color Liquid",
+    "yellowToPaleBrownColorLiquid": "Yellow To Pale Brown Color Liquid",
+    "aWhiteToOffWhiteColorPowder": "A White to Off White Color Powder",
+    "brownToDarkBrownColorSolid": "Brown To Dark Brown Color Solid",
+    "apiImpurity": "API Impurity",
+    "darkPinkToRedColorSolid": "Dark Pink to Red Color Solid",
+    "brownToThickBrownColorViscousLiquid": "Brown to Thick Brown Color Viscous liquid",
+    "nitrosamineImpurity": "Nitrosamine Impurity",
+    "whiteToOffWhiteStickyHygroscopicLiquid": "White To Off White Sticky Hygroscopic Liquid",
+    "brownToThickBrownSolid": "Brown to thick Brown Solid",
+    "yellowToBrownColorLiquid": "Yellow to Brown Color Liquid",
+    "solid": "Solid",
+    "brownToYellowColorStickyLiquid": "Brown to Yellow Color Sticky Liquid",
+    "whiteToColorlessToLowMeltingSolid": "White to Colorless to Low melting Solid",
+    "whiteToOffWhiteSolid2": "White to Off-White Solid",
+    "offWhiteToOffWhiteColorSolid": "Off White to Off White Color Solid",
+    "colorLessLiquidToOffWhiteLow": "Color Less Liquid To Off White Low Melting Solid",
+    "thickLiquid": "Thick Liquid",
+    "offWhiteToPaleYellowColorLiquid": "Off white To Pale Yellow Color Liquid",
+    "offWhiteToWhiteColorSolid4": "Off White-to-White Color Solid",
+    "offWhiteToWhiteColorCrystallineSolid": "Off White to White Color Crystalline Solid",
+    "apiImpurities": "API Impurities",
+    "apiImpuritiesAndReferenceStandards": "API Impurities and Reference Standards",
+    "nitrosoImpurities": "Nitroso Impurities",
+    "intermediates": "Intermediates",
+    "searchResults": "Search Results",
+    "document": "Document",
+    "bestValue": "Best Value",
+    "popular": "Popular",
+    "pharmaceuticalReferenceStandards": "Pharmaceutical Reference Standards",
+    "possibleNitrosoStandards": "Possible Nitroso Standards",
+    "stableIsotopes": "Stable Isotopes",
+    "standardPack": "Standard pack",
+    "india": "India",
+    "ambient": "Ambient",
+    "whitePowder": "White Powder",
+    "impurityStandard": "impurity standard",
+    "highQualityPharmaceuticalImpuritiesAndReferenceStandards": "High-quality pharmaceutical impurities and reference standards for accurate research and analysis."
+  },
+  "compareProducts": {
+    "item": "item",
+    "items": "items",
+    "removeFromCompare": "Remove from compare"
+  },
+  "lifeAtGLP": {
+    "lifeAtGlp1": "Life at GLP 1",
+    "lifeAtGlp3": "Life at GLP 3"
+  },
+  "events": {
+    "glpPharmaStandardsCphiWeAreLive": "GLP Pharma Standards CPHI We Are Live"
+  },
+  "productShareButton": {
+    "glpPharmaProductDetails": "GLP Pharma - Product Details\n\n",
+    "product": "Product: {{name}}\n",
+    "catNo": "CAT No.: {{catNo}}\n",
+    "casNo": "CAS No.: {{casNo}}\n",
+    "molFormula": "Mol. Formula: {{formula}}\n",
+    "molWeight": "Mol. Weight: {{molWeight}}\n",
+    "availability": "Availability: {{availability}}\n\n",
+    "link": "Link: {{url}}",
+    "shareProduct": "Share Product",
+    "shareOnWhatsapp": "Share On WhatsApp",
+    "copiedDetails": "Copied Details!",
+    "copyDetails": "Copy Details"
+  },
+  "logisticsPartners": {
+    "globalReach": "GLOBAL REACH",
+    "ourLogisticsPartners": "Our Logistics Partners",
+    "weEnsureSafeSecureAndTimelyDelivery": "We ensure safe, secure, and timely delivery of our premium pharmaceutical products worldwide through our network of globally recognized logistics services.",
+    "logo": "{{brand}} Logo"
+  },
+  "newlySynthesizedProducts": {
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide"
+  },
+  "recentlyViewedWidget": {
+    "recentlyViewedProducts": "Recently Viewed Products"
+  },
+  "whatsAppButton": {
+    "chatOnWhatsapp": "Chat on WhatsApp",
+    "chatWithUs": "Chat with us!"
+  },
+  "feedback": {
+    "loginFailed": "Login failed",
+    "googleLoginFailed": "Google Login failed",
+    "registrationFailed": "Registration failed",
+    "clientAlreadyExists": "Client already exists",
+    "invalidClientData": "Invalid client data",
+    "invalidEmailOrPassword": "Invalid email or password",
+    "notAuthorizedAccountNotFound": "Not authorized, account not found",
+    "notAuthorizedInvalidOrExpiredToken": "Not authorized, invalid or expired token",
+    "notAuthorizedNoTokenProvided": "Not authorized, no token provided",
+    "networkError": "Network Error",
+    "failedToSubmitInquiry": "Failed to submit inquiry",
+    "messageSentSuccessfullyOurTeamWillContact": "Message sent successfully! Our team will contact you shortly.",
+    "failedToSendMessage": "Failed to send message.",
+    "quoteRequestSubmittedSuccessfully": "Quote request submitted successfully!",
+    "failedToSubmitQuoteRequest": "Failed to submit quote request."
+  },
+  "seo": {
+    "defaultTitle": "Pharmaceutical Impurity Standards & API Impurities | GLP Pharma Standards",
+    "defaultDescription": "GLP Pharma Standards is a manufacturer and supplier of pharmaceutical impurity standards, API impurities, drug metabolites, nitroso impurities, reference standards and custom molecules.",
+    "socialDescription": "High-quality pharmaceutical impurity standards, API impurities, drug metabolites, reference standards, custom molecules and specialized pharmaceutical research solutions.",
+    "twitterDescription": "Manufacturer and supplier of pharmaceutical impurity standards, API impurities, metabolites, reference standards and custom synthesized molecules.",
+    "organizationDescription": "GLP Pharma Standards is a research-based pharmaceutical company specializing in pharmaceutical impurity standards, API impurities, drug metabolites, reference standards, nitroso impurities, genotoxic impurities, stable isotope labelled compounds and custom molecule synthesis.",
+    "topics": [
+      "Pharmaceutical Impurity Standards",
+      "API Impurities",
+      "Drug Metabolites",
+      "Nitroso Impurities",
+      "Genotoxic Impurities",
+      "Reference Standards",
+      "Custom Molecule Synthesis",
+      "Stable Isotope Labelled Compounds"
+    ]
   }
 }

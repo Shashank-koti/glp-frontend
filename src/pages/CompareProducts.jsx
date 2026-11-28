@@ -1,3 +1,4 @@
+import { translateContent } from '../i18n/content';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useCompare } from '../context/CompareContext';
@@ -54,7 +55,7 @@ export default function CompareProducts() {
             </div>
             <div>
               <h1 className="font-extrabold text-heading tracking-tight text-lg md:text-xl">{t('compare.title') || 'Compare Products'}</h1>
-              <p className="text-body font-medium mt-0.5 text-sm">{t('compare.comparing') || 'Comparing'} {compareItems.length} {compareItems.length === 1 ? 'item' : 'items'}</p>
+              <p className="text-body font-medium mt-0.5 text-sm">{t('compare.comparing') || 'Comparing'} {compareItems.length} {compareItems.length === 1 ? t('compareProducts.item') : t('compareProducts.items')}</p>
             </div>
           </div>
           <button
@@ -94,7 +95,7 @@ export default function CompareProducts() {
                   <button
                     onClick={() => removeFromCompare(product._id)}
                     className="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-100 text-slate-400 hover:bg-red-50 hover:text-red-500 flex items-center justify-center transition-colors opacity-100 md:opacity-0 md:group-hover:opacity-100 z-10"
-                    title="Remove from compare"
+                    title={t('compareProducts.removeFromCompare')}
                   >
                     <FiX size={16} />
                   </button>
@@ -127,7 +128,7 @@ export default function CompareProducts() {
 
                   return (
                     <div key={idx} className={`h-11 px-4 flex items-center justify-center text-center text-[13px] font-semibold text-body border-b border-[#EAF2F4] ${idx % 2 === 0 ? 'bg-white' : 'bg-[#F8FBFC]/50'}`}>
-                      {val || '-'}
+                      {(['category', 'availability', 'appearance', 'storage'].includes(row.key) ? translateContent(t, val) : val) || '-'}
                     </div>
                   );
                 })}

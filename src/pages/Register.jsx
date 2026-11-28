@@ -1,3 +1,4 @@
+import { translateContent } from '../i18n/content';
 import { Link, useNavigate } from 'react-router-dom';
 import { FiUser, FiBriefcase, FiMail, FiPhone, FiLock, FiEye, FiEyeOff, FiArrowRight, FiChevronDown, FiAlertCircle } from 'react-icons/fi';
 import { useState } from 'react';
@@ -78,7 +79,7 @@ export default function Register() {
         {error && (
           <div className="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-md mb-6 flex items-center gap-2 font-medium text-sm">
             <FiAlertCircle className="shrink-0" />
-            {error}
+            {translateContent(t, error)}
           </div>
         )}
 

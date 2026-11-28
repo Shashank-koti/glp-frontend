@@ -39,7 +39,7 @@ export default function Footer() {
             <Link to="/" className="inline-block transition-transform hover:scale-105 duration-300 bg-white/95 backdrop-blur-sm px-3.5 py-2 rounded-xl shadow-md border border-white/20">
               <img
                 src={navImg}
-                alt="GLP Pharma Logo"
+                alt={t('footer.glpPharmaLogo')}
                 className="h-11 w-auto object-contain"
               />
             </Link>
@@ -180,15 +180,15 @@ export default function Footer() {
         {/* Regulatory Disclaimer Banner */}
         <div className="p-1.5 sm:p-2 text-center sm:text-left flex flex-col sm:flex-row items-center gap-2">
           <span className="text-[11px] font-bold uppercase tracking-wider text-white bg-red-600 border border-red-500 px-2.5 py-1 rounded shrink-0 shadow-xs">
-            NOTE :
+            {t('footer.note')}
           </span>
           <p className="text-[12px] sm:text-[13px] text-slate-300 leading-relaxed font-normal">
-            All products supplied by GLP Pharma Standards are intended exclusively for research, laboratory and analytical applications only. Not for human or animal consumption, therapeutic use, clinical administration, or unauthorized applications.
+            {t('footer.allProductsSuppliedByGlpPharmaStandards')}
           </p>
         </div>
 
         <div className="border-t border-white/10 pt-4 flex flex-col md:flex-row justify-between items-center gap-3 text-xs sm:text-[14.5px] text-slate-300 font-medium text-center md:text-left">
-          <p>&copy; {new Date().getFullYear()} GLP Pharma Standards. All Rights Reserved.</p>
+          <p>&copy; {new Date().getFullYear()} {t('footer.glpPharmaStandardsAllRightsReserved')}</p>
           <div className="flex space-x-6">
             <Link to="/privacy-policy" className="hover:text-white transition-colors">{t('footer.privacyPolicy')}</Link>
             <Link to="/terms" className="hover:text-white transition-colors">{t('footer.termsOfService')}</Link>

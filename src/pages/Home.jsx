@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import Hero from '../components/home/Hero';
 import CompanyIntro from '../components/home/CompanyIntro';
 import NewlySynthesizedProducts from '../components/home/NewlySynthesizedProducts';
@@ -8,11 +9,12 @@ import GlobalTrust from '../components/home/GlobalTrust';
 import SEO from '../components/common/SEO';
 
 export default function Home() {
+  const { t } = useTranslation();
   return (
     <div className="flex flex-col min-h-screen bg-white">
       <SEO
-        title="Pharmaceutical Impurity Standards & API Impurities"
-        description="GLP Pharma Standards is a premier manufacturer and global supplier of high-purity pharmaceutical impurity standards, API impurities, drug metabolites, and custom synthesis molecules."
+        title={t('home.pharmaceuticalImpurityStandardsApiImpurities')}
+        description={t('home.glpPharmaStandardsIsAPremierManufacturer')}
         canonical="/"
       />
       <Hero />

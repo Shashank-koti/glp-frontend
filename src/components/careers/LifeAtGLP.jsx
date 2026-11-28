@@ -41,12 +41,12 @@ export default function LifeAtGLP() {
             <div className="grid grid-cols-2 gap-4 sm:gap-6 items-center">
               <div className="flex flex-col pt-10">
                 <div className="rounded-3xl overflow-hidden shadow-xl border border-[#EAF2F4] group aspect-[4/5]">
-                  <img src="/images/careers/life_glp_1.png" alt="Life at GLP 1" className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
+                  <img src="/images/careers/life_glp_1.png" alt={t('lifeAtGLP.lifeAtGlp1')} className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
                 </div>
               </div>
               <div className="flex flex-col pb-10">
                 <div className="rounded-3xl overflow-hidden shadow-xl border border-[#EAF2F4] group aspect-[4/5]">
-                  <img src="/images/careers/life_glp_3.png" alt="Life at GLP 3" className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
+                  <img src="/images/careers/life_glp_3.png" alt={t('lifeAtGLP.lifeAtGlp3')} className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
                 </div>
               </div>
             </div>

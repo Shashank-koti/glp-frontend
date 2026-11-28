@@ -9,15 +9,15 @@ export default function AboutHero() {
   const analyticalMethods = [
     'HPLC & UPLC',
     'GC & GC-MS',
-    'LC-MS/MS / Mass Spec',
-    '1H NMR Spectroscopy',
-    '13C NMR Spectroscopy',
+    t('about.lcMsMsMassSpec'),
+    t('about.1hNmrSpectroscopy'),
+    t('about.13cNmrSpectroscopy'),
     '2D NMR (COSY / HMBC)',
-    'FT-IR Spectroscopy',
-    'CHNS Elemental Analysis',
-    'TGA & Moisture Analysis',
-    'X-Ray Diffraction (XRD)',
-    'Structure Elucidation (SER)'
+    t('about.ftIrSpectroscopy'),
+    t('about.chnsElementalAnalysis'),
+    t('about.tgaMoistureAnalysis'),
+    t('about.xRayDiffractionXrd'),
+    t('about.structureElucidationSer')
   ];
 
   return (
@@ -36,7 +36,7 @@ export default function AboutHero() {
           <div className="aspect-[16/8] md:aspect-[2.8/1] rounded-2xl sm:rounded-3xl overflow-hidden relative border border-[#E2EEF1] group mt-6">
             <img
               src="/images/about_hero_lab.png"
-              alt="Advanced Pharmaceutical Laboratory"
+              alt={t('about.advancedPharmaceuticalLaboratory')}
               className="w-full h-full object-cover"
             />
             {/* Subtle inner overlay */}
@@ -93,9 +93,9 @@ export default function AboutHero() {
           className="mb-2 sm:mb-3"
         >
           <h1 className="font-extrabold text-[#084553] text-lg sm:text-xl lg:text-2xl tracking-tight leading-tight ">
-            Advancing Pharmaceutical Research Through{' '}
+            {t('about.advancingPharmaceuticalResearchThrough')}{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1AA3B6] via-[#0B7285] to-[#084553]">
-              Precision, Purity & Integrity
+              {t('about.precisionPurityIntegrity')}
             </span>
           </h1>
         </motion.div>
@@ -258,10 +258,10 @@ export default function AboutHero() {
                 {t('about.heroContent.globalTrustedP1')}
               </p>
               <p>
-                Our commitment extends beyond product supply. We emphasize responsive technical support, transparent communication, flexible customer-specific solutions and long-term professional relationships.
+                {t('about.ourCommitmentExtendsBeyondProductSupplyWe')}
               </p>
               <p className="text-[#084553] font-semibold pt-1">
-                At GLP Pharma Standards, we believe that every high-quality reference standard contributes to reliable pharmaceutical research. Through scientific precision, purity and integrity, we strive to support pharmaceutical innovation and help build a healthier world.
+                {t('about.atGlpPharmaStandardsWeBelieveThat')}
               </p>
             </div>
           </motion.div>

@@ -1,3 +1,4 @@
+import { translateContent } from '../i18n/content';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { FiMail, FiLock, FiEye, FiEyeOff, FiArrowRight, FiFileText, FiGlobe, FiShield, FiStar, FiAlertCircle } from 'react-icons/fi';
 import { useState } from 'react';
@@ -62,7 +63,7 @@ export default function Login() {
         {error && (
           <div className="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-md mb-6 flex items-center gap-2 font-medium text-sm">
             <FiAlertCircle className="shrink-0" />
-            {error}
+            {translateContent(t, error)}
           </div>
         )}
 
@@ -123,8 +124,8 @@ export default function Login() {
         {benefits.map(({ icon: Icon, title, lines }) => (
           <div className="flex flex-col items-center text-[#12344D] text-[12px] leading-[1.55]" key={title}>
             <Icon className="w-8 h-8 text-[#1AA3B6] mb-3 stroke-[1.55]" />
-            <strong className="text-[12.5px] font-[750] whitespace-nowrap">{title}</strong>
-            <span className="text-[#33444d] text-[11.5px] mt-1">{lines[0]}<br />{lines[1]}</span>
+            <strong className="text-[12.5px] font-[750] whitespace-nowrap">{translateContent(t, title)}</strong>
+            <span className="text-[#33444d] text-[11.5px] mt-1">{translateContent(t, lines[0])}<br />{translateContent(t, lines[1])}</span>
           </div>
         ))}
       </div>

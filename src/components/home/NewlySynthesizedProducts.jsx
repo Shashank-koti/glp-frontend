@@ -1,3 +1,4 @@
+import { translateContent } from '../../i18n/content';
 import React, { useState, useEffect } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Autoplay } from 'swiper/modules';
@@ -83,7 +84,7 @@ export default function NewlySynthesizedProducts() {
                     <div className="flex justify-between items-start mb-2">
                       <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full border-0 tracking-wide shadow-sm flex items-center gap-1.5 ${(product.availability || 'In Stock').toLowerCase() === 'in stock' ? 'bg-[#1AA3B6] text-white' : 'bg-orange-50 text-orange-600 border border-orange-100'}`}>
                         <span className={`w-1.5 h-1.5 rounded-full ${(product.availability || 'In Stock').toLowerCase() === 'in stock' ? 'bg-white animate-pulse' : 'bg-orange-500'}`}></span>
-                        {product.availability || 'In Stock'}
+                        {translateContent(t, product.availability || 'In Stock')}
                       </span>
                       <div className="flex items-center gap-1.5 sm:gap-2">
                         {/* Wishlist */}
@@ -100,12 +101,12 @@ export default function NewlySynthesizedProducts() {
                                 ? 'bg-rose-50 text-rose-500 border border-rose-200 shadow-sm'
                                 : 'bg-[#E8F4F6] text-[#0B7285] border border-transparent hover:bg-rose-50 hover:text-rose-500'
                             }`}
-                            title={isInWishlist(product._id) ? "Remove from Wishlist" : "Add to Wishlist"}
+                            title={isInWishlist(product._id) ? t('wishlist.removeFromWishlist') : t('common.addToWishlist')}
                           >
                             <FiHeart size={15} className={isInWishlist(product._id) ? "fill-rose-500" : ""} />
                           </button>
                           <span className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-[#0f2333] text-white text-[10px] sm:text-[10.5px] font-semibold py-1.5 px-2.5 rounded-md opacity-0 group-hover/wishlist:opacity-100 transition-all duration-200 pointer-events-none whitespace-nowrap z-50 shadow-md leading-none">
-                            {isInWishlist(product._id) ? 'In Wishlist' : 'Add to Wishlist'}
+                            {isInWishlist(product._id) ? t('wishlist.inWishlist') : t('common.addToWishlist')}
                             <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-[#0f2333] rotate-45"></div>
                           </span>
                         </div>
@@ -121,7 +122,7 @@ export default function NewlySynthesizedProducts() {
                               e.preventDefault();
                               e.stopPropagation();
                               const url = `${window.location.origin}/products/${product.slug}`;
-                              const text = `GLP Pharma Product Details:\n\nProduct: ${product.name?.split(';')[0] || 'N/A'}\nCAT No.: ${product.specifications?.catalogueNumber || product.catalogueNumber || 'N/A'}\nCAS No.: ${product.specifications?.casNumber || product.casNumber || 'N/A'}\nMolecular Formula: ${product.specifications?.molecularFormula || product.molecularFormula || 'N/A'}\nMolecular Weight: ${product.specifications?.molecularWeight || product.molecularWeight || 'N/A'}\nCategory: ${(product.category?.categoryName || product.category || 'N/A').replace('API IMPURITIES & REFERENCE STANDARDS', 'API Impurities & Reference Standards')}\nAPI Family: ${product.mainProduct?.heading || product.mainProduct?.name || 'N/A'}\nAvailability: ${product.availability || 'In Stock'}\n\nView Product: ${url}`;
+                              const text = t('productDetails.glpPharmaProductDetailsProductCatNo', { name: product.name?.split(';')[0] || 'N/A', catalogue: product.specifications?.catalogueNumber || product.catalogueNumber || 'N/A', cas: product.specifications?.casNumber || product.casNumber || 'N/A', formula: product.specifications?.molecularFormula || product.molecularFormula || 'N/A', weight: product.specifications?.molecularWeight || product.molecularWeight || 'N/A', category: translateContent(t, (product.category?.categoryName || product.category || 'N/A').replace('API IMPURITIES & REFERENCE STANDARDS', 'API Impurities & Reference Standards')), family: product.mainProduct?.heading || product.mainProduct?.name || 'N/A', availability: translateContent(t, product.availability || 'In Stock'), url });
                               window.open(`https://wa.me/919866074638?text=${encodeURIComponent(text)}`, '_blank');
                             }}
                             className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-lg border border-transparent transition-all duration-300 active:scale-90 hover:scale-110 hover:shadow-md bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white cursor-pointer"
@@ -129,7 +130,7 @@ export default function NewlySynthesizedProducts() {
                             <FaWhatsapp size={15} />
                           </button>
                           <span className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-[#0f2333] text-white text-[10px] sm:text-[10.5px] font-semibold py-1.5 px-2.5 rounded-md opacity-0 group-hover/whatsapp:opacity-100 transition-all duration-200 pointer-events-none whitespace-nowrap z-50 shadow-md leading-none">
-                            WhatsApp Enquiry
+                            {t('productDetails.whatsAppEnquiry')}
                             <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-[#0f2333] rotate-45"></div>
                           </span>
                         </div>
@@ -156,7 +157,7 @@ export default function NewlySynthesizedProducts() {
                             <LuPanelRightDashed size={15} />
                           </button>
                           <span className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-[#0f2333] text-white text-[10.5px] font-semibold py-1.5 px-2.5 rounded-md opacity-0 group-hover/compare:opacity-100 transition-all duration-200 pointer-events-none whitespace-nowrap z-50 shadow-md leading-none">
-                            {compareItems.some(item => item._id === product._id) ? 'Remove From Compare' : 'Add To Compare'}
+                            {compareItems.some(item => item._id === product._id) ? t('productDetails.removeFromCompare2') : t('productDetails.addToCompare2')}
                             <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-[#0f2333] rotate-45"></div>
                           </span>
                         </div>
@@ -252,7 +253,7 @@ export default function NewlySynthesizedProducts() {
                         className="flex-1 flex items-center justify-center gap-1.5 border border-[#0B7285] text-[#0B7285] font-bold py-2 rounded-[10px] hover:bg-[#F8FBFC] transition-colors text-[14px]"
                       >
                         <FiInfo className="text-sm" />
-                        More Info
+                        {t('products.moreInfo')}
                       </Link>
                       <button
                         onClick={() => addToCart(product)}
@@ -261,12 +262,12 @@ export default function NewlySynthesizedProducts() {
                         {cartItems.some(item => (item.id === product._id || item._id === product._id)) ? (
                           <>
                             <FiCheck className="text-sm" />
-                            Added to RFQ
+                            {t('wishlist.addedToRfq')}
                           </>
                         ) : (
                           <>
                             <FiShoppingCart className="text-sm" />
-                            Add to RFQ
+                            {t('compare.addToRfq')}
                           </>
                         )}
                       </button>
@@ -283,7 +284,7 @@ export default function NewlySynthesizedProducts() {
           <button
             ref={(node) => setPrevEl(node)}
             className="absolute left-1 sm:left-0 top-1/2 -translate-y-1/2 z-10 bg-white border border-border hover:bg-background w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shadow-lg text-body cursor-pointer sm:-ml-4"
-            aria-label="Previous slide"
+            aria-label={t('newlySynthesizedProducts.previousSlide')}
           >
             <FaChevronLeft size={14} />
           </button>
@@ -291,7 +292,7 @@ export default function NewlySynthesizedProducts() {
           <button
             ref={(node) => setNextEl(node)}
             className="absolute right-1 sm:right-0 top-1/2 -translate-y-1/2 z-10 bg-white border border-border hover:bg-background w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shadow-lg text-body cursor-pointer sm:-mr-4"
-            aria-label="Next slide"
+            aria-label={t('newlySynthesizedProducts.nextSlide')}
           >
             <FaChevronRight size={14} />
           </button>

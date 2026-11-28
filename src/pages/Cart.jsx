@@ -1,3 +1,4 @@
+import { translateContent } from '../i18n/content';
 import { Link } from 'react-router-dom';
 import {
   FiShoppingCart, FiTrash2, FiArrowLeft, FiPlus, FiMinus, FiClipboard,
@@ -142,7 +143,7 @@ export default function Cart() {
                         </div>
                         <div>
                           <strong className="block text-[#12344D] text-[14px] font-[750] leading-[1.3]">{item.name}</strong>
-                          <span className="text-[#5B7280] text-[12px]">{item.type}</span>
+                          <span className="text-[#5B7280] text-[12px]">{translateContent(t, item.type)}</span>
                         </div>
                       </td>
                       <td className="py-4 px-4 whitespace-nowrap">{item.cas}</td>
@@ -189,7 +190,7 @@ export default function Cart() {
                         </div>
                       </td>
                       <td className="py-4 px-6 text-center">
-                        <button onClick={() => removeFromCart(item.id)} className="text-[#9ABAC0] hover:text-[#e04545] p-2 transition-colors cursor-pointer" title="Remove Item">
+                        <button onClick={() => removeFromCart(item.id)} className="text-[#9ABAC0] hover:text-[#e04545] p-2 transition-colors cursor-pointer" title={t('cart.removeItem')}>
                           <FiTrash2 className="text-[17px]" />
                         </button>
                       </td>
@@ -215,10 +216,10 @@ export default function Cart() {
           {/* Badges */}
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-[15px]">
             {[
-              { icon: FiCheckCircle, title: '20000+', sub: 'High Quality Products' },
-              { icon: FiFileText, title: 'COA & Analytical', sub: 'Supporting Documents' },
-              { icon: FiGlobe, title: 'Global Shipping', sub: 'Discreet & Secure' },
-              { icon: FiHeadphones, title: 'Expert Support', sub: 'Quick Response' },
+              { icon: FiCheckCircle, title: '20000+', sub: t('cart.highQualityProducts') },
+              { icon: FiFileText, title: t('cart.coaAnalytical'), sub: t('cart.supportingDocuments') },
+              { icon: FiGlobe, title: t('cart.globalShipping'), sub: t('cart.discreetSecure') },
+              { icon: FiHeadphones, title: t('cart.expertSupport'), sub: t('contact.quickResponse') },
             ].map((badge, idx) => (
               <div key={idx} className="flex items-center gap-3 border border-[#D9E8EC] rounded-[10px] bg-white p-3.5 sm:p-[16px] shadow-[0_4px_12px_rgba(0,0,0,0.02)]">
                 <badge.icon className="text-[22px] sm:text-[24px] text-[#1AA3B6] shrink-0" strokeWidth={1.5} />
@@ -346,7 +347,7 @@ export default function Cart() {
 
             {submitStatus && (
               <div className={`mt-5 p-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2 ${submitStatus.type === 'success' ? 'bg-[#084553] text-white border border-[#DDF8FB]' : 'bg-red-50 text-red-600 border border-red-100'}`}>
-                {submitStatus.message}
+                {translateContent(t, submitStatus.message)}
               </div>
             )}
           </form>

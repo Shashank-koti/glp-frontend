@@ -1,3 +1,4 @@
+import { translateContent, localizedField } from '../i18n/content';
 import { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -206,7 +207,6 @@ export default function ProductDetails() {
       setDownloadNotice({
         type: 'warning',
         docLabel: label,
-        message: `Please log in to download ${label}.`,
       });
       return;
     }
@@ -383,7 +383,7 @@ export default function ProductDetails() {
   if (loading) {
     return (
       <div className="min-h-screen pt-32 pb-24 flex flex-col items-center justify-center bg-[#F8FBFC]">
-        <SEO title="Loading Product..." />
+        <SEO title={t('productDetails.loadingProduct2')} />
         <div className="w-12 h-12 border-4 border-[#1AA3B6]/20 border-t-[#1AA3B6] rounded-full animate-spin mb-4"></div>
         <p className="text-slate-600 font-semibold text-lg">{t('productDetails.loadingProduct')}</p>
       </div>
@@ -393,19 +393,19 @@ export default function ProductDetails() {
   if (!product) {
     return (
       <div className="min-h-screen pt-32 pb-24 flex flex-col items-center justify-center bg-[#F8FBFC] px-4 text-center">
-        <SEO title="Product Not Found" noIndex={true} />
+        <SEO title={t('productDetails.productNotFound')} noIndex={true} />
         <div className="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mb-4">
           <FiBox size={32} />
         </div>
         <h2 className="text-2xl font-bold text-heading mb-2">{t('productDetails.productNotFound')}</h2>
         <p className="text-slate-500 max-w-md mb-6">
-          We couldn't find the product details you were looking for. It may have been moved or removed.
+          {t('productDetails.weCouldnTFindTheProductDetails')}
         </p>
         <Link
           to="/product-categories-view/api-impurities-and-reference-standards"
           className="px-6 py-3 bg-[#1AA3B6] hover:bg-[#0B7285] text-white font-bold rounded-xl shadow-md transition-colors"
         >
-          Browse All Products
+          {t('productDetails.browseAllProducts')}
         </Link>
       </div>
     );
@@ -427,7 +427,7 @@ export default function ProductDetails() {
             ? 'bg-rose-50 text-rose-500 border-rose-200'
             : 'bg-white/90 backdrop-blur-sm text-[#0B7285] border-[#EAF2F4] hover:bg-rose-50 hover:text-rose-500 hover:border-rose-200'
             }`}
-          title={isInWishlist(product._id) ? "Remove from Wishlist" : "Add to Wishlist"}
+          title={isInWishlist(product._id) ? t('wishlist.removeFromWishlist') : t('common.addToWishlist')}
         >
           <FiHeart size={18} className={isInWishlist(product._id) ? "fill-rose-500" : ""} />
         </button>
@@ -448,7 +448,7 @@ export default function ProductDetails() {
               }`}>
               <span className={`w-1.5 h-1.5 rounded-full ${isStock ? 'bg-white' : isUnder ? 'bg-amber-500 animate-pulse' : 'bg-orange-500'
                 }`}></span>
-              {product.availability || 'In Stock'}
+              {translateContent(t, product.availability || 'In Stock')}
             </span>
           );
         })()}
@@ -491,7 +491,7 @@ export default function ProductDetails() {
           <button
             onClick={() => {
               const url = `${window.location.origin}/products/${product.slug}`;
-              const text = `GLP Pharma Product Details:\n\nProduct: ${product.name?.split(';')[0] || 'N/A'}\nCAT No.: ${product.specifications?.catalogueNumber || product.catalogueNumber || 'N/A'}\nCAS No.: ${product.specifications?.casNumber || product.casNumber || 'N/A'}\nMolecular Formula: ${product.specifications?.molecularFormula || product.molecularFormula || 'N/A'}\nMolecular Weight: ${product.specifications?.molecularWeight || product.molecularWeight || 'N/A'}\nCategory: ${(product.category?.categoryName || product.category || 'N/A').replace('API IMPURITIES & REFERENCE STANDARDS', 'API Impurities & Reference Standards')}\nAPI Family: ${product.mainProduct?.heading || product.mainProduct?.name || 'N/A'}\nAvailability: ${product.availability || 'In Stock'}\n\nView Product: ${url}`;
+              const text = t('productDetails.glpPharmaProductDetailsProductCatNo', { name: product.name?.split(';')[0] || 'N/A', catalogue: product.specifications?.catalogueNumber || product.catalogueNumber || 'N/A', cas: product.specifications?.casNumber || product.casNumber || 'N/A', formula: product.specifications?.molecularFormula || product.molecularFormula || 'N/A', weight: product.specifications?.molecularWeight || product.molecularWeight || 'N/A', category: translateContent(t, (product.category?.categoryName || product.category || 'N/A').replace('API IMPURITIES & REFERENCE STANDARDS', 'API Impurities & Reference Standards')), family: product.mainProduct?.heading || product.mainProduct?.name || 'N/A', availability: translateContent(t, product.availability || 'In Stock'), url });
               window.open(`https://wa.me/919866074638?text=${encodeURIComponent(text)}`, '_blank');
             }}
             className="flex items-center gap-2 py-2 bg-[#25D366] text-white hover:bg-[#128C7E] border-0 shadow-sm rounded-lg text-[14px] font-bold flex-1 justify-center whitespace-nowrap transition-colors cursor-pointer w-full">
@@ -509,7 +509,7 @@ export default function ProductDetails() {
             }
           }}
           className={`flex items-center justify-center gap-2 py-2.5 rounded-xl transition-all duration-300 border text-[13px] font-extrabold w-full shadow-md hover:shadow-lg ${compareItems.some(item => item._id === product._id) ? 'bg-[#1AA3B6] text-white border-[#1AA3B6]' : 'bg-white text-[#0B7285] border-[#1AA3B6]/30 hover:border-[#1AA3B6]/60 hover:bg-[#F0F7F9]'}`}
-          title={compareItems.some(item => item._id === product._id) ? "Remove from Compare" : "Compare"}
+          title={compareItems.some(item => item._id === product._id) ? t('productDetails.removeFromCompare') : t('navbar.compare')}
         >
           <LuPanelRightDashed size={16} />
           <span>{compareItems.some(item => item._id === product._id) ? t('productDetails.addedToCompare') : t('productDetails.addToCompare')}</span>
@@ -539,7 +539,7 @@ export default function ProductDetails() {
           <p className="text-slate-700 text-[13px] leading-relaxed font-normal">
             <span className="font-bold text-heading">{product.name} | {product.casNumber}</span> {t('productDetails.defaultDescSuffix')} <br /><br />
 
-            GLP Pharma Standards supplies {product.name} | {product.casNumber} with complete analytical / characterization data along with a detailed COA. This product will be supplied in custom pack sizes as per client's requirement. Please contact us for more details.
+            {t('productDetails.supplyDescription', { name: product.name, cas: product.casNumber })}
           </p>
         </div>
       </div>
@@ -549,8 +549,8 @@ export default function ProductDetails() {
   const casNumber = product.specifications?.casNumber || product.casNumber || '';
   const mainDrugName = product.mainProduct?.heading || product.mainProduct?.name || '';
   const cleanName = product.name?.split(';')[0]?.trim() || '';
-  const seoTitle = `${cleanName}${casNumber ? ` (CAS ${casNumber})` : ''}${mainDrugName ? ` | ${mainDrugName} Standards` : ''}`;
-  const seoDescription = `High-purity ${cleanName}${casNumber ? ` (CAS ${casNumber})` : ''} ${product.productType || 'impurity standard'} with certified analytical documentation (COA/MSDS). Available from GLP Pharma Standards.`;
+  const seoTitle = `${cleanName}${casNumber ? ` (CAS ${casNumber})` : ''}${mainDrugName ? t('productDetails.familyStandards', { family: mainDrugName }) : ''}`;
+  const seoDescription = t('productDetails.highPurityWithCertifiedAnalyticalDocumentationCoa', { cleanName, cas: casNumber ? ` (CAS ${casNumber})` : '', type: translateContent(t, product.productType || 'impurity standard') });
 
   const productSchema = {
     "@context": "https://schema.org",
@@ -600,7 +600,7 @@ export default function ProductDetails() {
               <div className="flex justify-center items-center gap-2 text-[15px] text-slate-700 font-medium mb-3 flex-wrap">
                 <Link to="/" className="text-slate-600 hover:text-[#1AA3B6] transition-colors">{t('productDetails.breadcrumbHome')}</Link>
                 <FiChevronRight className="text-slate-400 text-[14px] " />
-                <Link to={`/product-categories-view/${product.category?.slug || 'api-impurities-and-reference-standards'}`} className="text-slate-600 hover:text-[#1AA3B6] transition-colors">{(typeof product.category === 'string' ? product.category : product.category?.categoryName || 'API Impurities').replace('API IMPURITIES & REFERENCE STANDARDS', 'API Impurities & Reference Standards').replace('API IMPURITIES AND REFERENCE STANDARDS', 'API Impurities and Reference Standards').replace('API IMPURITIES', 'API Impurities')}</Link>
+                <Link to={`/product-categories-view/${product.category?.slug || 'api-impurities-and-reference-standards'}`} className="text-slate-600 hover:text-[#1AA3B6] transition-colors">{translateContent(t, (typeof product.category === 'string' ? product.category : product.category?.categoryName || 'API Impurities').replace('API IMPURITIES & REFERENCE STANDARDS', 'API Impurities & Reference Standards').replace('API IMPURITIES AND REFERENCE STANDARDS', 'API Impurities and Reference Standards').replace('API IMPURITIES', 'API Impurities'))}</Link>
                 {product.mainProduct && typeof product.mainProduct === 'object' && (product.mainProduct.heading || product.mainProduct.name) && (
                   <>
                     <FiChevronRight className="text-slate-400 text-[14px] " />
@@ -671,7 +671,7 @@ export default function ProductDetails() {
                       key={idx}
                       onClick={() => {
                         setQuoteFormType(tier.price ? 'checkout' : 'quote');
-                        setQuoteFormData({ ...quoteFormData, message: `I would like to request a quote for ${tier.unit} of ${product.name?.split(';')[0]} (CAS: ${product.casNumber}).` });
+                        setQuoteFormData({ ...quoteFormData, message: t('productDetails.tierRequest', { unit: tier.unit, name: product.name?.split(';')[0], cas: product.casNumber }) });
                         setShowQuoteForm(true);
                       }}
                       className={`group rounded-xl p-1.5 flex items-center justify-between cursor-pointer transition-all duration-300 relative overflow-hidden ${tier.highlight ? 'border border-[#1AA3B6]/30 bg-[#1AA3B6]/[0.02] shadow-[0_2px_10px_rgba(26,163,182,0.05)] hover:bg-[#1AA3B6]/[0.05]' : 'border border-[#EAF2F4] bg-white hover:border-[#1AA3B6]/50 hover:shadow-sm'}`}
@@ -725,7 +725,7 @@ export default function ProductDetails() {
                     <BsFileEarmarkText size={18} className="text-[#1AA3B6] group-hover:text-white shrink-0" />
                   )}
                   <span className="text-[#0B7285] font-bold text-[13px] group-hover:text-white">
-                    {!user ? 'Login to Download MSDS' : 'Download MSDS'}
+                    {!user ? t('common.loginToDownloadMsds') : t('common.downloadMsds')}
                   </span>
                 </button>
                 <button
@@ -740,8 +740,8 @@ export default function ProductDetails() {
                   )}
                   <span className="text-[#0B7285] font-bold text-[13px] group-hover:text-white">
                     {!user
-                      ? ((product.availability || 'In Stock').toLowerCase() === 'in stock' ? 'Login to Download COA' : 'Login to Download Draft COA')
-                      : ((product.availability || 'In Stock').toLowerCase() === 'in stock' ? 'Download COA' : 'Draft COA')}
+                      ? ((product.availability || 'In Stock').toLowerCase() === 'in stock' ? t('common.loginToDownloadCoa') : t('common.loginToDownloadDraftCoa'))
+                      : ((product.availability || 'In Stock').toLowerCase() === 'in stock' ? t('common.downloadCoa') : t('common.downloadDraftCoa'))}
                   </span>
                 </button>
               </div>
@@ -750,7 +750,7 @@ export default function ProductDetails() {
                 <div className="p-3.5 bg-amber-50/95 border border-amber-300 text-amber-900 rounded-xl text-xs sm:text-[13px] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-sm animate-fadeIn">
                   <div className="flex items-center gap-2">
                     <FiInfo className="text-amber-600 shrink-0" size={17} />
-                    <span className="font-medium leading-snug">{downloadNotice.message}</span>
+                    <span className="font-medium leading-snug">{downloadNotice.type === 'warning' ? t('productDetails.loginForDocument', { document: translateContent(t, downloadNotice.docLabel) }) : translateContent(t, downloadNotice.message)}</span>
                   </div>
                   <button
                     type="button"
@@ -765,13 +765,13 @@ export default function ProductDetails() {
                       setQuoteFormType('quote');
                       setQuoteFormData(prev => ({
                         ...prev,
-                        message: `Please provide the ${reqDoc} document for ${product.name?.split(';')[0]} (CAT No: ${product.specifications?.catalogueNumber || product.catalogueNumber || 'N/A'}, CAS: ${product.specifications?.casNumber || product.casNumber || 'N/A'}).`
+                        message: t('productDetails.pleaseProvideTheDocumentForCatNo', { reqDoc, name: product.name?.split(';')[0], catalogue: product.specifications?.catalogueNumber || product.catalogueNumber || 'N/A', cas: product.specifications?.casNumber || product.casNumber || 'N/A' })
                       }));
                       setShowQuoteForm(true);
                     }}
                     className="self-end sm:self-auto px-3.5 py-1.5 bg-[#0B7285] hover:bg-[#084553] text-white rounded-lg font-bold text-xs whitespace-nowrap cursor-pointer transition-colors shadow-2xs"
                   >
-                    {!user ? 'Log In' : 'Request Document'}
+                    {!user ? t('productDetails.logIn') : t('common.requestDocBtn')}
                   </button>
                 </div>
               )}
@@ -784,12 +784,12 @@ export default function ProductDetails() {
 
                 {/* Clear, High-Contrast Heading */}
                 <h3 className="font-extrabold text-white text-xl sm:text-2xl tracking-tight leading-snug mb-2 drop-shadow-sm">
-                  Interested in this product?
+                  {t('productDetails.interestedInThisProduct')}
                 </h3>
 
                 {/* Subtitle with High Contrast */}
                 <p className="text-[#E0F2F5] text-[14px] leading-relaxed mb-5 font-normal">
-                  Get custom pricing, verified batch availability, COA/MSDS documentation, and bulk order quotation.
+                  {t('productDetails.getCustomPricingVerifiedBatchAvailabilityCoa')}
                 </p>
 
                 {/* Premium Button */}
@@ -863,11 +863,11 @@ export default function ProductDetails() {
 
               <div className="flex flex-col gap-1 mt-2">
                 {[
-                  { icon: <LuBeaker size={16} />, label: 'IUPAC Name', value: (product.iupacName && product.iupacName !== 'NA') ? product.iupacName : product.chemicalName || 'N/A' },
-                  { icon: <BsFileEarmarkText size={16} />, label: 'Catalogue No.', value: (product.catalogueNumber && product.catalogueNumber !== 'NA') ? product.catalogueNumber : 'N/A' },
-                  { icon: <TbHexagon size={18} />, label: 'CAS Number', value: product.casNumber || 'N/A' },
+                  { icon: <LuBeaker size={16} />, label: t('productDetails.iupacName'), value: (product.iupacName && product.iupacName !== 'NA') ? product.iupacName : product.chemicalName || 'N/A' },
+                  { icon: <BsFileEarmarkText size={16} />, label: t('products.catNo'), value: (product.catalogueNumber && product.catalogueNumber !== 'NA') ? product.catalogueNumber : 'N/A' },
+                  { icon: <TbHexagon size={18} />, label: t('products.casNo'), value: product.casNumber || 'N/A' },
                   {
-                    icon: <LuHexagon size={16} />, label: 'Alternate CAS', value: (() => {
+                    icon: <LuHexagon size={16} />, label: t('productDetails.alternateCas'), value: (() => {
                       const rawList = product.alternateCas || product.specifications?.alternateCas || product.similarProducts;
                       let items = [];
                       if (Array.isArray(rawList)) {
@@ -881,14 +881,14 @@ export default function ProductDetails() {
                       return valid.length > 0 ? valid : 'NA';
                     })(), isSimilarProducts: true
                   },
-                  { icon: <FiTag size={16} />, label: 'Synonyms', value: product.synonyms || product.specifications?.synonyms || product.name },
-                  { icon: <FiCommand size={16} />, label: 'Molecular Formula', value: product.molecularFormula || 'NA' },
-                  { icon: <FiLock size={16} />, label: 'Molecular Weight', value: `${product.molecularWeight} g/mol` || 'NA' },
-                  { icon: <FiCheckCircle size={16} />, label: 'Purity (HPLC / GC / LCMS)', value: product.purity || '>98%', highlight: true },
-                  { icon: <FiAperture size={16} />, label: 'Appearance', value: product.appearance || 'White Powder' },
-                  { icon: <BsSnow size={16} />, label: 'Storage', value: product.storage || '2-8°C Refrigerator' },
-                  { icon: <FiBox size={16} />, label: 'Shipping Conditions', value: product.shippingConditions || 'Ambient' },
-                  { icon: <FiGlobe size={16} />, label: 'Country of Origin', value: product.countryOfOrigin || 'India' },
+                  { icon: <FiTag size={16} />, label: t('productDetails.synonyms'), value: product.synonyms || product.specifications?.synonyms || product.name },
+                  { icon: <FiCommand size={16} />, label: t('products.molForm'), value: product.molecularFormula || 'NA' },
+                  { icon: <FiLock size={16} />, label: t('compare.molWeight'), value: `${product.molecularWeight} g/mol` || 'NA' },
+                  { icon: <FiCheckCircle size={16} />, label: t('productDetails.purityHplcGcLcms'), value: product.purity || '>98%', highlight: true },
+                  { icon: <FiAperture size={16} />, label: t('products.appearance'), value: localizedField(t, product, 'appearance') || translateContent(t, 'White Powder') },
+                  { icon: <BsSnow size={16} />, label: t('products.storage'), value: localizedField(t, product, 'storage') || translateContent(t, '2-8°C Refrigerator') },
+                  { icon: <FiBox size={16} />, label: t('products.shipping'), value: localizedField(t, product, 'shippingConditions') || translateContent(t, 'Ambient') },
+                  { icon: <FiGlobe size={16} />, label: t('productDetails.countryOfOrigin'), value: localizedField(t, product, 'countryOfOrigin') || translateContent(t, 'India') },
 
                 ].map((spec, i) => (
                   <div key={i} className="p-1.5 flex flex-row items-center justify-start gap-1 sm:gap-3 group hover:bg-[#F8FAFC] transition-all duration-200 rounded-xl border border-transparent hover:border-[#EAF2F4] hover:shadow-sm -mx-2">
@@ -937,32 +937,32 @@ export default function ProductDetails() {
               {/* Regulatory Description */}
               <div className="bg-[#DDF8FB] border border-[#DDF8FB] rounded-2xl p-2 shadow-sm">
                 <h3 className="text-[13px] font-bold text-[#1AA3B6] uppercase tracking-wider mb-2 flex items-center gap-2">
-                  <BsShieldCheck size={16} /> Analytical Data Included
+                  <BsShieldCheck size={16} /> {t('productDetails.analyticalDataIncluded')}
                 </h3>
                 <p className="text-[14px] text-body font-medium leading-relaxed">
-                  GLP Pharma Standards provides <span className="font-extrabold text-heading">{product.name?.split(';')[0]}</span> with 1H-NMR / D2O Exchange, Mass, HPLC / GC, IR, Potency by TGA / Moisture Content and Certificate of Analysis (COA). This characterization data is compliant with regulatory guidelines.
+                  {t('productDetails.glpPharmaStandardsProvides')} <span className="font-extrabold text-heading">{product.name?.split(';')[0]}</span> {t('productDetails.with1hNmrD2oExchangeMassHplc')}
 
-                  <br />Additional data like 13C-NMR, 2D NMR, COSY, GC-MS / LC-MS, CHNS, SOR, XRD, Structural Elucidation Report (SER) etc. will be provided upon request.
+                  <br />{t('productDetails.additionalDataLike13cNmr2dNmr')}
                 </p>
               </div>
 
               {/* Usage Note */}
               <div className="bg-orange-50 border border-orange-100 rounded-2xl p-2 shadow-sm">
                 <h3 className="text-[13px] font-bold text-orange-600 uppercase tracking-wider mb-2 flex items-center gap-2">
-                  <FiInfo size={16} /> Usage Note
+                  <FiInfo size={16} /> {t('productDetails.usageNote')}
                 </h3>
                 <p className="text-[14px] text-body font-medium leading-relaxed">
-                  This Product is For Laboratory, Research and Analytical Use Only. Not intended for diagnostic, therapeutic or consumption purposes in humans or animals.
+                  {t('productDetails.thisProductIsForLaboratoryResearchAnd')}
                 </p>
               </div>
 
               {/* Disclaimer */}
               <div className="bg-rose-50 border border-rose-100 rounded-2xl p-2 shadow-sm">
                 <h3 className="text-[13px] font-bold text-rose-600 uppercase tracking-wider mb-2 flex items-center gap-2">
-                  <FiInfo size={16} /> Disclaimer
+                  <FiInfo size={16} /> {t('productDetails.disclaimer')}
                 </h3>
                 <p className="text-[14px] text-rose-900/80 font-medium leading-relaxed">
-                  The PASL product information reflects existing knowledge at the time of webpage creation. The purchaser or user is responsible for verifying item accuracy at the time of order, as specifications may change without notice.
+                  {t('productDetails.thePaslProductInformationReflectsExistingKnowledge')}
                 </p>
               </div>
 
@@ -976,7 +976,7 @@ export default function ProductDetails() {
         <div className="container mx-auto px-4 w-full xl:w-[95%] 2xl:w-[92%] max-w-[1500px] mt-16 mb-12">
           <div className="flex flex-col mb-8">
             <h2 className="font-extrabold text-heading flex items-center gap-2 text-2xl">
-              <FiTag className="text-[#1AA3B6]" /> Related Products
+              <FiTag className="text-[#1AA3B6]" /> {t('productDetails.relatedProducts')}
             </h2>
             <p className="text-body mt-1 font-medium text-sm">{t('productDetails.relatedStandardsTitle')}</p>
           </div>
@@ -989,7 +989,7 @@ export default function ProductDetails() {
                 <div className="flex justify-between items-start mb-3">
                   <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full border-0 tracking-wider uppercase shadow-sm flex items-center gap-1.5 ${(rel.availability || 'In Stock').toLowerCase() === 'in stock' ? 'bg-[#1AA3B6] text-white' : 'bg-orange-50 text-orange-600 border border-orange-100'}`}>
                     <span className={`w-1.5 h-1.5 rounded-full ${(rel.availability || 'In Stock').toLowerCase() === 'in stock' ? 'bg-white animate-pulse' : 'bg-orange-500'}`}></span>
-                    {rel.availability || 'In Stock'}
+                    {translateContent(t, rel.availability || 'In Stock')}
                   </span>
                   <div className="flex items-center gap-1.5 sm:gap-2">
                     {/* Wishlist */}
@@ -1005,12 +1005,12 @@ export default function ProductDetails() {
                           ? 'bg-rose-50 text-rose-500 border border-rose-200 shadow-sm'
                           : 'bg-[#E8F4F6] text-[#0B7285] border border-transparent hover:bg-rose-50 hover:text-rose-500'
                           }`}
-                        title={isInWishlist(rel._id) ? "Remove from Wishlist" : "Add to Wishlist"}
+                        title={isInWishlist(rel._id) ? t('wishlist.removeFromWishlist') : t('common.addToWishlist')}
                       >
                         <FiHeart size={15} className={isInWishlist(rel._id) ? "fill-rose-500" : ""} />
                       </button>
                       <span className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-[#0f2333] text-white text-[10px] sm:text-[10.5px] font-semibold py-1.5 px-2.5 rounded-md opacity-0 group-hover/wishlist:opacity-100 transition-all duration-200 pointer-events-none whitespace-nowrap z-50 shadow-md leading-none">
-                        {isInWishlist(rel._id) ? 'In Wishlist' : 'Add to Wishlist'}
+                        {isInWishlist(rel._id) ? t('wishlist.inWishlist') : t('common.addToWishlist')}
                         <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-[#0f2333] rotate-45"></div>
                       </span>
                     </div>
@@ -1026,7 +1026,7 @@ export default function ProductDetails() {
                           e.preventDefault();
                           e.stopPropagation();
                           const url = `${window.location.origin}/products/${rel.slug}`;
-                          const text = `GLP Pharma Product Details:\n\nProduct: ${rel.name?.split(';')[0] || 'N/A'}\nCAT No.: ${rel.specifications?.catalogueNumber || rel.catalogueNumber || 'N/A'}\nCAS No.: ${rel.specifications?.casNumber || rel.casNumber || 'N/A'}\nMolecular Formula: ${rel.specifications?.molecularFormula || rel.molecularFormula || 'N/A'}\nMolecular Weight: ${rel.specifications?.molecularWeight || rel.molecularWeight || 'N/A'}\nCategory: ${(rel.category?.categoryName || rel.category || 'N/A').replace('API IMPURITIES & REFERENCE STANDARDS', 'API Impurities & Reference Standards')}\nAPI Family: ${rel.mainProduct?.heading || rel.mainProduct?.name || 'N/A'}\nAvailability: ${rel.availability || 'In Stock'}\n\nView Product: ${url}`;
+                          const text = t('productDetails.glpPharmaProductDetailsProductCatNo', { name: rel.name?.split(';')[0] || 'N/A', catalogue: rel.specifications?.catalogueNumber || rel.catalogueNumber || 'N/A', cas: rel.specifications?.casNumber || rel.casNumber || 'N/A', formula: rel.specifications?.molecularFormula || rel.molecularFormula || 'N/A', weight: rel.specifications?.molecularWeight || rel.molecularWeight || 'N/A', category: translateContent(t, (rel.category?.categoryName || rel.category || 'N/A').replace('API IMPURITIES & REFERENCE STANDARDS', 'API Impurities & Reference Standards')), family: rel.mainProduct?.heading || rel.mainProduct?.name || 'N/A', availability: translateContent(t, rel.availability || 'In Stock'), url });
                           window.open(`https://wa.me/919866074638?text=${encodeURIComponent(text)}`, '_blank');
                         }}
                         className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-lg border border-transparent transition-all duration-300 active:scale-90 hover:scale-110 hover:shadow-md bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white cursor-pointer"
@@ -1034,7 +1034,7 @@ export default function ProductDetails() {
                         <FaWhatsapp size={15} />
                       </button>
                       <span className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-[#0f2333] text-white text-[10px] sm:text-[10.5px] font-semibold py-1.5 px-2.5 rounded-md opacity-0 group-hover/whatsapp:opacity-100 transition-all duration-200 pointer-events-none whitespace-nowrap z-50 shadow-md leading-none">
-                        WhatsApp Enquiry
+                        {t('productDetails.whatsAppEnquiry')}
                         <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-[#0f2333] rotate-45"></div>
                       </span>
                     </div>
@@ -1057,7 +1057,7 @@ export default function ProductDetails() {
                         <LuPanelRightDashed size={15} />
                       </button>
                       <span className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-[#0f2333] text-white text-[10.5px] font-semibold py-1.5 px-2.5 rounded-md opacity-0 group-hover/compare:opacity-100 transition-all duration-200 pointer-events-none whitespace-nowrap z-50 shadow-md leading-none">
-                        {compareItems.some(item => item._id === rel._id) ? 'Remove From Compare' : 'Add To Compare'}
+                        {compareItems.some(item => item._id === rel._id) ? t('productDetails.removeFromCompare2') : t('productDetails.addToCompare2')}
                         <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-[#0f2333] rotate-45"></div>
                       </span>
                     </div>
@@ -1133,7 +1133,7 @@ export default function ProductDetails() {
                     to={`/products/${rel.slug}`}
                     className="w-full flex items-center justify-center gap-2 border border-[#1AA3B6] text-[#1AA3B6] font-bold py-2 rounded-xl hover:bg-[#DDF8FB] transition-colors text-[14px]"
                   >
-                    <FiInfo size={14} /> More info
+                    <FiInfo size={14} /> {t('productDetails.moreInfo')}
                   </Link>
                   <button
                     onClick={() => addToCart(rel)}
@@ -1141,11 +1141,11 @@ export default function ProductDetails() {
                   >
                     {cartItems.some(item => item.id === rel._id || item._id === rel._id) ? (
                       <>
-                        <FiCheckCircle className="text-sm" /> Added to RFQ
+                        <FiCheckCircle className="text-sm" /> {t('wishlist.addedToRfq')}
                       </>
                     ) : (
                       <>
-                        <FiShoppingCart className="text-sm" /> Add to RFQ
+                        <FiShoppingCart className="text-sm" /> {t('compare.addToRfq')}
                       </>
                     )}
                   </button>
@@ -1188,10 +1188,10 @@ export default function ProductDetails() {
       <div className="container mx-auto px-4 w-full xl:w-[95%] 2xl:w-[92%] max-w-[1500px] mt-4 ">
         <div className="bg-white rounded-2xl shadow-sm border border-border p-6 md:p-8">
           <h2 className="font-extrabold text-heading flex items-center gap-2 text-xl md:text-2xl">
-            <FiCommand className="text-[#1AA3B6]" /> Product Applications & Regulatory Search Terms
+            <FiCommand className="text-[#1AA3B6]" /> {t('productDetails.productApplicationsRegulatorySearchTerms')}
           </h2>
           <p className="mb-6 mt-3 text-body font-medium text-sm">
-            Useful product, supplier and regulatory search terms for this reference standard.
+            {t('productDetails.usefulProductSupplierAndRegulatorySearchTerms')}
           </p>
 
           <div className="flex flex-wrap items-center gap-y-2.5">
@@ -1221,64 +1221,64 @@ export default function ProductDetails() {
 
               if (casBase) {
                 [
-                  `Buy high quality CAS ${casBase}`,
-                  `Purchase CAS ${casBase}`,
-                  `CAS ${casBase} Suppliers`,
-                  `CAS ${casBase} Manufacturers`,
-                  `CAS ${casBase} Price`,
-                  `Order CAS ${casBase}`,
-                  `Enquire CAS ${casBase}`,
-                  `CAS ${casBase} Cost`,
-                  `CAS ${casBase} Supplier`,
-                  `CAS ${casBase} Distributor`,
-                  `CAS ${casBase} for Method Validation`,
-                  `CAS ${casBase} for ANDA Filing`,
-                  `CAS ${casBase} for Forced Degradation Studies`,
-                  `CAS ${casBase} Identification Standards`,
-                  `CAS ${casBase} for DMF Filing`,
-                  `CAS ${casBase} Reference Standard`
+                  t('productDetails.buyHighQualityCas', { cas: casBase }),
+                  t('productDetails.purchaseCas', { cas: casBase }),
+                  t('productDetails.casSuppliers', { cas: casBase }),
+                  t('productDetails.casManufacturers', { cas: casBase }),
+                  t('productDetails.casPrice', { cas: casBase }),
+                  t('productDetails.orderCas', { cas: casBase }),
+                  t('productDetails.enquireCas', { cas: casBase }),
+                  t('productDetails.casCost', { cas: casBase }),
+                  t('productDetails.casSupplier', { cas: casBase }),
+                  t('productDetails.casDistributor', { cas: casBase }),
+                  t('productDetails.casForMethodValidation', { cas: casBase }),
+                  t('productDetails.casForAndaFiling', { cas: casBase }),
+                  t('productDetails.casForForcedDegradationStudies', { cas: casBase }),
+                  t('productDetails.casIdentificationStandards', { cas: casBase }),
+                  t('productDetails.casForDmfFiling', { cas: casBase }),
+                  t('productDetails.casReferenceStandard', { cas: casBase })
                 ].forEach(t => terms.push(t));
               }
 
               if (nameBase) {
                 [
-                  `Buy high quality ${nameBase}`,
-                  `Purchase ${nameBase}`,
-                  `${nameBase} Suppliers`,
-                  `${nameBase} Manufacturers`,
-                  `${nameBase} Price`,
-                  `Order ${nameBase}`,
-                  `Enquire ${nameBase}`,
-                  `${nameBase} Cost`,
-                  `${nameBase} Supplier`,
-                  `${nameBase} Distributor`,
-                  `${nameBase} for Method Validation`,
-                  `${nameBase} for ANDA Filing`,
-                  `${nameBase} for Forced Degradation Studies`,
-                  `${nameBase} Identification Standards`,
-                  `${nameBase} for DMF Filing`,
-                  `${nameBase} Reference Standard`
+                  t('productDetails.buyHighQuality', { name: nameBase }),
+                  t('productDetails.purchase', { name: nameBase }),
+                  t('productDetails.suppliers', { name: nameBase }),
+                  t('productDetails.manufacturers', { name: nameBase }),
+                  t('productDetails.price', { name: nameBase }),
+                  t('productDetails.order', { name: nameBase }),
+                  t('productDetails.enquire', { name: nameBase }),
+                  t('productDetails.cost', { name: nameBase }),
+                  t('productDetails.supplier', { name: nameBase }),
+                  t('productDetails.distributor', { name: nameBase }),
+                  t('productDetails.forMethodValidation', { name: nameBase }),
+                  t('productDetails.forAndaFiling', { name: nameBase }),
+                  t('productDetails.forForcedDegradationStudies', { name: nameBase }),
+                  t('productDetails.identificationStandards', { name: nameBase }),
+                  t('productDetails.forDmfFiling', { name: nameBase }),
+                  t('productDetails.referenceStandard', { name: nameBase })
                 ].forEach(t => terms.push(t));
               }
 
               if (synonymsList.length > 0) {
                 synonymsList.forEach(syn => {
                   [
-                    `Buy high quality ${syn}`,
-                    `Purchase ${syn}`,
-                    `${syn} Suppliers`,
-                    `${syn} Manufacturers`,
-                    `${syn} Price`,
-                    `Order ${syn}`,
-                    `Enquire ${syn}`,
-                    `${syn} Cost`,
-                    `${syn} Supplier`,
-                    `${syn} Distributor`,
-                    `${syn} for Method Validation`,
-                    `${syn} for ANDA Filing`,
-                    `${syn} for Forced Degradation Studies`,
-                    `${syn} Identification Standards`,
-                    `${syn} Reference Standard`
+                    t('productDetails.buyHighQuality', { name: syn }),
+                    t('productDetails.purchase', { name: syn }),
+                    t('productDetails.suppliers', { name: syn }),
+                    t('productDetails.manufacturers', { name: syn }),
+                    t('productDetails.price', { name: syn }),
+                    t('productDetails.order', { name: syn }),
+                    t('productDetails.enquire', { name: syn }),
+                    t('productDetails.cost', { name: syn }),
+                    t('productDetails.supplier', { name: syn }),
+                    t('productDetails.distributor', { name: syn }),
+                    t('productDetails.forMethodValidation', { name: syn }),
+                    t('productDetails.forAndaFiling', { name: syn }),
+                    t('productDetails.forForcedDegradationStudies', { name: syn }),
+                    t('productDetails.identificationStandards', { name: syn }),
+                    t('productDetails.referenceStandard', { name: syn })
                   ].forEach(t => terms.push(t));
                 });
               }
@@ -1328,7 +1328,7 @@ export default function ProductDetails() {
 
                 <h3 className="font-extrabold text-heading text-center mb-3 tracking-tight text-2xl">{t('productDetails.authRequired')}</h3>
                 <p className="text-body text-center mb-8 font-medium">
-                  Please log in or create an account to securely download the <span className="font-bold text-heading">{pendingDownload}</span>.
+                  {t('productDetails.pleaseLogInOrCreateAnAccount')} <span className="font-bold text-heading">{translateContent(t, pendingDownload)}</span>.
                 </p>
 
                 <div className="flex flex-col gap-3">
@@ -1336,13 +1336,13 @@ export default function ProductDetails() {
                     onClick={() => navigate(`/login?redirect=${encodeURIComponent(window.location.pathname)}`)}
                     className="w-full py-3.5 bg-primary hover:bg-[#0B7285] text-white rounded-xl font-bold shadow-md transition-all duration-300 cursor-pointer"
                   >
-                    Log In to Download
+                    {t('productDetails.logInToDownload')}
                   </button>
                   <button
                     onClick={() => navigate(`/register?redirect=${encodeURIComponent(window.location.pathname)}`)}
                     className="w-full py-3.5 bg-[#F0F7F9] hover:bg-[#EAF2F4] text-primary rounded-xl font-bold transition-all duration-300 border border-[#EAF2F4] cursor-pointer"
                   >
-                    Create an Account
+                    {t('productDetails.createAnAccount')}
                   </button>
                 </div>
               </div>
@@ -1384,7 +1384,7 @@ export default function ProductDetails() {
                   <FiClipboard className="text-[22px] sm:text-[26px] text-[#1AA3B6] shrink-0" strokeWidth={1.5} />
                   <div>
                     <h2 className="text-[#12344D] text-[16px] sm:text-[18px] font-[750]">
-                      {quoteFormType === 'checkout' ? 'Checkout Request' : 'Get a Quote / Product Inquiry'}
+                      {quoteFormType === 'checkout' ? t('productDetails.checkoutRequest') : t('cart.getQuoteTitle')}
                     </h2>
                     <p className="text-slate-700 text-[12px] sm:text-[13px] mt-0.5">{t('productDetails.fillDetailsFor')} <span className="font-bold">{product.name}</span>.</p>
                   </div>
@@ -1401,33 +1401,33 @@ export default function ProductDetails() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-[20px] gap-y-[18px]">
                   <div>
                     <label className="block text-[#12344D] text-[12.5px] font-[700] mb-1.5">
-                      Full Name <span className="text-[#e04545]">*</span>
+                      {t('cart.fullName')} <span className="text-[#e04545]">*</span>
                     </label>
                     <input name="customerName" value={quoteFormData.customerName} onChange={handleQuoteChange} type="text" placeholder={t('productDetails.enterFullName')} className="w-full h-[44px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] px-[14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 placeholder:text-[#5B7280]" required />
                   </div>
                   <div>
                     <label className="block text-[#12344D] text-[12.5px] font-[700] mb-1.5">
-                      Company / Organization <span className="text-[#e04545]">*</span>
+                      {t('cart.company')} <span className="text-[#e04545]">*</span>
                     </label>
                     <input name="companyName" value={quoteFormData.companyName} onChange={handleQuoteChange} type="text" placeholder={t('productDetails.enterCompany')} className="w-full h-[44px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] px-[14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 placeholder:text-[#5B7280]" required />
                   </div>
                   <div>
                     <label className="block text-[#12344D] text-[12.5px] font-[700] mb-1.5">
-                      Email Address <span className="text-[#e04545]">*</span>
+                      {t('cart.email')} <span className="text-[#e04545]">*</span>
                     </label>
                     <input name="email" value={quoteFormData.email} onChange={handleQuoteChange} type="email" placeholder={t('productDetails.enterEmail')} className="w-full h-[44px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] px-[14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 placeholder:text-[#5B7280]" required />
                     <p className="text-[11px] text-slate-700 mt-1.5 ml-1">{t('productDetails.validEmailNotice')}</p>
                   </div>
                   <div>
                     <label className="block text-[#12344D] text-[12.5px] font-[700] mb-1.5">
-                      Phone Number <span className="text-[#e04545]">*</span>
+                      {t('cart.phone')} <span className="text-[#e04545]">*</span>
                     </label>
                     <input name="phone" value={quoteFormData.phone} onChange={handleQuoteChange} type="tel" placeholder={t('productDetails.enterPhone')} className="w-full h-[44px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] px-[14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 placeholder:text-[#5B7280]" required />
                     <p className="text-[11px] text-slate-700 mt-1.5 ml-1">{t('productDetails.countryCodeNotice')}</p>
                   </div>
                   <div className="relative z-50">
                     <label className="block text-[#12344D] text-[12.5px] font-[700] mb-1.5">
-                      Country <span className="text-[#e04545]">*</span>
+                      {t('cart.country')} <span className="text-[#e04545]">*</span>
                     </label>
                     <CountryAutocomplete
                       name="country"
@@ -1439,7 +1439,7 @@ export default function ProductDetails() {
                   </div>
                   <div className="relative">
                     <label className="block text-[#12344D] text-[12.5px] font-[700] mb-1.5">
-                      Your Role
+                      {t('cart.yourRole')}
                     </label>
                     <div className="relative">
                       <select name="role" value={quoteFormData.role} onChange={handleQuoteChange} className="w-full h-[44px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] px-[14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 appearance-none cursor-pointer">
@@ -1453,7 +1453,7 @@ export default function ProductDetails() {
                   {quoteFormType === 'checkout' && (
                     <div className="sm:col-span-2">
                       <label className="block text-[#12344D] text-[12.5px] font-[700] mb-1.5">
-                        PO Number / Ref. Number <span className="text-[#e04545]">*</span>
+                        {t('productDetails.poNumberRefNumber')} <span className="text-[#e04545]">*</span>
                       </label>
                       <input name="poNumber" value={quoteFormData.poNumber || ''} onChange={handleQuoteChange} type="text" placeholder={t('productDetails.enterPoNumber')} className="w-full h-[44px] bg-white border border-[#D9E8EC] rounded-[6px] text-[13.5px] px-[14px] outline-none transition-colors focus:border-[#1AA3B6]/70 focus:ring-[3px] focus:ring-[#1AA3B6]/10 placeholder:text-[#5B7280]" required={quoteFormType === 'checkout'} />
                     </div>
@@ -1462,7 +1462,7 @@ export default function ProductDetails() {
 
                 <div className="mt-[18px]">
                   <label className="block text-[#12344D] text-[12.5px] font-[700] mb-1.5">
-                    Your Requirement / Message <span className="text-[#e04545]">*</span>
+                    {t('cart.requirement')} <span className="text-[#e04545]">*</span>
                   </label>
                   <textarea
                     name="message"
@@ -1482,7 +1482,7 @@ export default function ProductDetails() {
 
                   <div className="relative z-10">
                     <span className="text-[#12344D] text-[12.5px] font-[750] flex items-center gap-1.5 mb-2.5">
-                      <span className="text-[#1AA3B6] text-[14px]">›</span> Product in Inquiry
+                      <span className="text-[#1AA3B6] text-[14px]">›</span> {t('productDetails.productInInquiry')}
                     </span>
                     <ul className="text-slate-700 text-[12px] font-medium leading-[1.6] space-y-1 list-disc pl-[20px]">
                       <li>
@@ -1494,19 +1494,19 @@ export default function ProductDetails() {
 
                 <div className="flex items-center gap-2 mt-[18px] mb-[20px] text-slate-700 text-[11.5px] font-medium">
                   <FiLock className="text-[#9ABAC0] shrink-0" />
-                  Your information is secure and will only be used to {quoteFormType === 'checkout' ? 'process your checkout request' : 'respond to your inquiry'}.
+                  {t(quoteFormType === 'checkout' ? 'productDetails.secureCheckout' : 'cart.secureNotice')}
                 </div>
 
                 <button disabled={isSubmittingQuote} type="submit" className="flex items-center justify-center w-full h-[46px] bg-[#1AA3B6] text-white text-[15px] font-bold rounded-[6px] border-0 cursor-pointer transition-all hover:bg-[#0B7285] shadow-[0_6px_15px_rgba(26,163,182,0.25)] hover:-translate-y-px disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none">
                   <FiSend className="mr-[8px]" />
                   {quoteFormType === 'checkout'
-                    ? (isSubmittingQuote ? 'Processing Checkout...' : 'Proceed to Checkout')
-                    : (isSubmittingQuote ? 'Sending Inquiry...' : 'Send Inquiry')}
+                    ? (isSubmittingQuote ? t('productDetails.processingCheckout') : t('productDetails.proceedToCheckout'))
+                    : (isSubmittingQuote ? t('cart.sendingInquiry') : t('cart.sendInquiry'))}
                 </button>
 
                 {quoteSubmitStatus && (
                   <div className={`mt-5 p-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2 ${quoteSubmitStatus.type === 'success' ? 'bg-[#084553] text-white border border-[#DDF8FB]' : 'bg-red-50 text-red-600 border border-red-100'}`}>
-                    {quoteSubmitStatus.message}
+                    {translateContent(t, quoteSubmitStatus.message)}
                   </div>
                 )}
               </form>

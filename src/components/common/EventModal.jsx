@@ -1,8 +1,10 @@
+import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiX } from 'react-icons/fi';
 
 export default function EventModal() {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(true);
 
   // Close on Escape key press
@@ -55,8 +57,8 @@ export default function EventModal() {
               type="button"
               onClick={() => setIsOpen(false)}
               className="absolute top-3 right-3 z-30 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-900/80 hover:bg-slate-900 text-white flex items-center justify-center shadow-lg transition-transform hover:scale-110 active:scale-95 cursor-pointer border border-white/30 backdrop-blur-sm"
-              aria-label="Close"
-              title="Close"
+              aria-label={t('common.close')}
+              title={t('common.close')}
             >
               <FiX className="text-xl sm:text-2xl" />
             </button>
@@ -64,7 +66,7 @@ export default function EventModal() {
             {/* Event Announcement Image */}
             <img
               src="/images/events/cphi-live.jpg"
-              alt="GLP Pharma Standards CPHI We Are Live"
+              alt={t('events.glpPharmaStandardsCphiWeAreLive')}
               className="w-full h-auto block object-cover"
             />
           </motion.div>

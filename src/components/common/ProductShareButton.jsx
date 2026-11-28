@@ -1,8 +1,11 @@
+import { translateContent } from '../../i18n/content';
+import { useTranslation } from 'react-i18next';
 import React, { useState, useRef } from 'react';
 import { FiShare2, FiCopy, FiCheck } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 
 export default function ProductShareButton({ product, className = "", align = "right" }) {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const timeoutRef = useRef(null);
@@ -26,17 +29,17 @@ export default function ProductShareButton({ product, className = "", align = "r
     const casNo = product.specifications?.casNumber || product.casNumber || 'N/A';
     const formula = product.specifications?.molecularFormula || product.molecularFormula || 'N/A';
     const molWeight = product.specifications?.molecularWeight || product.molecularWeight || 'N/A';
-    const availability = product.availability || 'In Stock';
+    const availability = translateContent(t, product.availability || 'In Stock');
     const url = `${window.location.origin}/products/${product.slug || ''}`;
 
-    return `GLP Pharma - Product Details\n\n` +
-      `Product: ${name}\n` +
-      `CAT No.: ${catNo}\n` +
-      `CAS No.: ${casNo}\n` +
-      `Mol. Formula: ${formula}\n` +
-      `Mol. Weight: ${molWeight}\n` +
-      `Availability: ${availability}\n\n` +
-      `Link: ${url}`;
+    return t('productShareButton.glpPharmaProductDetails') +
+      t('productShareButton.product', { name }) +
+      t('productShareButton.catNo', { catNo }) +
+      t('productShareButton.casNo', { casNo }) +
+      t('productShareButton.molFormula', { formula }) +
+      t('productShareButton.molWeight', { molWeight }) +
+      t('productShareButton.availability', { availability }) +
+      t('productShareButton.link', { url });
   };
 
   const handleShareWhatsApp = (e) => {
@@ -96,8 +99,8 @@ export default function ProductShareButton({ product, className = "", align = "r
             ? 'bg-[#1AA3B6] text-white shadow-sm'
             : 'bg-[#E8F4F6] text-[#0B7285] hover:bg-[#1AA3B6] hover:text-white'
           }`}
-        title="Share Product"
-        aria-label="Share Product"
+        title={t('productShareButton.shareProduct')}
+        aria-label={t('productShareButton.shareProduct')}
       >
         <FiShare2 size={15} />
       </button>
@@ -126,7 +129,7 @@ export default function ProductShareButton({ product, className = "", align = "r
             <div className="w-6 h-6 rounded-full bg-[#25D366]/15 flex items-center justify-center text-[#25D366] group-hover/wa:bg-[#25D366] group-hover/wa:text-white transition-colors shrink-0">
               <FaWhatsapp size={13} />
             </div>
-            <span className="truncate">Share On WhatsApp</span>
+            <span className="truncate">{t('productShareButton.shareOnWhatsapp')}</span>
           </button>
 
           {/* Option 2: Copy Product Details */}
@@ -145,7 +148,7 @@ export default function ProductShareButton({ product, className = "", align = "r
               {copied ? <FiCheck size={13} /> : <FiCopy size={13} />}
             </div>
             <span className="truncate">
-              {copied ? 'Copied Details!' : 'Copy Details'}
+              {copied ? t('productShareButton.copiedDetails') : t('productShareButton.copyDetails')}
             </span>
           </button>
         </div>

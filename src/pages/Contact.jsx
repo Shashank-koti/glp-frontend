@@ -1,3 +1,4 @@
+import { translateContent } from '../i18n/content';
 import { motion } from 'framer-motion';
 import { FiMapPin, FiPhone, FiMail, FiGlobe, FiClock, FiLock, FiArrowRight, FiHeadphones, FiShield, FiSmartphone } from 'react-icons/fi';
 import { TbDeviceLandlinePhone } from 'react-icons/tb';
@@ -49,7 +50,7 @@ export default function Contact() {
         <div className="absolute inset-0 z-0">
           <img
             src="/images/contactBG.png"
-            alt="Pharmaceutical laboratory background"
+            alt={t('contact.pharmaceuticalLaboratoryBackground')}
             className="w-full h-full object-cover object-right"
           />
           {/* Gradient overlay to make text readable on the left */}
@@ -209,7 +210,7 @@ export default function Contact() {
 
               {submitStatus && (
                 <div className={`mt-5 p-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2 ${submitStatus.type === 'success' ? 'bg-[#084553] text-white border border-[#DDF8FB]' : 'bg-red-50 text-red-600 border border-red-100'}`}>
-                  {submitStatus.message}
+                  {translateContent(t, submitStatus.message)}
                 </div>
               )}
             </form>
@@ -231,10 +232,7 @@ export default function Contact() {
                 <div>
                   <h4 className="font-extrabold text-heading text-[18px] mb-1">{t('contact.ourLocation')}</h4>
                   <p className="text-[14.5px] sm:text-[15px] text-body leading-relaxed">
-                    Plot No: 1, Shakti Puram Phase-2,
-                    Prashanti Nagar, Industrial Estate (IE),
-                    Kukatpally,
-                    Hyderabad, Telangana, India, PIN: 500072
+                    {t('contact.plotNo1ShaktiPuramPhase2')}
                   </p>
                 </div>
               </div>
@@ -321,8 +319,8 @@ export default function Contact() {
                 <div>
                   <h4 className="font-extrabold text-heading text-[18px] mb-1">{t('contact.businessHours')}</h4>
                   <p className="text-[14.5px] sm:text-[15px] text-body leading-relaxed">
-                    Mon-Sat 09:30am to 06:30pm (IST)<br />
-                    Sunday: Closed
+                    {t('contact.monSat0930amTo0630pm')}<br />
+                    {t('contact.sundayClosed')}
                   </p>
                 </div>
               </div>

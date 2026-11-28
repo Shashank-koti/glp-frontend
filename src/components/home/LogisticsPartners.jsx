@@ -47,7 +47,7 @@ export default function LogisticsPartners() {
             viewport={{ once: true }}
             className="text-primary font-bold tracking-wider uppercase mb-3 text-sm"
           >
-            GLOBAL REACH
+            {t('logisticsPartners.globalReach')}
           </motion.h3>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -56,7 +56,7 @@ export default function LogisticsPartners() {
             transition={{ delay: 0.1 }}
             className="text-[2.2rem] md:text-[2.8rem] font-extrabold text-heading mb-6 tracking-tight leading-tight"
           >
-            Our Logistics Partners
+            {t('logisticsPartners.ourLogisticsPartners')}
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -65,7 +65,7 @@ export default function LogisticsPartners() {
             transition={{ delay: 0.2 }}
             className="text-body text-[15px] md:text-[17px] leading-relaxed max-w-2xl mx-auto"
           >
-            We ensure safe, secure, and timely delivery of our premium pharmaceutical products worldwide through our network of globally recognized logistics services.
+            {t('logisticsPartners.weEnsureSafeSecureAndTimelyDelivery')}
           </motion.p>
         </div>
 
@@ -89,7 +89,7 @@ export default function LogisticsPartners() {
 
                 <img
                   src={partner.logo}
-                  alt={`${partner.name} Logo`}
+                  alt={t('logisticsPartners.logo', { brand: partner.name })}
                   className="w-full h-full object-contain transition-all duration-500 scale-95 group-hover:scale-105 relative z-10 mix-blend-multiply"
                 />
               </motion.a>

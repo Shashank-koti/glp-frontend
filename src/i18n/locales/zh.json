@@ -22,7 +22,12 @@
     "quickEnquiry": "快速询盘",
     "getInTouch": "联系我们",
     "news": "新闻中心",
-    "loading": "加载中..."
+    "loading": "加载中...",
+    "noMatches": "未找到与“{{query}}”匹配的产品",
+    "profile": "简介",
+    "searchByProductNameCasNoCatalogue": "由:产品名称.,CAS编号,目录号. IUPAC Name., Mol. 方程(原变种).",
+    "getInTouch2": "获取触摸",
+    "getInTouch3": "联系你"
   },
   "contact": {
     "letsConnect": "让我们联系吧",
@@ -48,10 +53,14 @@
     "ourLocation": "我们的位置",
     "phone": "电话",
     "email": "电子邮件",
-    "businessHours": "营业时间"
+    "businessHours": "营业时间",
+    "pharmaceuticalLaboratoryBackground": "制药实验室背景",
+    "plotNo1ShaktiPuramPhase2": "1号地块:Shakti Puram阶段-2,Prasanti Nagar,工业地产(IE),Kukatpally,Hyderabad,Telangana,印度,PIN:500072",
+    "monSat0930amTo0630pm": "周一至周六 09:30 至 18:30（IST）",
+    "sundayClosed": "周日：休息"
   },
   "footer": {
-    "desc": "通过创新的制药解决方案、毫不妥协的质量和卓越的科学技术，推动全球医疗保健的发展。",
+    "desc": "GLP Pharma标准,总部位于印度海得拉巴,是优质API杂质、药物参考标准、工作标准、二级标准和硝胺杂质的专业化制造商和供应商,服务于 1,100 整个客户端 50+ (c) 各国。",
     "quickLinks": "快速链接",
     "aboutUs": "关于我们",
     "careers": "招贤纳士",
@@ -63,13 +72,17 @@
     "impurities": "杂质标准品",
     "catalogue": "产品目录",
     "technicalDocs": "技术文档",
-    "address": "123 Pharma 创新园区,<br />科学区, 环球城 10001",
+    "disclaimer": "仅供科学研究与实验室分析使用：所有产品仅专用于研发、实验室及分析检测目的，严禁用于人体或动物消耗、临床治疗及未经授权的用途。",
+    "address": "第1版,沙基提·普拉姆第2期,普拉桑蒂·纳加尔<br />工业庄园,库卡特帕利,<br />印度泰兰加纳海得拉巴,PIN:500072",
     "allRightsReserved": "GLP Pharma. 版权所有。",
     "privacyPolicy": "隐私政策",
     "termsOfService": "服务条款",
     "contactUsTitle": "联系我们",
-    "companyAddress": "印度特伦甘纳邦海得拉巴库卡特帕利工业区普拉尚蒂纳加尔沙克蒂普拉姆二期1号地块，邮编：500072",
-    "disclaimer": "仅供科学研究与实验室分析使用：所有产品仅专用于研发、实验室及分析检测目的，严禁用于人体或动物消耗、临床治疗及未经授权的用途。"
+    "companyAddress": "1号地块,Shakti Puram第2阶段\n工业区普拉桑蒂·纳加尔(Prasanti Nagar)IE),\n库卡特帕利,海得拉巴\n印度泰兰加纳,PIN:500072",
+    "glpPharmaLogo": "GLP Pharma 日志",
+    "note": "NOTE :",
+    "allProductsSuppliedByGlpPharmaStandards": "提供的所有产品 GLP Pharma Standards 专用于研究、实验室和分析应用。 不得用于人畜消费,治疗用药,临床管理,或者未经批准的申请.",
+    "glpPharmaStandardsAllRightsReserved": "GLP Pharma Standards. 所有权利保留。"
   },
   "home": {
     "newsInsights": {
@@ -129,15 +142,15 @@
       },
       "s2": {
         "title": "定制合成",
-        "desc": "定制合成复杂分子和对照品，以满足您的精确规格。"
+        "desc": "高级立体选择性合成,手性分辨率,以及结构复杂分子和立体异构杂质的对映特征."
       },
       "s3": {
         "title": "质量控制",
-        "desc": "严格的测试协议，确保每一批次的绝对纯度、一致性和合规性。"
+        "desc": "利用色谱隔离、LC-MS/MS和NMR对未知药物杂质进行科学隔离、鉴定和结构定性。"
       },
       "s4": {
         "title": "监管支持",
-        "desc": "全面的文件和支持，以应对复杂的全球监管环境。"
+        "desc": "综合结构特征解释 HRMS, 1H NMR, 13C NMR, 2D NMR, 以及 FT-IR 来确定明确的分子分配."
       }
     },
     "newProducts": {
@@ -150,10 +163,17 @@
       "structurePending": "结构式更新中"
     },
     "companyIntro": {
+      "badge": "欢迎访问 GLP Pharma Standards",
       "about": "关于 GLP Pharma",
+      "title": "欢迎访问 GLP Pharma Standards",
+      "highlight": "您值得信赖的高品质原料药杂质与药物对照品供应商",
       "pioneering": "开创未来",
       "pharmaceuticals": "制药",
-      "desc": "凭借二十多年对质量的坚定奉献，GLP Pharma 已成为全球首屈一指的制造商。",
+      "desc": "GLP Pharma Standards,总部位于印度海得拉巴,是优质API杂质,药物参考标准,工作标准,二级标准和硝胺杂质的专业化制造商和供应商.",
+      "p1": "GLP Pharma Standards 总部位于印度海得拉巴，是一家专业的高品质原料药（API）杂质、药物参考对照品、工作对照品、二级标准品及基因毒性亚硝胺杂质制造商与供应商。",
+      "p2": "我们全面的产品线还涵盖多肽、药物代谢产物、稳定同位素标记化合物、催化剂、医药中间体以及定制合成高纯分子。",
+      "p3": "我们致力于协助全球制药企业发布更安全、更纯净且完全符合法规要求的药品，提供值得信赖的杂质标准品以支持其全球药政注册申报，助力人类健康事业。",
+      "p4": "在 GLP Pharma Standards，我们以快速适应多变的药政法规、精准响应客户需求并积极拥抱行业技术创新而著称。",
       "points": [
         "美国 FDA 批准设施",
         "欧盟 GMP 认证",
@@ -162,120 +182,49 @@
       ],
       "readOurStory": "阅读我们的完整故事",
       "yearsOfExcellence": "年的卓越历程",
-      "inGlobalPharma": "在全球制药领域",
-      "badge": "欢迎访问 GLP Pharma Standards",
-      "title": "欢迎访问 GLP Pharma Standards",
-      "highlight": "您值得信赖的高品质原料药杂质与药物对照品供应商",
-      "p1": "GLP Pharma Standards 总部位于印度海得拉巴，是一家专业的高品质原料药（API）杂质、药物参考对照品、工作对照品、二级标准品及基因毒性亚硝胺杂质制造商与供应商。",
-      "p2": "我们全面的产品线还涵盖多肽、药物代谢产物、稳定同位素标记化合物、催化剂、医药中间体以及定制合成高纯分子。",
-      "p3": "我们致力于协助全球制药企业发布更安全、更纯净且完全符合法规要求的药品，提供值得信赖的杂质标准品以支持其全球药政注册申报，助力人类健康事业。",
-      "p4": "在 GLP Pharma Standards，我们以快速适应多变的药政法规、精准响应客户需求并积极拥抱行业技术创新而著称。"
+      "inGlobalPharma": "在全球制药领域"
     },
     "hero": {
       "slide1": {
-        "label": "立足研究，品质驱动",
-        "title": "开创性研究",
-        "highlight": "制药标准领域",
-        "desc": "利用我们最先进的设施和前沿的药物研究，树立全球标杆。"
+        "label": "• 质量驱动",
+        "title": "您信任的源代码",
+        "highlight": "API 不规则和药品参考标准",
+        "desc": "GLP Pharma Standards,总部位于印度海得拉巴,是优质API杂质,药物参考标准,工作标准,二级标准和硝胺杂质的专业化制造商和供应商."
       },
       "slide2": {
-        "label": "全球信赖",
-        "title": "全球影响力 &",
-        "highlight": "坚定不移的信任",
-        "desc": "连接全球创新。作为全球高质量API杂质和对照品的值得信赖的合作伙伴。"
+        "label": "综合产品组合",
+        "title": "高级研究复合物( A)",
+        "highlight": "专用自定义合成",
+        "desc": "我们的综合产品组合还包括肽、药物代谢物、稳定的同位素标签化合物、催化剂、药物中间体和定制合成分子。"
       },
       "slide3": {
-        "label": "毫不妥协的标准",
-        "title": "绝对的质量",
-        "highlight": "& 精度",
-        "desc": "在无菌环境中制造，以确保最高纯度并符合全球监管标准。"
+        "label": "全球监管遵守情况",
+        "title": "提供高质量和",
+        "highlight": "完全兼容的不规则标准",
+        "desc": "我们支持全球药品制造商释放更安全、更纯洁、更符合要求的产品,并采用它们可以信任的杂质标准进行监管备案,这将有助于世界更加健康。"
       },
       "exploreProducts": "探索产品",
       "getInTouch": "联系我们",
-      "feature1": "10+ 年",
-      "feature1Sub": "专业经验",
-      "feature2": "广泛的",
-      "feature2Sub": "高质量产品",
-      "feature3": "全面的分析",
-      "feature3Sub": "支持",
+      "feature1": "20,000+ 标准",
+      "feature1Sub": "准备调用库存",
+      "feature2": "1,100+ 客户",
+      "feature2Sub": "纵横 50+ 国家",
+      "feature3": "11+ 年份",
+      "feature3Sub": "综合经验",
       "certified": "已认证"
-    }
+    },
+    "pharmaceuticalImpurityStandardsApiImpurities": "药品杂质标准与API杂质",
+    "glpPharmaStandardsIsAPremierManufacturer": "GLP Pharma Standards是高纯度药品杂质标准,API杂质,药物代谢物,以及定制合成分子的主要制造商和全球供应商."
   },
   "about": {
-    "infra": {
-      "title": "全球基础设施",
-      "worldClass": "世界一流",
-      "manufacturing": "制造业",
-      "desc": "我们最先进的制造设施旨在满足并超越 cGMP 标准。配备全自动控制系统和先进的密封技术，我们以绝对的精度和安全性处理复杂的化学合成。",
-      "p1": "零排放环保能力",
-      "p2": "用于最终 API 处理的 100,000 级洁净室",
-      "p3": "专用的高活性 API (HPAPI) 区块",
-      "p4": "持续监控和 DCS 自动化",
-      "s1": "先进设施",
-      "s2": "已开发产品",
-      "s3": "服务的国家",
-      "s4": "专家科学家",
-      "p5": "在复杂分子合成、杂质分离纯化及结构确证方面的深厚造诣。",
-      "p6": "为制药研发提供快速、专业、高效的技术咨询与支持。",
-      "p7": "以符合国际出口标准的高纯化合物服务全球 50+ 个国家与地区。"
-    },
-    "values": {
-      "title": "我们的核心价值观",
-      "desc": "指导我们的研究、管理我们的制造并塑造我们文化的原则。",
-      "v1Title": "精准",
-      "v1Desc": "在我们合成的每一个分子和设计的每一个过程中保持科学准确性和严谨性。",
-      "v2Title": "质量",
-      "v2Desc": "始终超越全球监管要求的毫不妥协的标准。",
-      "v3Title": "全球影响力",
-      "v3Desc": "打破地理障碍，使关键药物在全球范围内可用。",
-      "v4Title": "患者至上",
-      "v4Desc": "每一项战略决策都是由对患者生活和健康结果的最终影响所驱动的。"
-    },
-    "legacy": {
-      "years": "20+",
-      "yearsText": "多年的卓越科学成就",
-      "title1": "建立在",
-      "title2": "毫不妥协的质量基础上的卓越历程",
-      "p1": "自成立以来，GLP Pharma一直受一项独特使命的驱使：通过先进药物化学的力量改善全球医疗保健结果。",
-      "p2": "我们不只是制造原料；我们设计解决方案。我们最先进的设施和卓越的科学头脑协同工作，以解决复杂的合成挑战，确保我们生产的每一个分子都符合最严格的全球标准。",
-      "certTitle": "ISO 和 GMP 认证",
-      "certSub": "符合全球监管标准",
-      "p3": "根据具体产品和分析规范要求，GLP Pharma Standards 所有标准品均随货附带权威分析证书（CoA）及全套分析测试数据，包括 HPLC、GC、LC-MS/MS 或质谱、1H NMR、13C NMR、FT-IR、元素分析、水分滴定、TGA 与 XRD。我们还为重点化合物提供详尽的结构确证报告（SER）。",
-      "p4": "凭借对科学精确度、全面仪器表征和迅速技术响应的坚定承诺，我们已为全球 50 多个国家的 1,100 多家客户提供优质服务。我们将继续以深厚的专业实力、可靠的服务建立长久互信的合作关系。"
-    },
     "hero": {
       "title": "建立在毫不妥协的质量基础上的卓越历程",
-      "desc": "我们是一家以研究为导向的全球领导者，致力于开发、制造并向全球医疗保健提供商提供高质量的活性药物成分。",
+      "desc": "GLP Pharma Standards成立于2015年,总部位于印度海得拉巴,是一家基于研究的制药杂质标准,分析参考材料以及全球制药业先进研究化合物的制造商和供应商.",
+      "established": "成立于 2015 年 • 印度海得拉巴",
       "card1Val": "50+",
       "card1Text": "全球使用我们优质 API 的国家/地区。",
       "card2Val": "99.9%",
-      "card2Text": "我们整个杂质对照品目录的纯度。",
-      "established": "成立于 2015 年 • 印度海得拉巴"
-    },
-    "heroContent": {
-      "p1": "GLP Pharma Standards 成立于 2015 年，总部位于印度海得拉巴，是一家致力于研发与制造的高品质原料药（API）杂质、药物对照品、分析参考标准物质以及高难度研究化合物的全球专业供应商。",
-      "p2": "凭借在有机合成化学和分析表征方面的深厚实力，GLP Pharma Standards 长期为全球原料药制造商、药物制剂企业、CRO研发外包机构、科研院校以及分析检测实验室提供全面的杂质谱分析、分析方法开发与验证、稳定性研究以及放行质量控制支持。",
-      "portfolioTitle": "全面的药物杂质与对照品产品线",
-      "portfolioP1": "GLP Pharma Standards 专注于药典级与非药典级原料药杂质及药物对照品，涵盖美国药典 (USP)、欧洲药典 (EP)、英国药典 (BP)、日本药局方 (JP) 及印度药典 (IP) 收录的各类标准物质。",
-      "portfolioP2": "我们庞大的产品线包含 20,000+ 种原料药杂质与对照品以及 5,000+ 种工艺中间体杂质与分析纯级别化合物，涵盖工艺相关杂质、降解杂质、原料药相关物质、已知定性未知杂质、工作对照品及二级参考标准品。",
-      "portfolioP3": "我们的产品线还进一步延伸至亚硝胺基因毒性杂质、稳定同位素标记物、多肽、药物代谢产物、复杂手性中间体以及定制合成高纯分子，全方位满足制药科研与分析测试需求。",
-      "expertiseTitle": "超越常规对照品的深厚科研实力",
-      "expertiseP1": "在 GLP Pharma Standards，我们深知药物研发通常需要超越市售目录产品的专业支持。复杂的杂质结构、手性合成挑战以及未知的降解产物，亟需深厚的科研经验与独创性的合成路线设计。",
-      "expertiseP2": "我们的技术能力涵盖定制化学合成、复杂不对称手性化学、未知杂质的分离与鉴定、结构确证、亚硝胺专项评估与检测以及专属合同研发（CRO）项目。",
-      "expertiseP3": "通过将高水平的合成化学经验与顶尖的现代仪器分析能力相结合，GLP Pharma Standards 致力于协助全球客户攻克疑难分子挑战，提供切实可行的研发解决方案。",
-      "qualityTitle": "品质卓越、尖端分析与完备文档",
-      "qualityP1": "GLP Pharma Standards 已获得 ISO 9001:2015 质量管理体系与 ISO 17034:2016 标准物质生产者资质认证，高度注重产品纯度、结构确证、全套仪器表征与严谨的合规文档体系。",
-      "qualityP2": "我们深谙可靠的定量与定性分析始于经过精确鉴定与完整表征的参考标准品。我们坚持科学严谨性与严密的质量控制，为各应用领域提供坚实可靠的分析数据依据。",
-      "qualityP3": "根据产品特性与分析规范要求，我们所有对照品均随货附带权威分析证书（CoA），并附全套分析数据图谱（包括 ¹H NMR、FT-IR、HPLC/GC、质谱、TGA/水分滴定折算纯度，以及 ¹³C NMR、2D NMR、LC-MS、元素分析、XRD 等），并为重点化合物提供详尽的结构确证报告（SER）。",
-      "coaTitle": "全套权威分析证书 (CoA) 与多维仪器表征：",
-      "globalTrustedTitle": "深得全球制药工业界的信赖",
-      "globalTrustedP1": "凭借服务全球 50 多个国家和地区的 1,100 多家客户，GLP Pharma Standards 在高纯度药物杂质、标准对照品及定制科研化合物供应领域树立了卓越的国际口碑。"
-    },
-    "missionVision": {
-      "purposeCommitment": "使命与承诺",
-      "longTermHorizon": "远景与展望",
-      "scientificPrecisionTag": "科学严谨 • 完全透明 • 卓越品质",
-      "globalReachTag": "全球覆盖 • 值得信赖的合作伙伴"
+      "card2Text": "我们整个杂质对照品目录的纯度。"
     },
     "mission": {
       "title": "我们的使命",
@@ -285,6 +234,30 @@
       "title": "我们的愿景",
       "desc": "通过持续的技术创新、深厚的专业技能和以客户为中心的服务，成为全球制药杂质对照品、先进研究化合物和特种化学合成领域的首选合作伙伴。"
     },
+    "values": {
+      "title": "我们的核心价值观",
+      "desc": "时 GLP Pharma Standards我们确认,可靠的分析结果始于所使用的参考材料的质量和特性。 因此,我们强调复合纯度、结构确认、分析特征和透明文件。",
+      "v1Title": "精准",
+      "v1Desc": "在我们合成的每一个分子和设计的每一个过程中保持科学准确性和严谨性。",
+      "v2Title": "质量",
+      "v2Desc": "努力提供适合客户预定研发和分析应用的高纯度研究材料",
+      "v3Title": "全球影响力",
+      "v3Desc": "通过透明的沟通、负责任的业务做法和可靠的技术支持,建立持久的客户信心。",
+      "v4Title": "患者至上",
+      "v4Desc": "每一项战略决策都是由对患者生活和健康结果的最终影响所驱动的。"
+    },
+    "legacy": {
+      "years": "2015 (英语).",
+      "yearsText": "成立于印度海得拉巴",
+      "title1": "精度、纯度和",
+      "title2": "科学卓越",
+      "p1": "我们支持制药业的API制造商、配方公司、合同研究组织CROs),具有高纯度化合物的研究机构和分析测试实验室,以及具有科学特征的药物研究,杂质剖析,分析方法开发,方法验证和质量控制所必需的材料.",
+      "p2": "我们广泛的产品组合包括: 20,000+ API 杂质和参考标准 5,000+ 中间杂质与分析级物质. 我们的能力扩展到硝胺杂质、药物工作标准、二级标准、同位素标签化合物、肽类化合物、代谢物、复杂的中间体和定制合成分子。",
+      "p3": "根据产品和分析要求, GLP Pharma Standards 向它的杂质标准和参考化合物提供分析证书(CoA)和相关分析数据,包括HPLC、GC、LC-MS/MS或质谱、1H NMR、13C NMR、FT-IR、CHNS、水分分析、TGA和XRD。 还可以为需要额外结构确认的化合物提供详细的结构椭圆报告(SER).",
+      "p4": "我们致力于科学准确性、全面分析特征和响应性技术支助,帮助我们克服了这些困难。 1,100 50多个国家的客户。 我们继续通过技术能力、可靠的服务和对科学卓越的承诺建立长期关系。",
+      "certTitle": "1,100+ 全球客户端",
+      "certSub": "向50多个国家提供出口质量化合物"
+    },
     "whyChoose": {
       "badge": "核心优势",
       "title": "为什么选择 GLP Pharma Standards？",
@@ -292,13 +265,30 @@
       "desc": "我们对科研严谨性、全面仪器表征及高效技术支持的承诺，已赢得了全球 50 多个国家逾 1,100 家客户的长期信赖。",
       "points": [
         "11+ 年专注杂质对照品合成与全球供应的深厚经验",
-        "庞大的 20,000+ 种原料药杂质与药物对照品现货库存，支持快速发运",
+        "大量20K+API杂质和药品参考标准,现库存,可立即发送",
         "在亚硝胺基因毒性杂质及高难度定制合成方面的专属优势",
         "全面的仪器分析表征与完备的技术文档（CoA、SER、NMR、MS/MS）",
         "在复杂手性分子、未知杂质分离鉴定与结构确证方面的顶尖专家团队",
-        "资深技术团队针对客户咨询提供迅速、专业的技术支持",
+        "我们有经验的技术小组对客户提出的所有询问提供迅速和反应迅速的支助",
         "以高标准出口级产品服务全球 50 多个国家的知名药企与科研院所"
       ]
+    },
+    "infra": {
+      "title": "全球基础设施",
+      "worldClass": "世界一流",
+      "manufacturing": "制造业",
+      "desc": "我们最先进的制造设施旨在满足并超越 cGMP 标准。配备全自动控制系统和先进的密封技术，我们以绝对的精度和安全性处理复杂的化学合成。",
+      "p1": "零排放环保能力",
+      "p2": "用于最终 API 处理的 100,000 级洁净室",
+      "p3": "专用的高活性 API (HPAPI) 区块",
+      "p4": "持续监控和 DCS 自动化",
+      "p5": "在复杂分子合成、杂质分离纯化及结构确证方面的深厚造诣。",
+      "p6": "为制药研发提供快速、专业、高效的技术咨询与支持。",
+      "p7": "以符合国际出口标准的高纯化合物服务全球 50+ 个国家与地区。",
+      "s1": "先进设施",
+      "s2": "已开发产品",
+      "s3": "服务的国家",
+      "s4": "专家科学家"
     },
     "policies": {
       "badge": "法规与合规",
@@ -307,12 +297,69 @@
       "researchTitle": "仅供科学研究与分析使用",
       "researchDesc": "GLP Pharma Standards 供应的所有产品仅专用于研发、实验室及分析应用。严禁用于人类或动物消耗、临床治疗、医疗诊断或任何未经许可的用途。",
       "complianceTitle": "管制与受控化学品政策",
-      "complianceDesc": "我们严格遵守关于化学前体和受控物质的所有适用国家及国际法律法规。",
-      "ipTitle": "知识产权保护尊重",
-      "ipDesc": "GLP Pharma Standards 尊重第三方的知识产权，并在法律允许的科研豁免范围内合规开展业务。",
-      "disclaimerTitle": "法律免责声明",
-      "disclaimerDesc": "产品交付的前提是购买方完全知晓并全权负责按照相关安全规范与法律法规进行妥善储存、操作与使用。"
-    }
+      "complianceDesc": "GLP Pharma Standards 未经适用的许可证、授权和管制批准,不生产、供应、出口或以其他方式交易受限制的、麻醉、精神药物、致瘾、违禁或其他受管制的化学物质。 所有涉及受管制物质的交易都须遵守适用的法律、许可证要求和内部遵守情况审查。"
+    },
+    "heroContent": {
+      "p1": "GLP Pharma Standards 成立于 2015 年，总部位于印度海得拉巴，是一家致力于研发与制造的高品质原料药（API）杂质、药物对照品、分析参考标准物质以及高难度研究化合物的全球专业供应商。",
+      "p2": "凭借在有机合成化学和分析表征方面的深厚实力，GLP Pharma Standards 长期为全球原料药制造商、药物制剂企业、CRO研发外包机构、科研院校以及分析检测实验室提供全面的杂质谱分析、分析方法开发与验证、稳定性研究以及放行质量控制支持。",
+      "portfolioTitle": "全面的药物杂质与对照品产品线",
+      "portfolioP1": "GLP Pharma Standards 专门研究药用和非药用API杂质和药物参考标准,包括美国药典(USP),欧洲药典(EP),英国药典(BP),日本药典(JP)和印度药典(IP)列出的杂质.",
+      "portfolioP2": "我们的广泛投资组合包括: 20,000+ API 隐性与参考标准和参考标准 5,000+ 中间杂质和分析级物质,涵盖与工艺有关的杂质、降解杂质、与API有关的化合物,特征为不明杂质、药品工作标准和二级参考标准。",
+      "portfolioP3": "我们的供品也扩展到硝胺杂质、稳定的同位素标签化合物、肽类化合物、药物代谢物、复杂的中间体和定制合成分子,满足不同的药物研究和分析要求。",
+      "expertiseTitle": "超越常规对照品的深厚科研实力",
+      "expertiseP1": "时 GLP Pharma Standards我们理解药物研究往往需要比商业上更多的参考材料。 复杂的杂质、具有挑战性的分子结构以及未知的降解产品需要专业的科学知识和创新的合成方法。",
+      "expertiseP2": "我们的能力扩大到自定义合成、复杂的手性化学、对未知杂质的隔离和定性、结构澄清、与硝胺有关的调查和专门的合同研究项目。",
+      "expertiseP3": "通过将合成化学专业知识与分析研究能力相结合, GLP Pharma Standards 帮助客户调查具有挑战性的化合物,并为他们的研究要求制定切实可行的解决方案.",
+      "qualityTitle": "品质卓越、尖端分析与完备文档",
+      "qualityP1": "GLP Pharma Standards 已获得 ISO 9001:2015 质量管理体系与 ISO 17034:2016 标准物质生产者资质认证，高度注重产品纯度、结构确证、全套仪器表征与严谨的合规文档体系。",
+      "qualityP2": "我们认识到,可靠的分析结果始于准确确定和定性的参考材料。 我们的方法侧重于科学精确性、适当的质量控制和可靠的分析证据,以支持我们化合物的预期应用。",
+      "qualityP3": "根据产品和分析要求,我们的材料得到分析证书(CoAs),辅以相关分析数据,包括1H NMR,FT-IR,HPLC/GC,质量,TGA/MC的概率,以及13C NMR,2D NMR,LC-MS,CHNS,XRD等补充数据. 我们还提供详细的结构升级报告(Elucidation Reports)。SER对于需要额外结构确认的选定化合物。",
+      "coaTitle": "全套权威分析证书 (CoA) 与多维仪器表征：",
+      "globalTrustedTitle": "深得全球制药工业界的信赖",
+      "globalTrustedP1": "拥有超过50个国家的1,100+客户, GLP Pharma Standards 通过提供专业药品杂质、参考标准和研究化合物,建立了日益扩大的国际存在。"
+    },
+    "missionVision": {
+      "purposeCommitment": "使命与承诺",
+      "longTermHorizon": "远景与展望",
+      "scientificPrecisionTag": "科学严谨 • 完全透明 • 卓越品质",
+      "globalReachTag": "全球覆盖 • 值得信赖的合作伙伴"
+    },
+    "aboutGlpPharmaStandardsPrecisionPurityIntegrity": "关于 GLP Pharma Standards - 精度、纯度和完整性",
+    "establishedIn2015InHyderabadIndiaGlp": "2015年在印度海得拉巴设立, GLP Pharma Standards 是一个以研究为基础的制药杂质标准、分析参考材料和定制合成的制造商和供应商。",
+    "lcMsMsMassSpec": "LC-MS/MS / 质谱",
+    "1hNmrSpectroscopy": "1H NMR 波谱法",
+    "13cNmrSpectroscopy": "13C NMR 波谱法",
+    "ftIrSpectroscopy": "FT-IR 光谱法",
+    "chnsElementalAnalysis": "CHNS 元素分析",
+    "tgaMoistureAnalysis": "TGA 和水分分析",
+    "xRayDiffractionXrd": "X 射线衍射（XRD）",
+    "structureElucidationSer": "结构解析（SER）",
+    "advancedPharmaceuticalLaboratory": "高级制药实验室",
+    "advancingPharmaceuticalResearchThrough": "通过促进制药研究",
+    "precisionPurityIntegrity": "精度、纯度和完整性",
+    "ourCommitmentExtendsBeyondProductSupplyWe": "我们的承诺超越了产品供应。 我们强调响应性技术支持、透明的沟通、针对客户的灵活解决方案和长期专业关系。",
+    "atGlpPharmaStandardsWeBelieveThat": "时 GLP Pharma Standards我们认为,每个高质量的参考标准都有助于可靠的药物研究。 通过科学精准,纯洁和完整,我们努力支持医药创新,帮助建设一个更加健康的世界.",
+    "11YearsSynthesisExperience": "11+ 年份 综合经验",
+    "provenTrackRecordInSynthesizingIsolatingAnd": "在合成、隔离和提供药物杂质参考标准方面有经过证实的跟踪记录。",
+    "20000StandardsInReadyStock": "20,000+ 预备库存标准",
+    "extensiveInventoryOfApiImpuritiesAndPharmaceutical": "保存了大量的API杂质和药物参考材料,以便立即发送到世界各地。",
+    "specializedNitrosamineCustomCapabilities": "专用硝胺和自定义能力",
+    "dedicatedExpertiseInNitrosaminesNdsrisPeptidesStable": "在硝胺(NDSRIs),肽类,稳定同位素,以及挑战多步骤定制合成方面拥有专门的专门知识.",
+    "comprehensiveAnalyticalCharacterization": "综合分析特征",
+    "completeDocumentationIncludingCoaAndStructureElucidation": "完整的文件,包括: CoA 和结构迁移报告SER由HPLC、GC、LC-MS/MS、1H/13C NMR和XRD支持。",
+    "isolationUnknownImpurityElucidation": "隔离和未知的不规则椭圆",
+    "specializedIsolationAndAnalyticalElucidationOfComplex": "对复杂的降解产品和与工艺有关的未知情况进行专门隔离和分析说明。",
+    "responsiveTechnicalSupport": "响应性技术支持",
+    "promptAndDedicatedSupportFromExperiencedDoctoral": "经验丰富的博士科学家和分析化学家为每一次客户调查提供迅速和专注的支持。",
+    "globalReachAcross50Countries": "全球覆盖 50+ 国家",
+    "supplyingExportCompliantReferenceMaterialsTo1": "向下列机构提供符合出口要求的参考材料: 1,100+ 制药厂商和 CROs 跨越6个大陆。",
+    "yearsExperience": "历年经验",
+    "since2015": "2015年以来",
+    "readyStockStandards": "预备库存标准",
+    "immediateDispatch": "即时调度",
+    "globalClients": "全球客户端",
+    "pharmaBiotechCros": "医药、生物技术和 CROs",
+    "across6Continents": "跨越6个大陆"
   },
   "services": {
     "process": {
@@ -332,106 +379,96 @@
       "ourExpertise": "我们的专业知识",
       "excellence": "在每个生命周期阶段",
       "stage": "都追求卓越。",
-      "desc": "我们为您最复杂的制药挑战提供定制的、可扩展的和合规的服务模型。",
+      "desc": "GLP Pharma Standards 提供专门的研究和开发服务,以支持制药厂商、首席研究官、分析实验室和化学研究组织。",
       "exploreCapability": "探索能力",
       "s1Title": "合同制造",
       "s1Sub": "商业规模的 API 制造",
-      "s1Desc": "为您的商业规模 API 制造需求提供毫不妥协的质量和绝对的监管合规性。我们的设施旨在以极高的效率处理复杂的合成路线。",
-      "s1f1": "符合 cGMP 的设施",
-      "s1f2": "放大能力",
-      "s1f3": "技术转移",
-      "s1f4": "连续处理",
+      "s1Paragraphs": [
+        "GLP Pharma Standards 为药物研究化合物、复杂有机分子、杂质对照品、高级中间体及特种分析试剂提供高水准的定制合成服务。",
+        "我们的科研方法侧重于为常规商业渠道难以获取的目标化合物设计与开发切实可行的合成路线。",
+        "从路线评价和多步骤合成到净化和分析特征,我们支持涉及挑战分子结构和客户特定规格的项目。",
+        "我们的定制合成服务深受制药生产企业、CRO研发外包机构以及分析检测实验室的信赖与好评。"
+      ],
       "s2Title": "定制合成",
       "s2Sub": "复杂分子的定制合成",
-      "s2Desc": "在定制合成复杂有机分子、中间体和专有 API 方面拥有丰富的经验。我们提供从毫克到多公斤的可扩展和稳健的工艺。",
-      "s2f1": "路线探索",
-      "s2f2": "工艺优化",
-      "s2f3": "多步合成",
-      "s2f4": "同位素标记",
+      "s2Paragraphs": [
+        "手性化合物在药物研发中扮演着举足轻重的角色，因为不同立体异构体往往表现出截然不同的化学、生物活性及药理药效特性。",
+        "GLP Pharma Standards 为复杂手性分子、立体异构体杂质、手性中间体及结构复杂的科研化合物提供专业的合成技术支持。",
+        "我们的能力包括多步合成战略、立体选择性转换、手性分辨率和净化方法,视项目需要而定。",
+        "我们支持制药研究小组获得具有确定立体化学特性的化合物,用于分析方法的开发、杂质鉴定和研究应用。"
+      ],
       "s3Title": "分析测试",
       "s3Sub": "全面的质量控制",
-      "s3Desc": "利用最先进的仪器进行全面的杂质分析、稳定性研究和质量控制，以确保产品的完整性和合规性。",
-      "s3f1": "方法开发",
-      "s3f2": "稳定性测试 (ICH)",
-      "s3f3": "杂质分离",
-      "s3f4": "基因毒性评估",
+      "s3Paragraphs": [
+        "在原料药合成、药物制剂生产、稳定性考察、强降解试验及常规质检过程中，常常会产生未知的未知杂质。",
+        "准确鉴定这些未知杂质对于深入了解产品质量属性、评估降解机理及制定针对性的质量控制策略至关重要。",
+        "GLP Pharma Standards 为未知药物杂质的分离、定性分析和立体结构表征提供全套科学研究支持。",
+        "根据项目的不同,我们的方法可能涉及杂质浓缩、色谱隔离、净化、质谱分析、NMR光谱学和其他适当的分析技术。",
+        "在具备可行性的情况下，我们还开展已知定性杂质的人工化学合成，制备高纯对照品以支持进一步的定量测定与方法验证。",
+        "我们的服务帮助制药厂商和分析实验室调查复杂的杂质简介和支持方法的开发、杂质资格和管制文件。"
+      ],
       "s4Title": "监管支持",
       "s4Sub": "无缝的全球审批",
-      "s4Desc": "穿越复杂的全球监管环境的专家指导。我们专门的团队确保您的文件准确、全面，并为无缝审批做好准备。",
-      "s4f1": "DMF 编制 (eCTD)",
-      "s4f2": "监管策略",
-      "s4f3": "审计准备",
-      "s4f4": "查询回复",
+      "s4Paragraphs": [
+        "精确的化学结构确证是研究药物杂质、降解产物、未知中间体及新合成化合物不可或缺的核心环节。",
+        "GLP Pharma Standards 基于对多维现代仪器分析数据的综合解析，出具权威的《结构确证报告》（Structure Elucidation Reports, SER），确立或佐证化合物的分子结构。",
+        "根据化合物和分析要求,调查可能包括质谱学,1H NMR,13C NMR,二维NMR技术,FT-IR和其他合适的特征方法.",
+        "我们的报告旨在对现有实验证据提供科学的解释,帮助客户理解结构任务和评价复合身份。",
+        "此类报告广泛应用于杂质排查、科研建档、分析方法开发及全球药政申报技术资料的撰写。"
+      ],
       "s5Title": "NDSRI 亚硝胺非生成性评估研究",
       "s5Sub": "亚硝胺基因毒性杂质实验评估与药政申报支持",
       "s5Paragraphs": [
-        "亚硝胺类原料药相关杂质（NDSRIs）是现代药物杂质风险控制与监管审批中的核心关切。",
-        "尽管某些药物分子或中间体在理论上存在亚硝化风险，但实际生成与否高度取决于分子结构、亚硝化试剂、反应体系、制剂辅料及存储环境。",
+        "与药物有关的药物缺陷(NDSRIs)是药物杂质风险评估和监管评价中的重要考虑因素.",
+        "虽然某些药物物质或相关的化学结构可能为硝胺的形成带来理论上的潜力,但实际的形成取决于分子结构,硝化剂,反应条件,配方成分和储存环境等因素.",
         "GLP Pharma Standards 依托严谨的实验设计，为客户提供针对潜在 NDSRIs 是否生成或无法检出的专项科学研究支持。",
-        "研究服务包括定向亚硝化反应研究、强降解试验、高灵敏度仪器筛选、结构风险评估等。",
-        "当证实未检出疑似 NDSRI 时，我们可出具具有充分科学依据的《NDSRI非生成性评估报告》，详实记录实验方案、方法检出限及研究结论。",
-        "该报告可有力协助制药企业与注册申报团队准备 Drug Master Files (DMF) 及其他全球药政技术申报材料。",
-        "对于确实观察到亚硝胺生成的案例，我们也提供进一步的定性分析、结构表征及限量测试支持。",
-        "评估报告可用于支撑客户的药政合规论证，为药物上市与质量可控性提供坚实科学依据。"
+        "我们的服务可包括有针对性的硝化实验、强迫降解调查、分析筛选、结构评估以及在特定研究条件下对实验结果的评价。",
+        "在怀疑的NDSRI未被发现的情况下,我们可以提供一份得到科学支持的NDSRI非校准评估报告,记录实验方法,分析方法,检测限度,观测结果和结论.",
+        "此类报告可能有助于制药厂商和监管团队为药品总档案编写技术理由、杂质风险评估和佐证文件(DMFs(a) 与其他监管提交材料。",
+        "我们还调查观察到硝胺形成的案例,支持进一步鉴定、定性和分析评估。",
+        "报告可能支持客户的监管理由,但接受取决于完整的风险评估、佐证数据和适用的监管要求。 不应将其描述为 FDA- 核准证书或特定产品确认测试的替代品。"
       ],
       "s6Title": "定制化学合成与工艺研发 (CRO)",
       "s6Sub": "协作式化学研究与合成工艺开发",
       "s6Paragraphs": [
-        "GLP Pharma Standards 为全球制药企业、CRO外包机构及特种化学公司提供高水准的定制合成与工艺研发服务。",
-        "我们的研发范畴包括路线设计与探索、可行性评估、反应条件优化、多步有机合成及中间体开发与表征。",
-        "我们提供基于具体项目的合同研发以及专属的全职等效研究员 (FTE) 合作模式。",
-        "通过将高水平的合成实力与灵活的合作机制相结合，协助客户攻克复杂目标分子攻关。"
+        "GLP Pharma Standards 为制药公司提供合同研究和工艺研究服务, CROs 和专门化工组织寻找定制的化学解决方案.",
+        "我们的研究活动可能包括合成路线探索,可行性研究,反应优化,多步有机合成,中间发展和研究化合物的特征化.",
+        "我们提供以项目为基础的协作和专职全职工作(A/C.5/49/L.18)。FT研究支助,但须符合商定的项目范围、资源和技术要求。",
+        "通过将合成化学专业知识与灵活的项目方法相结合,我们帮助客户调查复杂的分子目标并开发实用的研究解决方案."
       ],
       "s7Title": "原料药工艺优化与中试放大服务",
       "s7Sub": "提升合成效率与深入工艺理解",
       "s7Paragraphs": [
         "工艺优化在提高药物化学合成的经济性、批次重现性和工艺稳健性方面至关重要。",
-        "GLP Pharma Standards 为原料药工艺评估与优化提供全方位支持，涵盖反应条件微调、试剂筛选、杂质溯源分析及路线收率提升。",
-        "我们的工艺研发聚焦于提升转化率与选择性、减少工艺副产物，深入理解反应机理。",
-        "我们同时承接实验室级工艺验证与放大可行性评估服务。",
-        "助力研发团队推进后续中试放大与工业化申报进程。"
+        "GLP Pharma Standards 为评价和优化API合成过程提供研究支持,包括反应条件,试剂选择,杂质形成,中间净化和合成路由性能.",
+        "我们的程序研发方法侧重于确定机会,改进反应转换、选择性、产量和再生产,同时了解潜在的与进程有关的杂质。",
+        "我们还支持根据技术能力和项目要求,对选定的合成路线进行实验室规模的工艺开发和扩大可行性评估。",
+        "这些服务有助于制药研究小组评估工艺改进情况,并为进一步开发活动准备适当的技术信息。"
       ],
       "s8Title": "稳定性研究与药政法规申报文档支持",
       "s8Sub": "面向药物开发的深入分析研究与合规文档",
       "s8Paragraphs": [
-        "稳定性考察有助于深入理解化合物在不同光照、温度、湿度条件下的降解机理与演变规律。",
-        "GLP Pharma Standards 为客户的稳定性研究、强降解试验及降解产物鉴定提供专业的仪器分析与标准物质支撑。",
-        "服务内容涵盖应激降解试验、降解产物分离鉴定、降解对照品制备及色谱保留行为确证。",
-        "我们提供全套严谨合规的技术文档，包括分析证书（CoA）、结构确证报告（SER）及专属技术报告。",
-        "切实协助制药企业与分析团队高效完成申报资料的准备与撰写。"
-      ],
-      "s1Paragraphs": [
-        "GLP Pharma Standards 为药物研究化合物、复杂有机分子、杂质对照品、高级中间体及特种分析试剂提供高水准的定制合成服务。",
-        "我们的科研方法侧重于为常规商业渠道难以获取的目标化合物设计与开发切实可行的合成路线。",
-        "从路线设计、多步有机合成到高纯分离与仪器全表征，我们全面支持具有高难度分子结构及特定客户定制规格的研发项目。",
-        "我们的定制合成服务深受制药生产企业、CRO研发外包机构以及分析检测实验室的信赖与好评。"
-      ],
-      "s2Paragraphs": [
-        "手性化合物在药物研发中扮演着举足轻重的角色，因为不同立体异构体往往表现出截然不同的化学、生物活性及药理药效特性。",
-        "GLP Pharma Standards 为复杂手性分子、立体异构体杂质、手性中间体及结构复杂的科研化合物提供专业的合成技术支持。",
-        "我们的技术能力涵盖多步立体选择性合成、不对称转化、手性拆分及现代制备色谱纯化技术。",
-        "我们协助药物研发团队获得具有明确立体化学构型的标准物质，有力支持分析方法开发、杂质鉴定及药理研究。"
-      ],
-      "s3Paragraphs": [
-        "在原料药合成、药物制剂生产、稳定性考察、强降解试验及常规质检过程中，常常会产生未知的未知杂质。",
-        "准确鉴定这些未知杂质对于深入了解产品质量属性、评估降解机理及制定针对性的质量控制策略至关重要。",
-        "GLP Pharma Standards 为未知药物杂质的分离、定性分析和立体结构表征提供全套科学研究支持。",
-        "根据具体项目需求，我们的技术手段包括杂质富集、制备色谱分离、高分辨质谱、多维核磁共振（NMR）及其他先进分析技术。",
-        "在具备可行性的情况下，我们还开展已知定性杂质的人工化学合成，制备高纯对照品以支持进一步的定量测定与方法验证。",
-        "我们的专业服务有力支持全球制药企业与分析实验室应对复杂杂质谱挑战，全面满足药政注册申报要求。"
-      ],
-      "s4Paragraphs": [
-        "精确的化学结构确证是研究药物杂质、降解产物、未知中间体及新合成化合物不可或缺的核心环节。",
-        "GLP Pharma Standards 基于对多维现代仪器分析数据的综合解析，出具权威的《结构确证报告》（Structure Elucidation Reports, SER），确立或佐证化合物的分子结构。",
-        "根据化合物特性与法规要求，研究手段涵盖高分辨质谱、1H NMR、13C NMR、二维核磁共振技术（COSY、HSQC、HMBC）、红外光谱（FT-IR）及元素分析等。",
-        "我们的报告旨在提供严密可靠的实验证据与科学解释，帮助客户深入掌握化合物的结构归属并确认分子同一性。",
-        "此类报告广泛应用于杂质排查、科研建档、分析方法开发及全球药政申报技术资料的撰写。"
+        "稳定性调查有助于制药研究人员了解化学化合物在不同的环境和储存条件下的表现,并查明潜在的降解途径。",
+        "GLP Pharma Standards 为选定的与稳定性有关的调查、退化研究和杂质特征鉴定要求提供分析研究支持。",
+        "根据项目范围,我们的服务可能包括压力降解调查、鉴定退化产品、编制杂质参考材料以及对相关分析结论的解释。",
+        "我们还提供科学文献支持,包括分析证书、分析特征数据、结构弹性报告和具体研究技术报告。",
+        "这些服务旨在协助制药厂商, CROs 以及具有研究文件和为提交管制材料编写辅助资料的分析小组。"
       ]
     },
     "hero": {
       "title1": "加速",
       "title2": "药物创新",
-      "desc": "从复杂的定制合成到商业规模的合同制造，我们提供由尖端技术和无与伦比的科学专业知识提供支持的端到端服务。"
+      "desc": "GLP Pharma Standards 提供专门的研究和开发服务,以支持制药厂商、首席研究官、分析实验室和化学研究组织。 我们的能力包括定制分子合成,复杂的手性化学,未知杂质调查,结构解析,硝胺形成研究,过程研究和分析文献支持. 我们与客户合作,了解其科学目标、技术规格和项目时间表,为挑战化学研究要求提供定制的解决方案。"
+    },
+    "actions": {
+      "enquireAboutCustomSynthesis": "关于自定义合成的询问",
+      "enquireAboutComplexChiralSynthesis": "关于复杂奇乐合成的询问",
+      "submitYourUnknownImpurityInquiry": "提交未知的不规则调查",
+      "requestAStructureElucidationReport": "请求提交结构调整报告",
+      "requestAnNdsriFormationOrNonFormation": "请求进行NDSRI的形成或非形成研究",
+      "exploreContractResearchOpportunities": "探索合同研究机会",
+      "inquireAboutProcessOptimization": "关于进程优化的询问",
+      "enquireAboutStabilityDocumentationSupport": "关于稳定和文件支持的询问"
     }
   },
   "careers": {
@@ -563,7 +600,7 @@
     "prodSingleFound": "找到产品",
     "loadingProd": "正在加载产品...",
     "noProdFound": "我们正在上传产品",
-    "noProdDesc": "正在完善此产品类别。我们的团队正在积极更新该目录。",
+    "noProdDesc": "从事这一类产品的工作。 我们的团队正在积极上传本节的标准和编目. 您可以直接查询自定义合成或即时可用。",
     "clearFilter": "清除过滤器",
     "commonName": "通用名",
     "casNo": "CAS 编号",
@@ -596,7 +633,7 @@
     "addToCart": "加入询价单",
     "addToWishlist": "加入收藏",
     "addToCompare": "对比产品",
-    "inStock": "现货供应",
+    "inStock": "有现货",
     "outOfStock": "定制提供",
     "requestQuote": "获取报价",
     "rfqCalloutTitle": "未找到您所需的杂质或对照品？",
@@ -610,7 +647,9 @@
     "loginToDownloadCoa": "登录以免费下载 COA",
     "loginToDownloadDraftCoa": "登录以免费下载 COA 草案",
     "downloadCoa": "下载 COA 分析报告",
-    "downloadDraftCoa": "查看 COA 草案"
+    "downloadDraftCoa": "COA 草案",
+    "keepCountry": "保留“{{country}}”",
+    "selectYourCountry": "选择您的国家"
   },
   "cart": {
     "title": "购物车与产品询盘",
@@ -664,7 +703,14 @@
     "sendInquiry": "提交询盘",
     "inquirySuccess": "询盘提交成功！我们的销售与技术团队将尽快与您联系。",
     "emptyCartError": "您的购物车为空。",
-    "submitFailed": "询盘提交失败，请重试。"
+    "submitFailed": "询盘提交失败，请重试。",
+    "removeItem": "删除项目",
+    "highQualityProducts": "高质量产品",
+    "coaAnalytical": "COA 和分析",
+    "supportingDocuments": "辅助文档",
+    "globalShipping": "全球航运",
+    "discreetSecure": "隐蔽安全( S)",
+    "expertSupport": "专家支助"
   },
   "compare": {
     "title": "产品对比",
@@ -698,7 +744,7 @@
     "title": "我的收藏夹",
     "subtitle": "收藏您感兴趣的药物杂质对照品与参考标准品。",
     "emptyTitle": "您的收藏夹为空",
-    "emptyDesc": "您尚未收藏任何产品。欢迎浏览我们的产品库进行收藏以便快速询价。",
+    "emptyDesc": "你还没有保存任何药品标准或杂质。 浏览我们的目录到书签产品以便快速查询.",
     "browseProducts": "浏览所有标准品",
     "clearAll": "清空收藏",
     "moveToCart": "加入询价单",
@@ -707,13 +753,15 @@
     "exploreProducts": "浏览产品库",
     "backToProducts": "返回产品列表",
     "clearWishlist": "清空收藏夹",
-    "inStock": "现货",
+    "inStock": "有现货",
     "moreInfo": "详细信息",
     "addToRfq": "加入询价单",
     "addedToRfq": "已加入询价单",
     "customSynthesisTitle": "需要定制合成或公斤级供货？",
     "customSynthesisDesc": "请联系我们的专业科研团队，获取定制合成及批量供货专案报价。",
-    "submitInquiry": "提交需求"
+    "submitInquiry": "提交需求",
+    "removeFromWishlist": "从愿望列表中删除",
+    "inWishlist": "在愿望列表中"
   },
   "quickEnquiry": {
     "badge": "快速分析与定制咨询",
@@ -738,7 +786,7 @@
     "trustStats": {
       "stat1Title": "24小时快速报价",
       "stat1Desc": "高效的商务与技术响应",
-      "stat2Title": "定制合成实力",
+      "stat2Title": "定制合成",
       "stat2Desc": "具备毫克级至公斤级的合成能力",
       "stat3Title": "全套图谱确证",
       "stat3Desc": "随附 COA、核磁 NMR、液相 HPLC、质谱 MS 与红外 IR"
@@ -755,7 +803,9 @@
     "sending": "正在发送...",
     "sendInquiry": "提交询盘",
     "loginToSendInquiry": "登录以提交询盘",
-    "successMsg": "您的询盘已成功提交！我们将尽快与您联系。"
+    "successMsg": "您的询盘已成功提交！我们将尽快与您联系。",
+    "background": "背景情况",
+    "quantityEG25Mg50Mg": "数量(例如,25毫克,50毫克)"
   },
   "auth": {
     "loginTitle": "欢迎回来",
@@ -801,13 +851,24 @@
     "register": "注册",
     "registering": "正在注册...",
     "alreadyAccount": "已有账户？",
-    "passwordsDoNotMatch": "两次输入的密码不一致"
+    "passwordsDoNotMatch": "两次输入的密码不一致",
+    "benefits": {
+      "highQuality": "高质量",
+      "support": "支持( R)",
+      "documents": "页:1",
+      "globalDelivery": "全球交付",
+      "discreet": "区分( D)",
+      "secure": "安全( E)",
+      "qualityAssured": "质量保证",
+      "highestPurity": "最高纯度",
+      "standards": "标准"
+    }
   },
   "galleryPage": {
     "breadcrumb": "研发设施与图库",
     "badge": "研发设施与实验室展示",
     "title": "国际先进的",
-    "subtitle": "带您走进GLP Pharma Standards位于印度海得拉巴的高等级有机合成实验室、制备色谱室及现代分析中心。",
+    "subtitle": "在GLP Pharma Standards的高密合成化学套件,预配色谱海湾,以及位于印度海得拉巴的分析测试实验室内进行视觉巡演.",
     "card1Title": "有机合成实验室",
     "card1Desc": "配置高风量通风橱与精密控温搅拌系统的多步合成平台",
     "card2Title": "制备级色谱纯化",
@@ -823,7 +884,7 @@
     "expandHighRes": "全屏高清浏览",
     "ctaBadge": "定制合成与杂质分离",
     "ctaTitle": "需要特殊杂质定制合成或精密结构鉴定？",
-    "ctaDesc": "我们的资深有机化学家与分析团队可为您定制合成、分离并提供完整的COA、HPLC、NMR和MS结构确证报告。",
+    "ctaDesc": "我们的海得拉巴研发科学家和最先进的合成设施能够合成、隔离和提供经全面COA、HPLC、NMR和质谱学认证的目标杂质和参考标准。",
     "ctaSubmitBtn": "提交快速询价单",
     "ctaContactBtn": "联系研发实验室团队",
     "photoOf": "/",
@@ -842,21 +903,26 @@
     "ctaFeature2": "完全符合国际监管审计",
     "ctaFeature3": "毫克级至公斤级规模供货",
     "ctaButton": "提交快速定制询盘",
-    "contactLabButton": "联系实验室技术团队"
+    "contactLabButton": "联系实验室技术团队",
+    "rDInfrastructureLaboratoryGallery": "研发基础设施和实验室图片库",
+    "exploreGlpPharmaStandardsStateOfThe": "探索 GLP Pharma Standards印度海得拉巴的先进研究设施、合成化学套件、预色谱仪和分析测试实验室。",
+    "closeEsc": "关闭( Esc)",
+    "previousPhotoLeftArrow": "上一张照片( 左箭头)",
+    "nextPhotoRightArrow": "下一张照片( 右箭头)"
   },
   "careersOpen": {
     "badge": "GLP Pharma 招聘",
     "title": "加入我们快速成长的大家庭",
-    "p1": "GLP Pharma Standards正在寻找积极进取、富有才华、勇于接受挑战并具备出色交付能力的专业人才。",
-    "p2": "如果您渴望在医药化学与分析领域有所作为，热忱欢迎加入GLP Pharma。我们提供透明、灵活的工作机制与广阔的发展舞台。",
-    "notice": "更多岗位即将开放，请持续关注我们的动态。",
+    "p1": "GLP Pharma Standards 正在寻找精力充沛和有才华的人,他们喜欢挑战,想有所作为,并且有取得结果的成绩记录。",
+    "p2": "如果你热衷于改变现状,欢迎你加入 GLP Pharma Standards 家庭 家庭 家庭 我们向你保证,我们将提供一个透明和灵活的工作环境,以平衡工作与生活和才能,从而跨越国界繁荣发展。",
+    "notice": "很快会有更多的职业机会出现. 继续检查... 这可能是你生命中一个激动人心的阶段的开始",
     "sendTo": "投递您的简历至：",
     "sendApp": "将您的个人履历发送至："
   },
   "ourClients": {
     "badge": "值得信赖的合作伙伴",
     "title": "我们的卓越客户",
-    "subtitle": "我们深感自豪能与全球领先的医药研发与制药企业携手合作，提供卓越的医药杂质标准品与技术服务。"
+    "subtitle": "我们自豪地与行业领导人合作,并为世界各地的企业提供顶级药品解决方案。"
   },
   "recentlyViewed": {
     "title": "最近浏览过的产品",
@@ -890,7 +956,12 @@
     "globalComplianceTitle": "全球法规合规",
     "globalComplianceDesc": "ISO、GMP及合规标准",
     "parentApisList": "主要原料药 (API) 列表",
-    "exploreProducts": "浏览产品"
+    "exploreProducts": "浏览产品",
+    "showLess": "显示小点",
+    "readFullOverviewTechnicalDetails": "读取完整概览和技术细节( T)",
+    "ourScientificTeamIsActivelyCataloguingAnd": "我们的科学团队正在积极编目和上传药品参考标准,中间杂质,以及这一类的文献.",
+    "enquireAboutThisCategory": "询问此类",
+    "contactTechnicalTeam": "联系技术小组"
   },
   "productsView": {
     "breadcrumbHome": "首页",
@@ -905,7 +976,19 @@
     "catNo": "货号",
     "casNumber": "CAS 号",
     "molFormula": "分子式",
-    "molWeight": "分子量"
+    "molWeight": "分子量",
+    "foundOne": "找到 {{total}} 个产品",
+    "foundMany": "找到 {{total}} 个产品",
+    "searchResultsFor": "“{{query}}”的搜索结果",
+    "impuritiesStandards": "{{group}} 杂质及标准品 | {{category}}",
+    "searchResultsForPharmaceuticalImpurityStandardsMatching": "GLP Pharma Standards 药物杂质标准品中与“{{query}}”匹配的搜索结果。",
+    "buyHighPurityImpurityStandardsMetabolitesAnd": "在 GLP Pharma Standards 的“{{category}}”类别中选购高纯度 {{group}} 杂质标准品、代谢物和分析对照品。",
+    "exploreOurExtensiveRangeOfHighQuality": "了解我们丰富的优质 {{title}} 杂质和对照品；这些产品专为支持准确的分析检测和药物研究而开发。",
+    "workingOnThisProductsCategory": "从事这一类产品的工作",
+    "ourScientificTeamIsActivelyCataloguingAnd": "我国科研团队积极编目和上传高纯度参考标准,杂质,CoA类分析文献. 同时,可根据要求提供定制综合、批量文件和即时供应。",
+    "weCouldnTFindAnyProductsMatching": "我们找不到符合您当前搜索或主动过滤标准的任何产品 。",
+    "resetFilters": "重置过滤器",
+    "isotope": "同位素"
   },
   "productDetails": {
     "breadcrumbHome": "首页",
@@ -944,7 +1027,82 @@
     "enterEmail": "输入您的电子邮箱",
     "enterPhone": "输入联系电话",
     "enterPoNumber": "输入采购订单号或参考编号",
-    "requirementDetails": "请详细说明您的需求规格、所需数量、预期用途等。"
+    "requirementDetails": "请详细说明您的需求规格、所需数量、预期用途等。",
+    "supplyDescription": "GLP Pharma Standards 提供 {{name}} | {{cas}}，附完整的分析和表征数据以及详细的 COA。本产品将按客户要求提供定制包装规格。欲了解详情，请联系我们。",
+    "secureCheckout": "您的信息是安全的, 只能用于处理您的离职请求 。",
+    "loadingProduct2": "正在装入产品...",
+    "weCouldnTFindTheProductDetails": "我们找不到你要找的产品细节 可能已经移动或移除。",
+    "browseAllProducts": "浏览所有产品",
+    "glpPharmaProductDetailsProductCatNo": "GLP Pharma 产品详情:\n\n产品: {{name}}\n目录号: {{catalogue}}\nCAS 号: {{cas}}\n分子式: {{formula}}\n分子量: {{weight}}\n类别: {{category}}\nAPI 系列: {{family}}\n供货状态: {{availability}}\n\n查看产品: {{url}}",
+    "removeFromCompare": "从比较中删除",
+    "highPurityWithCertifiedAnalyticalDocumentationCoa": "高纯度{{type}}：{{cleanName}}{{cas}}，附经认证的分析文件（COA/MSDS）。由 GLP Pharma Standards 供应。",
+    "nbspCasNbsp": "& nbsp;\\\\\\\\\\ CAS : nbsp; (N) (中文(简体) )",
+    "pleaseProvideTheDocumentForCatNo": "请提供 {{name}}（目录号：{{catalogue}}，CAS：{{cas}}）的 {{reqDoc}} 文件。",
+    "logIn": "登录",
+    "interestedInThisProduct": "对这个产品感兴趣吗?",
+    "getCustomPricingVerifiedBatchAvailabilityCoa": "获得自定义定价、经核实的批量可用性、COA/MSDS文档和批量订单报价。",
+    "iupacName": "IUPAC 名称",
+    "alternateCas": "候补 CAS",
+    "synonyms": "同义词",
+    "purityHplcGcLcms": "纯度(HPLC/GC/LCMS)",
+    "countryOfOrigin": "原产国",
+    "analyticalDataIncluded": "分析数据包含",
+    "glpPharmaStandardsProvides": "GLP Pharma Standards 提供",
+    "with1hNmrD2oExchangeMassHplc": "与 1H-NMR / D2O 交换器,质量,HPLC / GC,IR, TGA / 湿度内容和分析证书(COA)的概率. 这种定性数据符合监管准则。",
+    "additionalDataLike13cNmr2dNmr": "如有需要，可提供 13C-NMR、2D NMR、COSY、GC-MS / LC-MS、CHNS、SOR、XRD、结构解析报告（SER）等补充资料。",
+    "usageNote": "使用说明",
+    "thisProductIsForLaboratoryResearchAnd": "本产品仅供实验室、研究和分析使用。不得用于人或动物的诊断、治疗或食用。",
+    "disclaimer": "免责声明",
+    "thePaslProductInformationReflectsExistingKnowledge": "PASL产品信息反映了网页创建时已有的知识. 采购人或用户负责在订购时核实物品的准确性,因为规格可不经通知而更改。",
+    "relatedProducts": "相关产品",
+    "removeFromCompare2": "从比较中删除",
+    "addToCompare2": "添加到比较",
+    "moreInfo": "更多信息",
+    "productApplicationsRegulatorySearchTerms": "产品应用程序和监管搜索术语",
+    "usefulProductSupplierAndRegulatorySearchTerms": "本参考标准有用的产品、供应商和监管搜索条款。",
+    "buyHighQualityCas": "购买优质 CAS {{cas}}",
+    "purchaseCas": "采购 CAS {{cas}}",
+    "casSuppliers": "CAS {{cas}} 供应商",
+    "casManufacturers": "CAS {{cas}} 生产商",
+    "casPrice": "CAS {{cas}} 价格",
+    "orderCas": "订购 CAS {{cas}}",
+    "enquireCas": "咨询 CAS {{cas}}",
+    "casCost": "CAS {{cas}} 费用",
+    "casSupplier": "CAS {{cas}} 供应商",
+    "casDistributor": "CAS {{cas}} 经销商",
+    "casForMethodValidation": "用于方法验证的 CAS {{cas}}",
+    "casForAndaFiling": "用于 ANDA 申报的 CAS {{cas}}",
+    "casForForcedDegradationStudies": "用于强制降解研究的 CAS {{cas}}",
+    "casIdentificationStandards": "CAS {{cas}} 鉴别标准品",
+    "casForDmfFiling": "用于 DMF 备案的 CAS {{cas}}",
+    "casReferenceStandard": "CAS {{cas}} 对照品",
+    "buyHighQuality": "购买优质 {{name}}",
+    "purchase": "采购 {{name}}",
+    "suppliers": "{{name}} 供应商",
+    "manufacturers": "{{name}} 生产商",
+    "price": "{{name}} 价格",
+    "order": "订购 {{name}}",
+    "enquire": "咨询 {{name}}",
+    "cost": "{{name}} 费用",
+    "supplier": "{{name}} 供应商",
+    "distributor": "{{name}} 经销商",
+    "forMethodValidation": "用于方法验证的 {{name}}",
+    "forAndaFiling": "用于 ANDA 申报的 {{name}}",
+    "forForcedDegradationStudies": "用于强制降解研究的 {{name}}",
+    "identificationStandards": "{{name}} 鉴别标准品",
+    "forDmfFiling": "用于 DMF 备案的 {{name}}",
+    "referenceStandard": "{{name}} 对照品",
+    "pleaseLogInOrCreateAnAccount": "请登录或创建账户以安全下载",
+    "logInToDownload": "要下载的日志",
+    "createAnAccount": "创建账户",
+    "checkoutRequest": "退出请求",
+    "poNumberRefNumber": "PO编号/参考文献. 数目",
+    "productInInquiry": "正在调查的产品",
+    "processingCheckout": "正在处理取出...",
+    "proceedToCheckout": "继续取出",
+    "loginForDocument": "请登录以下载 {{document}}。",
+    "familyStandards": " | {{family}} 标准品",
+    "tierRequest": "我想询问 {{unit}} 的 {{name}}（CAS：{{cas}}）的报价。"
   },
   "chatbot": {
     "assistantTitle": "GLP 智能助理",
@@ -955,7 +1113,23 @@
     "sendMessage": "发送消息",
     "viewProductDetails": "查看完整产品详情",
     "relatedImpurities": "相关杂质与对照品：",
-    "searchingDatabase": "正在检索 GLP 数据库..."
+    "searchingDatabase": "正在检索 GLP 数据库...",
+    "glpAssistant": "GLP 助理人员",
+    "aiImpurityProductSearch": "AI 不规则搜索和产品搜索",
+    "startNewChat2": "开始新聊天",
+    "targetProduct": "目标产品",
+    "clickToAskAiOrView": "点击可询问 AI 或视图",
+    "askAbout": "询问 {{name}}",
+    "suggestedQuestions": "建议的问题:",
+    "openAiChatbot": "打开 AI 聊天台",
+    "askGlpAiAssistant": "询问 GLP AI 助理! 助理人员!",
+    "helloIAmTheGlpPharmaAi": "哈啰! 我是**GLP Pharma AI助理**。\n\n问我药品杂质标准,API杂质,目录编号,或CAS编号.",
+    "hereIsTheRequestedInformation": "以下是所要求的信息。",
+    "sorryIEncounteredAnIssueConnectingTo": "对不起,我遇到一个问题 连接到AI助理。 请确认您的联系或联系到我们的团队 。 **info@glppharmastandards.com**。",
+    "atenololImpurities": "Atenolol 杂质",
+    "paracetamolImpurities": "Paracetamol 杂质",
+    "dabigatranImpurities": "Dabigatran 杂质",
+    "tellMeMore": "请详细介绍 {{name}}"
   },
   "validation": {
     "required": "必填",
@@ -965,6 +1139,522 @@
     "agreeTerms": "我同意",
     "termsAndConditions": "服务条款",
     "and": "和",
-    "privacyPolicy": "隐私政策"
+    "privacyPolicy": "隐私政策",
+    "fillField": "请填写此字段。",
+    "chooseOption": "请选择列表中的一项。",
+    "checkBox": "如要继续，请勾选此框。",
+    "emailAddress": "请输入电子邮箱地址。"
+  },
+  "catalogueGuides": {
+    "api-impurities-and-reference-standards": {
+      "title": "API 不规则和药品参考标准",
+      "subtitle": "药物研究和质量控制的可靠分析材料",
+      "paragraphs": [
+        "API杂质是有害的化学物质,可能存在于活性药物成分中(APIs)或成品药品。 这些杂质可能源于起始材料、合成中间体、副反应、降解途径、制造工艺或储存条件。",
+        "药品杂质的识别、定性和控制对于维持药物质量、确定杂质规格和支持遵守管制至关重要。",
+        "药品杂质参考标准是分析测试中用于识别、量化和监测特定杂质的特征化合物。 它们在杂质剖析,分析方法开发,方法验证,稳定性指示研究和常规质量控制等方面发挥着重要作用.",
+        "对于API厂商,这些标准支持与工艺相关的杂质调查和杂质控制策略. 对于配方制造商来说,它们有助于评价降解产品和监测产品稳定性。 CROs 以及分析实验室使用杂质标准制定和验证方法,如HPLC、UPLC、GC和LC-MS。",
+        "GLP Pharma Standards 提供了广泛的API杂质、降解杂质、与工艺有关的杂质、药物参考标准、工作标准和二级标准。",
+        "根据产品可得性和要求,向我们的化合物提供一份分析证书和有关分析特征数据。 我们还对商业上不易获得的杂质进行定制综合、隔离和定性。",
+        "GLP Pharma Standards 提供符合USP、EP、BP、IP、JP和其他主要药剂厂的杂质参考标准。",
+        "探索下方的API隐含物和药品参考标准."
+      ],
+      "ctaText": "探索我们的 API 隐性与参考标准目录"
+    },
+    "nitroso-impurities": {
+      "title": "硝胺杂质和NDSRI参考标准",
+      "subtitle": "追踪-诱发性不稳定性评估的高纯度标准",
+      "paragraphs": [
+        "硝胺杂质(Nitrosamine impulitys)是一类含有N-nitroso功能组(-N=O)的化学化合物,与一个矿体结合. 当亚胺在药物合成,配体,或储存过程中与硝化物反应,如酸性条件下的亚硝酸盐,它们可以形成.",
+        "这一类包括与API或其碎片结构相关的小分子硝基胺和硝基胺药物相关物质的缺陷(NDSRIs)——硝基胺。"
+      ],
+      "specialSection": {
+        "heading": "为什么 FDA 其他全球卫生机构 特别针对硝胺?",
+        "paragraphs": [
+          "硝基胺按以下分类: US FDA,EMA等全球卫生机构在\"关注之库\"下因其异常高的突变性强和致癌性强,甚至处于极低的纳米水平. 由于这种风险,它们受到严格的限制,严格的风险评估,以及药品的痕量分析测试。",
+          "制药厂商和分析实验室使用硝胺参考标准进行方法开发,痕量分析,杂质鉴定,确认检测,以及监管提交.",
+          "GLP Pharma Standards提供专门的硝基胺杂质标准和NDSRI研究化合物,包括具有完整分析特征的复合硝基胺的定制合成. 我们还支持对硝胺的形成进行研究,并进行有针对性的研究和记录分析结果。"
+        ]
+      },
+      "ctaText": "探索我国的硝胺杂质和NDSRI标准"
+    },
+    "peptides": {
+      "title": "苯丙胺和苯丙胺相关不纯度标准",
+      "subtitle": "复杂eptide治疗方法的精确参考标准",
+      "paragraphs": [
+        "肽是氨基酸通过肽键连接而成的化合物,广泛用于药物研究,治疗发展和生化应用.",
+        "由于即使是小的变化也会影响疗效和免疫力,所以在肽类中的不规则控制至关重要. 在合成、净化、配制或储存过程中,可能会出现与受eptide有关的杂质。 这些可能包括删除序列,插入序列,截断肽,氧化肽,去化产物和其他结构上修改的肽变体.",
+        "精准地定性肽杂质对于分析方法的开发,杂质剖析和药物质量评估十分重要.",
+        "GLP Pharma Standards 提供与肽有关的杂质标准,经过修改的肽,定制合成的肽类研究化合物,肽类碎片和删除序列,以支持制药厂商,生物技术公司和研究实验室.",
+        "我们的能力包括利用适当的分析技术,包括色谱学和质谱学方法,开发选定的复杂偶联杂质及其特性。"
+      ],
+      "ctaText": "探索 Peptide 和 Peptide 隐性标准"
+    },
+    "isotope-labelled-compounds": {
+      "title": "稳定同位素标签化合物",
+      "subtitle": "高级分析研究的精密材料",
+      "paragraphs": [
+        "稳定同位素标签化合物是指将一个或多个原子替换为稳定同位素的分子,如脱氧基(2H),碳-13(13C),氮-15(15N)或氧-18(18O).",
+        "这些化合物在LC-MS/MS和GC-MS分析,生物分析方法开发,药效动力学研究,代谢研究和定量分析测试中被广泛用作内部标准.",
+        "稳定的同位素标签内部标准可以帮助补偿样品制备损失、矩阵效应和仪器响应的变异,从而提高分析可靠性。",
+        "GLP Pharma Standards 提供选定的稳定同位素标签药品化合物、杂质标准和定制的研究分子。 我们的能力包括提供和自定义合成标注的化合物,用于专门的分析应用。"
+      ],
+      "ctaText": "探索稳定同位素标签化合物"
+    },
+    "metabolites": {
+      "title": "药物代谢物和代谢物参考标准",
+      "subtitle": "支持药物代谢和生物分析研究",
+      "paragraphs": [
+        "药物代谢物是药物在生物系统内发生化学或酶转化时形成的化合物. 代谢可以通过氧化,还原,水解,共聚等生化途径产生结构上的改性化合物.",
+        "代谢物参考标准对于药物代谢研究,药效动力学调查,代谢物鉴定,生物分析方法的开发和分析特征鉴定等都是有价值的.",
+        "GLP Pharma Standards 供应选定的药物代谢物、与代谢物有关的杂质和定制的代谢物研究化合物,用于药物和合同研究应用。",
+        "我们的技术能力支持合成和定性复杂的代谢物结构,包括选定的氧化、羟基化、脱甲基化和其他生物转化产物。"
+      ],
+      "ctaText": "探索药物代谢物和代谢物标准"
+    },
+    "cro-molecules": {
+      "title": "CRO 分子和专用合同研究项目",
+      "subtitle": "定制分子研究和全时项目支持",
+      "paragraphs": [
+        "GLP Pharma Standards 为合同研究组织、制药公司和专门的化学研究小组提供定制分子合成和专用研究支助。",
+        "我们开展的项目涉及:复杂的有机分子、研究中间体、不规则化合物和其他定制的化学结构。 所有项目都根据客户的具体要求、目标结构、数量和时间表执行。"
+      ],
+      "specialSection": {
+        "heading": "专职全时工作FT项目支助",
+        "paragraphs": [
+          "除个别化合物合成外, GLP Pharma Standards 为长期方案提供专门的全时研究支助,这些方案需要重点合成化学专门知识、技术协调和保密项目执行。"
+        ],
+        "subheading": "为啥要与GLP合作做CRO项目?",
+        "points": [
+          "专门化工团队为您的项目服务",
+          "机密 & IP 保护执行",
+          "定期技术更新",
+          "灵活参与模式"
+        ]
+      },
+      "ctaText": "探索我们的CRO分子"
+    },
+    "phyto-chemicals": {
+      "title": "植物化学和天然产品参考标准",
+      "subtitle": "自然产品分析研究材料",
+      "paragraphs": [
+        "植物化学是植物中发现的自然产生的化学成分. 这些物质包括烷基、氟化碳、三硝基、甘油脂、酚类化合物和其他类天然物质。",
+        "这些化合物被用于天然产品研究,植物学分析,植物化学剖面分析,分析方法的开发以及植物衍生材料的质量评估.",
+        "GLP Pharma Standards 为制药、分析和学术研究应用提供选定的植物化学参考材料和天然产品研究化合物。",
+        "我们的提议支持对植物衍生的化学成分进行鉴定、定性和定量分析。"
+      ],
+      "ctaText": "探索植物化学和天然产品标准"
+    },
+    "intermediates": {
+      "title": "医药中间体和复杂有机分子",
+      "subtitle": "药物研究和合成高级中级人员",
+      "paragraphs": [
+        "药物中间体是活性药物成分和其他复杂有机分子多步骤合成过程中产生的化学化合物.",
+        "复杂的中间体可能需要专门的反应设计,多步合成,立体化学控制以及先进的净化技术.",
+        "GLP Pharma Standards 提供一系列的药物中间体,并有能力开发和供应结构复杂、先进和量身定制的中间体,用于药物研究和工艺开发。",
+        "我们支持分子结构具有挑战性的客户,包括手性、异环性、高强度中间体和需要专门合成方法的化合物,但须视技术可行性而定。"
+      ],
+      "ctaText": "探索我们的药物中间点"
+    },
+    "catalysts": {
+      "title": "医药和化学研究催化剂",
+      "subtitle": "支持高效和选择性化学合成",
+      "paragraphs": [
+        "催化剂是加速化学反应而不在整体反应中消耗的物质. 它们对于制药工艺的开发、有机合成和特种化学化合物的制造至关重要。",
+        "催化剂可以提高反应效率,选择性,转化和过程性能. 根据应用的不同,它们可能被用于氢化,氧化,还原,交叉偶联和不对称合成.",
+        "GLP Pharma Standards 提供选定的催化剂和与催化剂有关的研究材料,用于医药和特殊化学用途。",
+        "我们支持研究实验室和流程开发小组提供适合其合成研究要求的材料,但须视技术可行性和可得性而定。"
+      ],
+      "ctaText": "探索催化剂和研究化学品"
+    },
+    "fine-chemicals": {
+      "title": "精细化学品和专门研究化学品",
+      "subtitle": "基于订单的研究和工业应用供应",
+      "paragraphs": [
+        "精细化学品是制造或供应的高价值化学物质,符合药品研究、化学合成和实验室开发方面专门应用的既定规格。",
+        "GLP Pharma Standards 可根据客户要求、产品供应情况和技术可行性,在订单供应的基础上提供选定的精细化学品和特色研究化合物。",
+        "请将您的结构 / CAS / 规格, 我们将评估可行性, 时间表和定价 。",
+        "我们的供货支助包括各种有机化合物、特异性试剂以及化学和制药开发中使用的研究化学品。"
+      ],
+      "ctaText": "关于精细化学品的询问"
+    },
+    "agro-chemicals": {
+      "title": "农用化学品和农业研究化合物",
+      "subtitle": "农业化学研究应用定制供应",
+      "paragraphs": [
+        "农用化学包括农业化学中使用或调查的化学物质,作物保护研究,以及相关的分析应用.",
+        "农用化学研究可能涉及活性化合物,合成中间体,降解产物,杂质参考材料,以及其他特有化学物质.",
+        "GLP Pharma Standards 可按订单供应:农用化学品 -- -- 活性成分、中间体、杂质以及农用化学品研发和分析测试的参考标准。",
+        "我们支持作物保护产品的配方开发、残留物研究和监管数据生成。",
+        "供应须遵守产品供应、管理要求和技术可行性。"
+      ],
+      "ctaText": "关于农用化学研究材料的询问"
+    },
+    "phytochemicals": {
+      "title": "植物化学和天然产品参考标准",
+      "subtitle": "自然产品分析研究材料",
+      "paragraphs": [
+        "植物化学是植物中发现的自然产生的化学成分. 这些物质包括烷基、氟化碳、三硝基、甘油脂、酚类化合物和其他类天然物质。",
+        "这些化合物被用于天然产品研究,植物学分析,植物化学剖面分析,分析方法的开发以及植物衍生材料的质量评估.",
+        "GLP Pharma Standards 为制药、分析和学术研究应用提供选定的植物化学参考材料和天然产品研究化合物。",
+        "我们的提议支持对植物衍生的化学成分进行鉴定、定性和定量分析。"
+      ],
+      "ctaText": "探索植物化学和天然产品标准"
+    }
+  },
+  "galleryPhotos": {
+    "photo1": {
+      "title": "精密化学提取和溶液分析",
+      "description": "在我们的分析测试套件中,使用校准的体积玻璃器皿进行定量化学评价和相位分离.",
+      "category": "分析测试和湿化学",
+      "badge": "分析套件"
+    },
+    "photo2": {
+      "title": "微平面和彩色度分析",
+      "description": "在严格的标准测试协议下进行不规则样品制备和体积测定.",
+      "category": "质量控制和鉴定",
+      "badge": "质量控制"
+    },
+    "photo3": {
+      "title": "扶轮真空蒸发和溶剂回收",
+      "description": "控制低温溶剂蒸馏,确保热敏感API杂质和中间体的完整性.",
+      "category": "有机合成和隔离",
+      "badge": "综合实验室"
+    },
+    "photo4": {
+      "title": "高精度量子试剂",
+      "description": "注意对杂质参考材料进行定量配位和试剂标准化.",
+      "category": "分析测试和质量保证",
+      "badge": "湿化学"
+    },
+    "photo5": {
+      "title": "多学科研究与发展科学研究小组",
+      "description": "高级合成化学家和分析研究者审查我们现代烟雾罩湾前的合成途径.",
+      "category": "研发基础设施与协作",
+      "badge": "研究小组"
+    },
+    "photo6": {
+      "title": "化学品假面罩反应工作站",
+      "description": "配有数字磁加热搅拌器、回流冷凝器和高流式升降机,用于安全反应处理。",
+      "category": "有机合成和反应监测",
+      "badge": "富梅胡德湾"
+    },
+    "photo7": {
+      "title": "数字 pH 和 电子分析仪",
+      "description": "跨越水和有机反应基质的高精度pH和电化学验证.",
+      "category": "仪器和QC测试",
+      "badge": "仪器"
+    },
+    "photo8": {
+      "title": "自动扶轮机抖动和凝固装置",
+      "description": "高级真空控制旋转蒸发,使克到多克批量的高纯度化合物浓度得以实现.",
+      "category": "工艺化学和溶剂剥离",
+      "badge": "蒸馏套件"
+    },
+    "photo9": {
+      "title": "准备列色谱和纯化",
+      "description": "静态相柱分解隔离微量异构体和复杂的杂质,达到 >95-98%的化学纯度.",
+      "category": "纯化和追踪不透明隔离",
+      "badge": "净化实验室"
+    },
+    "photo10": {
+      "title": "自动闪存色谱工作站",
+      "description": "数字触控屏幕分数集器,自动梯度升降和 UV 用于快速、可重复的化合物净化的探测器。",
+      "category": "高级色谱学和隔离",
+      "badge": "闪光色谱法"
+    },
+    "photo11": {
+      "title": "准备分离和闪光色谱实验室",
+      "description": "由溶剂库和专用分析柱支撑的自动闪光净化仪器全长板视角.",
+      "category": "高级色谱学和隔离",
+      "badge": "预备实验室"
+    },
+    "photo12": {
+      "title": "物理和光学分析检查站",
+      "description": "专门的光学和热测试仪器,确保每个合成标准都有严格的物理参数核查。",
+      "category": "光谱化和物理特征化",
+      "badge": "字符化"
+    }
+  },
+  "catalogueCopy": {
+    "metabolites": {
+      "subtitle": "支持药物代谢、药理学和生物分析研究",
+      "description": "GLP Pharma Standards 供应选定的药物代谢物、与代谢物有关的杂质和定制的代谢物研究化合物,用于药物和合同研究应用。 我们的技术能力支持合成和定性复杂的代谢物结构,包括选定的氧化、羟基化、脱甲基化和其他生物转化产物。"
+    },
+    "cro-molecules": {
+      "description": "我们开展的项目涉及:复杂的有机分子、研究中间体、不规则化合物和其他定制的化学结构。 所有项目都根据客户的具体要求、目标结构、数量和时间表执行。",
+      "description2": "专职全时工作FT项目支助:",
+      "description3": "• 专门从事项目工作的化学小组",
+      "description4": "• 保密和IP保护的执行",
+      "description5": "• 定期进行技术更新和项目里程碑跟踪",
+      "description6": "• 灵活参与模式"
+    },
+    "intermediates": {
+      "description": "药物中间体是活性药物成分和其他复杂有机分子多步骤合成过程中产生的化学化合物. 复杂的中间体可能需要专门的反应设计,多步合成,立体化学控制以及先进的净化技术.",
+      "description2": "GLP Pharma Standards 提供一系列的药物中间体,并有能力开发和供应结构复杂、先进和量身定制的中间体,用于药物研究和工艺开发。 我们支持分子结构具有挑战性的客户,包括手性、异环性、高强度中间体和需要专门合成方法的化合物,但须视技术可行性而定。"
+    },
+    "groups": {
+      "apisAndIntermediates": "APIs 和 中级"
+    },
+    "fine-chemicals": {
+      "description": "GLP Pharma Standards 根据客户要求、产品供应情况和技术可行性,在订单供应的基础上提供选定的精细化学品和特殊研究化合物。 发送您的结构,CAS号码,或规格, 我们将评估可行性,时间表,和定价。 我们的供货支助包括各种有机化合物、特异性试剂以及化学和制药开发中使用的研究化学品。"
+    },
+    "agro-chemicals": {
+      "subtitle": "农业化学研究、作物保护和残余物分析的定制供应",
+      "description": "农用化学包括农业化学中使用或调查的化学物质,作物保护研究,以及相关的分析应用. 农用化学研究可能涉及活性化合物,合成中间体,降解产物,杂质参考材料,以及其他特有化学物质.",
+      "description2": "GLP Pharma Standards 按订单供应:农用化学品 -- -- 活性成分、中间体、杂质、以及农用化学品研发和分析测试的参考标准。 我们支持作物保护产品的配方开发、残留研究和监管数据生成,但须视产品供应情况、监管要求和技术可行性而定。"
+    },
+    "catalysts": {
+      "subtitle": "支持高效、高转化和选择性化学合成",
+      "description": "催化剂可以提高反应效率,选择性,转化性能和过程性能. 根据应用的不同,它们可能被用于氢化,氧化,还原,交叉偶联和不对称合成.",
+      "description2": "GLP Pharma Standards 提供选定的催化剂和与催化剂有关的研究材料,用于医药和特殊化学用途。 我们支持研究实验室和流程开发小组提供适合其合成研究要求的材料,但须视技术可行性和可得性而定。"
+    },
+    "phyto-chemicals": {
+      "subtitle": "天然产品分析和植物分析研究材料",
+      "description": "GLP Pharma Standards 为制药、分析和学术研究应用提供选定的植物化学参考材料和天然产品研究化合物。 我们的提议支持对植物衍生的化学成分进行鉴定、定性和定量分析。"
+    },
+    "peptides": {
+      "description": "由于即使是小的变化也会影响疗效和免疫力,所以在肽类中的不规则控制至关重要. 在合成、净化、配制或储存过程中,可能会出现与受eptide有关的杂质。 这些可能包括删除序列,插入序列,截断肽,氧化肽,去化产物和其他结构上修改的肽变体. 精准地定性肽杂质对于分析方法的开发,杂质剖析和药物质量评估十分重要.",
+      "description2": "GLP Pharma Standards 提供与肽有关的杂质标准,经过修改的肽,定制合成的肽类研究化合物,肽类碎片和删除序列,以支持制药厂商,生物技术公司和研究实验室. 我们的能力包括利用适当的分析技术,包括色谱学和质谱学方法,开发选定的复杂偶联杂质及其特性。"
+    },
+    "isotope-labelled-compounds": {
+      "subtitle": "高级分析和生物分析研究的精确内部标准",
+      "description": "这些化合物在LC-MS/MS和GC-MS分析,生物分析方法开发,药效动力学研究,代谢研究和定量分析测试中被广泛用作内部标准. 稳定同位素标签的内部标准有助于补偿样品制备损失、矩阵效应和仪器反应的变化,从而提高分析可靠性。"
+    },
+    "nitroso-impurities": {
+      "description": "硝胺杂质(Nitrosamine impulitys)是一类含有N-nitroso功能组(-N=O)的化学化合物,与一个矿体结合. 当亚胺在药物合成,配体,或储存过程中与硝化物反应,如酸性条件下的亚硝酸盐,它们可以形成. 这一类包括与API或其碎片结构相关的小分子硝基胺和硝基胺药物相关物质的缺陷(NDSRIs)——硝基胺。",
+      "description2": "为什么是 US FDAEMA, 以及全球卫生机构, 特别是硝胺?"
+    },
+    "api-impurities-and-reference-standards": {
+      "description": "API杂质是有害的化学物质,可能存在于活性药物成分中(APIs)或成品药品。 这些杂质可能源于起始材料、合成中间体、副反应、降解途径、制造工艺或储存条件。 药品杂质的识别、定性和控制对于维持药物质量、确定杂质规格和支持遵守管制至关重要。",
+      "description2": "GLP Pharma Standards 提供了广泛的API杂质、降解杂质、与工艺有关的杂质、药物参考标准、工作标准和二级标准。 根据产品可得性和要求,向我们的化合物提供一份分析证书和有关分析特征数据。 我们还对商业上不易获得的杂质进行定制综合、隔离和定性。"
+    }
+  },
+  "catalogueValues": {
+    "offWhiteToPaleYellowWaxySolid": "类白色至淡黄色蜡状固体",
+    "paleYellowSolid": "淡黄色固体",
+    "offWhiteToPaleYellowSemiSolid": "类白色至淡黄色半固体至固体",
+    "colorlessLowMeltingSolid": "无色低熔点固体",
+    "paleYellowToPaleBrownOilyLiquid": "淡黄色至淡棕色油状液体",
+    "offWhiteToPaleYellowColorSolid": "类白色至淡黄色固体",
+    "whiteToOffWhiteColorPowder": "白色至类白色粉末",
+    "paleYellowToYellowSolid": "淡黄色至黄色固体",
+    "yellowToBrownColorSolid": "黄色至棕色固体",
+    "paleBeigeToDarkBrownColorSolid": "淡米色至深棕色固体",
+    "offWhiteToWhiteColourSolid": "类白色至白色固体",
+    "palePurpleToBlueshGreenColorSolid": "淡紫色至蓝绿色固体",
+    "storeAt2CTo8C": "于 2°C 至 8°C 储存。避光防潮。",
+    "paleYellowToColorlessLiquid": "淡黄色至无色液体",
+    "whiteToBrownColorSolid": "白色至棕色固体",
+    "whiteToOffWhiteLowMeltingSolid": "白色至类白色低熔点固体至固体",
+    "whiteToOffWhiteCrystalSolidTo": "白色至类白色结晶固体至半固体",
+    "yellowSolid": "黄色固体",
+    "colorLessToPaleYellowColorLiquid": "无色至淡黄色液体",
+    "whiteToOffWhiteColorHygroscopicSolid": "白色至类白色吸湿性固体",
+    "metabolite": "代谢物",
+    "offWhiteToGrayColorHygroscopicSolid": "类白色至灰色吸湿性固体",
+    "offWhiteToWhiteColorPowder": "类白色至白色粉末",
+    "offWhiteToPaleYellowSolid": "类白色至淡黄色固体",
+    "whiteToOffWhiteColorHygroscopicSolid2": "白色至类白色吸湿性固体",
+    "20CRefrigerator": "-20°C 冷冻保存",
+    "offWhiteColorSolidToPaleYellow": "类白色至淡黄色固体",
+    "offWhiteToPaleYellowHygroscopicSolid": "类白色至淡黄色吸湿性固体",
+    "paleYellowToPaleBrownColorSolid": "淡黄色至淡棕色固体",
+    "paleBrownToLightBeigeSolid": "淡棕色至浅米色固体",
+    "offWhiteToWhiteSolid": "类白色至白色固体",
+    "lightYellowToPaleBrownColorSolid": "浅黄色至淡棕色固体",
+    "yellowToPaleYellowColorLiquid": "黄色至淡黄色液体",
+    "offWhiteSolid": "类白色固体",
+    "paleYellowToOffWhiteColorSolid": "淡黄色至类白色固体",
+    "paleYellowToPaleBrownColorHygroscopic": "淡黄色至淡棕色吸湿性固体",
+    "underSynthesis": "合成中",
+    "paleYellowToYellowColorGummyLiquid": "淡黄色至黄色胶状液体",
+    "offWhiteToWhiteColorSolid": "类白色至白色固体",
+    "paleYellowToYellowColorLiquid": "淡黄色至黄色液体",
+    "paleBrownToBrownColorLiquid": "淡棕色至棕色液体",
+    "paleBrownToBrownColorLowMelting": "淡棕色至棕色低熔点固体",
+    "stableIsotope": "稳定同位素",
+    "colorlessToPaleYellowColorLiquid": "无色至淡黄色液体",
+    "colorLessToPaleYellowColorOil": "无色至淡黄色油状物",
+    "offWhiteColorSolid": "类白色固体",
+    "whiteToPaleYellowColorSolid": "白色至淡黄色固体",
+    "peptideImpurity": "肽类杂质",
+    "offWhiteToWhiteColorSolid2": "类白色至白色固体",
+    "colorLessToPaleYellowLiquid": "无色至淡黄色液体",
+    "brownToLightBrownColorSolid": "棕色至浅棕色固体",
+    "colorLessToPaleYellowThickOil": "无色至淡黄色稠油状物",
+    "yellowToPaleBrownColorSolid": "黄色至淡棕色固体",
+    "orangeToBrownColorLiquid": "橙色至棕色液体",
+    "offWhiteToPaleBrownColorSolid": "类白色至淡棕色固体",
+    "colourlessGel": "无色凝胶",
+    "offWhiteToPaleBrownColorSolid2": "类白色至淡棕色固体",
+    "offWhiteToWhiteColorSolid3": "类白色至白色固体",
+    "whiteToPaleBeigeSolid": "白色至淡米色固体",
+    "offWhiteToPaleYellowSolid2": "类白色至淡黄色固体",
+    "offWhiteToWhiteColorPowder2": "类白色至白色粉末",
+    "whiteToOffWhiteColorSemiSolid": "白色至类白色半固体",
+    "paleYellowToYellowColorLiquidTo": "淡黄色至黄色液体至低熔点固体",
+    "28CRefrigeratorUnderInertAtmosphere": "2-8°C 冷藏，惰性气氛保护",
+    "28CHygroscopicUnderInertAtmosphere": "2-8°C，有吸湿性，惰性气氛保护",
+    "paleBrownToBrownColorSolid": "淡棕色至棕色固体",
+    "brownToPaleBrownColorSolid": "棕色至淡棕色固体",
+    "paleYellowToOrangeColorLiquid": "淡黄色至橙色液体",
+    "offWhiteToYellowColorSolid": "类白色至黄色固体",
+    "redColorSolid": "红色固体",
+    "28CRefrigerator": "2-8°C 冷藏",
+    "yellowToGreenColorSolid": "黄色至绿色固体",
+    "paleYellowToYellowColorStickyLiquid": "淡黄色至黄色黏性液体",
+    "offWhiteToPaleYellowColorHygroscopic": "类白色至淡黄色吸湿性胶状固体",
+    "whiteToPaleBrownColorSolid": "白色至淡棕色固体",
+    "28CRefrigeratorHandleUnderInert": "2-8°C 冷藏，在惰性气氛下操作",
+    "whiteToOffWhiteColorSolid": "白色至类白色固体",
+    "offWhiteToPaleYellowColorSolid2": "类白色至淡黄色固体至半固体",
+    "darkPinkSolidToRedColorSolid": "深粉色至红色固体",
+    "offWhiteToLightYellowColorSolid": "类白色至浅黄色固体",
+    "paleYellowToBrownColorSolid": "淡黄色至棕色固体",
+    "offWhiteToWhiteColorCrystallineHygroscopic": "类白色至白色吸湿性结晶固体",
+    "paleYellowToYellowColorSolid": "淡黄色至黄色固体",
+    "yellowToPaleYellowColorSolid": "黄色至淡黄色固体",
+    "paleYellowToColorlessClearLiquid": "淡黄色至无色澄清液体",
+    "paleYellowLowMeltingSolid": "淡黄色低熔点固体",
+    "offWhiteToPaleYellowColorSolid3": "类白色至淡黄色固体",
+    "colorlessOil": "无色油状物",
+    "brownColorLiquidToSemiSolid": "棕色液体至半固体",
+    "28CHygroscopicRefrigeratorUnderInert": "2-8°C，有吸湿性，冷藏并以惰性气氛保护",
+    "offWhiteToPaleYellowColorSticky": "类白色至淡黄色黏性液体",
+    "whiteToOffWhiteColorSolid2": "白色至类白色固体",
+    "brownToThickBrownColorSolid": "棕色至浓棕色固体",
+    "yellowToOrangeColorLiquid": "黄色至橙色液体",
+    "whiteSolid": "白色固体",
+    "whiteToOffWhiteColorLowMelting": "白色至类白色低熔点固体",
+    "storeAt2CTo8C2": "于 2°C 至 8°C 在避光干燥处储存",
+    "whiteToOffWhiteSolid": "白色至类白色固体",
+    "offWhiteToLightPinkColorSolid": "类白色至浅粉色固体",
+    "yellowColorSolid": "黄色固体",
+    "brownToDarkBrownColorLiquid": "棕色至深棕色液体",
+    "orangeToDarkOrangeColorSolid": "橙色至深橙色固体",
+    "colorlessToPaleYellowLiquid": "无色至淡黄色液体",
+    "offWhiteToPaleBrownSolid": "类白色至淡棕色固体",
+    "lightBrownToBrownColorSolid": "浅棕色至棕色固体",
+    "offWhiteToPaleBeigeColorSolid": "类白色至淡米色固体",
+    "paleYellowToYellowColorPowder": "淡黄色至黄色粉末",
+    "offWhiteToWhiteColorLowMelting": "类白色至白色低熔点固体",
+    "brownToBlackColorSolid": "棕色至黑色固体",
+    "offWhiteToPaleYellowColorHygroscopic2": "类白色至淡黄色吸湿性固体",
+    "brownToDrackBrownColorLiquid": "棕色至深棕色液体",
+    "yellowToPaleBrownColorLiquid": "黄色至淡棕色液体",
+    "aWhiteToOffWhiteColorPowder": "白色至类白色粉末",
+    "brownToDarkBrownColorSolid": "棕色至深棕色固体",
+    "apiImpurity": "API 杂质",
+    "darkPinkToRedColorSolid": "深粉色至红色固体",
+    "brownToThickBrownColorViscousLiquid": "棕色至浓棕色黏稠液体",
+    "nitrosamineImpurity": "亚硝胺杂质",
+    "whiteToOffWhiteStickyHygroscopicLiquid": "白色至类白色吸湿性黏液",
+    "brownToThickBrownSolid": "棕色至浓棕色固体",
+    "yellowToBrownColorLiquid": "黄色至棕色液体",
+    "solid": "固体",
+    "brownToYellowColorStickyLiquid": "棕色至黄色黏性液体",
+    "whiteToColorlessToLowMeltingSolid": "白色至无色低熔点固体",
+    "whiteToOffWhiteSolid2": "白色至类白色固体",
+    "offWhiteToOffWhiteColorSolid": "类白色至类白色固体",
+    "colorLessLiquidToOffWhiteLow": "无色液体至类白色低熔点固体",
+    "thickLiquid": "稠厚液体",
+    "offWhiteToPaleYellowColorLiquid": "类白色至淡黄色液体",
+    "offWhiteToWhiteColorSolid4": "类白色至白色固体",
+    "offWhiteToWhiteColorCrystallineSolid": "类白色至白色结晶固体",
+    "apiImpurities": "API 隐性",
+    "apiImpuritiesAndReferenceStandards": "API 隐含性和参考标准",
+    "nitrosoImpurities": "亚硝基杂质",
+    "intermediates": "中级",
+    "searchResults": "搜索结果",
+    "document": "文档",
+    "bestValue": "最佳价值",
+    "popular": "大众",
+    "pharmaceuticalReferenceStandards": "药品参考标准",
+    "possibleNitrosoStandards": "可能的硝酸盐标准",
+    "stableIsotopes": "稳定同位素",
+    "standardPack": "标准包",
+    "india": "印度",
+    "ambient": "环境温度",
+    "whitePowder": "白色粉末",
+    "impurityStandard": "杂质标准品",
+    "highQualityPharmaceuticalImpuritiesAndReferenceStandards": "优质药品杂质和参考标准,用于准确的研究和分析."
+  },
+  "compareProducts": {
+    "item": "项目",
+    "items": "项 目",
+    "removeFromCompare": "从比较中删除"
+  },
+  "lifeAtGLP": {
+    "lifeAtGlp1": "在GLP 1的生活",
+    "lifeAtGlp3": "在GLP 3的生活中"
+  },
+  "events": {
+    "glpPharmaStandardsCphiWeAreLive": "GLP Pharma Standards CPHI 我们活着"
+  },
+  "productShareButton": {
+    "glpPharmaProductDetails": "GLP Pharma - 产品细节\n\n",
+    "product": "产品: {{name}}\n",
+    "catNo": "目录号: {{catNo}}\n",
+    "casNo": "CAS 号: {{casNo}}\n",
+    "molFormula": "分子式: {{formula}}\n",
+    "molWeight": "分子量: {{molWeight}}\n",
+    "availability": "供货状态: {{availability}}\n\n",
+    "link": "链接: {{url}}",
+    "shareProduct": "共享产品",
+    "shareOnWhatsapp": "共享于 WhatsApp",
+    "copiedDetails": "复制细节!",
+    "copyDetails": "复制细节"
+  },
+  "logisticsPartners": {
+    "globalReach": "全球覆盖",
+    "ourLogisticsPartners": "我们的后勤伙伴",
+    "weEnsureSafeSecureAndTimelyDelivery": "我们通过全球公认的物流服务网络,确保安全、可靠和及时地向全世界提供我们昂贵的药品。",
+    "logo": "{{brand}} 标志"
+  },
+  "newlySynthesizedProducts": {
+    "previousSlide": "上一张幻灯片",
+    "nextSlide": "下一个幻灯片"
+  },
+  "recentlyViewedWidget": {
+    "recentlyViewedProducts": "最近查看的产品"
+  },
+  "whatsAppButton": {
+    "chatOnWhatsapp": "在 WhatsApp 上聊天",
+    "chatWithUs": "和我们聊天!"
+  },
+  "feedback": {
+    "loginFailed": "登录失败",
+    "googleLoginFailed": "Google 登录失败",
+    "registrationFailed": "注册失败",
+    "clientAlreadyExists": "客户端已经存在",
+    "invalidClientData": "无效的客户端数据",
+    "invalidEmailOrPassword": "无效的电子邮件或密码",
+    "notAuthorizedAccountNotFound": "未授权, 账户未找到",
+    "notAuthorizedInvalidOrExpiredToken": "未获授权、无效或过期的符号",
+    "notAuthorizedNoTokenProvided": "未授权,未提供代号",
+    "networkError": "网络错误",
+    "failedToSubmitInquiry": "提交询问失败",
+    "messageSentSuccessfullyOurTeamWillContact": "信件发送成功 ! 我们的小组很快会联系你的",
+    "failedToSendMessage": "发送消息失败 。",
+    "quoteRequestSubmittedSuccessfully": "引用请求成功提交 !",
+    "failedToSubmitQuoteRequest": "提交引用请求失败 。"
+  },
+  "seo": {
+    "defaultTitle": "药品不规则标准和API不规则 _______________________________________________________________________________________________________________________________________________________________________________________________________________________________________________ GLP Pharma Standards",
+    "defaultDescription": "GLP Pharma Standards 是药品杂质标准的制造商和供应商,API杂质,药物代谢物,硝酸盐杂质,参考标准和定制分子.",
+    "socialDescription": "优质药品杂质标准,API杂质,药物代谢物,参考标准,定制分子和专业化药品研究解决方案.",
+    "twitterDescription": "制药杂质标准的制造商和供应商,API杂质,代谢物,参考标准和定制合成分子.",
+    "organizationDescription": "GLP Pharma Standards是一家基于研究的制药公司,专门研究药物杂质标准,API杂质,药物代谢物,参考标准,硝酸杂质,基因毒性杂质,稳定同位素标签化合物和定制分子合成.",
+    "topics": [
+      "药品杂质标准",
+      "API 隐性",
+      "药物代谢物",
+      "亚硝基杂质",
+      "遗传毒性隐性",
+      "参考标准",
+      "自定义分子合成",
+      "稳定同位素标签化合物"
+    ]
   }
 }

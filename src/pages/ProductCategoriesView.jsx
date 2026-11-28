@@ -1,3 +1,4 @@
+import { translateContent, localizedField } from '../i18n/content';
 import { useState, useEffect } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
@@ -25,16 +26,18 @@ export default function ProductCategoriesView() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [groups, setGroups] = useState([]);
   // Initial fallback text matching the image structure
-  const [categoryName, setCategoryName] = useState('API Impurities and Reference Standards');
-  const [categorySubtitle, setCategorySubtitle] = useState('');
-  const [categoryDescription, setCategoryDescription] = useState('High-quality pharmaceutical impurities and reference standards for accurate research and analysis.');
+  const [category, setCategory] = useState(null);
+  const categoryName = (category?.categoryName || 'API Impurities and Reference Standards')
+    .replace('API IMPURITIES & REFERENCE STANDARDS', 'API Impurities & Reference Standards')
+    .replace('API IMPURITIES AND REFERENCE STANDARDS', 'API Impurities and Reference Standards')
+    .replace('API IMPURITIES', 'API Impurities');
+  const categoryDescription = localizedField(t, category, 'description') || translateContent(t, 'High-quality pharmaceutical impurities and reference standards for accurate research and analysis.');
   const [isDescExpanded, setIsDescExpanded] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const currentLetter = searchParams.get('letter') || 'All';
-  const matchedCategory = getCategoryContent(categorySlug) || getCategoryContent(categoryName);
-  const displayTitle = matchedCategory?.title || categoryName;
-  const displaySubtitle = matchedCategory?.subtitle || categorySubtitle;
+  const matchedCategory = getCategoryContent(categorySlug, t) || getCategoryContent(categoryName, t);
+  const displayTitle = matchedCategory?.title || localizedField(t, category, 'categoryName') || translateContent(t, categoryName);
   const allParagraphs = matchedCategory?.paragraphs || [categoryDescription];
 
   useEffect(() => {
@@ -44,13 +47,7 @@ export default function ProductCategoriesView() {
         // Fetch category details for the header
         const catRes = await axios.get(`${API_BASE_URL}/categories/${categorySlug}`);
         if (catRes.data.success) {
-          let catName = catRes.data.data.categoryName || '';
-          catName = catName.replace('API IMPURITIES & REFERENCE STANDARDS', 'API Impurities & Reference Standards')
-            .replace('API IMPURITIES AND REFERENCE STANDARDS', 'API Impurities and Reference Standards')
-            .replace('API IMPURITIES', 'API Impurities');
-          setCategoryName(catName);
-          if (catRes.data.data.subtitle) setCategorySubtitle(catRes.data.data.subtitle);
-          if (catRes.data.data.description) setCategoryDescription(catRes.data.data.description);
+          setCategory(catRes.data.data);
         }
 
         // Fetch groups
@@ -97,7 +94,7 @@ export default function ProductCategoriesView() {
   return (
     <div className="min-h-screen bg-[#F8FBFC] font-sans">
       <SEO
-        title={categoryName}
+        title={translateContent(t, categoryName)}
         description={categoryDescription}
         canonical={`/product-categories-view/${categorySlug}`}
       />
@@ -119,7 +116,7 @@ export default function ProductCategoriesView() {
             </div>
 
             <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-[#084553] mb-3">
-              {displayTitle}
+              {translateContent(t, displayTitle)}
             </h1>
 
             <div className="text-slate-700 text-xs sm:text-[13.5px] max-w-[850px] mb-6 leading-relaxed font-normal">
@@ -133,7 +130,7 @@ export default function ProductCategoriesView() {
                   onClick={() => setIsDescExpanded(!isDescExpanded)}
                   className="inline-flex items-center gap-1.5 text-[#0B7285] hover:text-[#084553] font-bold text-xs mt-3 transition-colors cursor-pointer"
                 >
-                  <span>{isDescExpanded ? 'Show Less' : 'Read Full Overview & Technical Details'}</span>
+                  <span>{isDescExpanded ? t('productCategoriesView.showLess') : t('productCategoriesView.readFullOverviewTechnicalDetails')}</span>
                   <FiChevronRight className={`transition-transform duration-200 ${isDescExpanded ? '-rotate-90' : 'rotate-90'}`} />
                 </button>
               )}
@@ -195,7 +192,7 @@ export default function ProductCategoriesView() {
                     : 'bg-white hover:bg-[#F8FBFC] text-[#12344D] border border-gray-200 shadow-xs hover:shadow-sm hover:text-[#1AA3B6]'
                     }`}
                 >
-                  <FiGrid size={15} /> All
+                  <FiGrid size={15} /> {t('gallery.tabs.all')}
                 </button>
 
                 <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
@@ -237,10 +234,10 @@ export default function ProductCategoriesView() {
           groups.length === 0 ? (
             <div className="py-16 sm:py-20 px-6 sm:px-10 flex flex-col items-center justify-center text-center bg-white rounded-2xl border border-[#EAF2F4] shadow-sm max-w-2xl mx-auto my-8">
               <h3 className="font-extrabold text-[#084553] text-2xl sm:text-3xl mb-2 tracking-tight">
-                We Are Uploading Our Products
+                {t('products.noProdFound')}
               </h3>
               <p className="text-slate-700 text-sm sm:text-[15px] max-w-lg mb-6 leading-relaxed">
-                Our scientific team is actively cataloguing and uploading pharmaceutical reference standards, intermediate impurities, and documentation for this category.
+                {t('productCategoriesView.ourScientificTeamIsActivelyCataloguingAnd')}
               </p>
               <div className="flex flex-wrap gap-3 justify-center">
                 <Link
@@ -248,13 +245,13 @@ export default function ProductCategoriesView() {
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1AA3B6] hover:bg-[#0B7285] text-white font-bold text-xs sm:text-sm transition-all shadow-sm hover:shadow"
                 >
                   <FiMail size={16} />
-                  Enquire About This Category
+                  {t('productCategoriesView.enquireAboutThisCategory')}
                 </Link>
                 <Link
                   to="/contact"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#F8FBFC] hover:bg-[#EAF2F4] border border-[#D9E8EC] text-[#084553] font-semibold text-xs sm:text-sm transition-all"
                 >
-                  Contact Technical Team
+                  {t('productCategoriesView.contactTechnicalTeam')}
                 </Link>
               </div>
             </div>
@@ -289,7 +286,7 @@ export default function ProductCategoriesView() {
                   </div>
                   <div>
                     <h3 className="text-[#12344D] text-[16px] font-bold leading-tight mb-0.5 group-hover:text-[#1AA3B6] transition-colors line-clamp-1">
-                      {group.heading || group.name}
+                      {translateContent(t, group.heading || group.name)}
                     </h3>
                     <p className="text-slate-600 text-[11px] font-medium">{t('productCategoriesView.exploreProducts')}</p>
                   </div>

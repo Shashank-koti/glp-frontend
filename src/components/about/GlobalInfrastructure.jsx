@@ -37,46 +37,46 @@ export default function GlobalInfrastructure() {
   const advantages = [
     {
       icon: FiClock,
-      title: "11+ Years Synthesis Experience",
-      desc: "Proven track record in synthesizing, isolating, and supplying pharmaceutical impurity reference standards.",
+      title: t('about.11YearsSynthesisExperience'),
+      desc: t('about.provenTrackRecordInSynthesizingIsolatingAnd'),
     },
     {
       icon: FiPackage,
-      title: "20,000+ Standards in Ready Stock",
-      desc: "Extensive inventory of API impurities and pharmaceutical reference materials maintained for immediate dispatch worldwide.",
+      title: t('about.20000StandardsInReadyStock'),
+      desc: t('about.extensiveInventoryOfApiImpuritiesAndPharmaceutical'),
     },
     {
       icon: FiAward,
-      title: "Specialized Nitrosamine & Custom Capabilities",
-      desc: "Dedicated expertise in nitrosamines (NDSRIs), peptides, stable isotopes, and challenging multi-step custom synthesis.",
+      title: t('about.specializedNitrosamineCustomCapabilities'),
+      desc: t('about.dedicatedExpertiseInNitrosaminesNdsrisPeptidesStable'),
     },
     {
       icon: FiFileText,
-      title: "Comprehensive Analytical Characterization",
-      desc: "Complete documentation including CoA and Structure Elucidation Reports (SER) backed by HPLC, GC, LC-MS/MS, 1H/13C NMR, and XRD.",
+      title: t('about.comprehensiveAnalyticalCharacterization'),
+      desc: t('about.completeDocumentationIncludingCoaAndStructureElucidation'),
     },
     {
       icon: FiCpu,
-      title: "Isolation & Unknown Impurity Elucidation",
-      desc: "Specialized isolation and analytical elucidation of complex degradation products and process-related unknowns.",
+      title: t('about.isolationUnknownImpurityElucidation'),
+      desc: t('about.specializedIsolationAndAnalyticalElucidationOfComplex'),
     },
     {
       icon: FiHeadphones,
-      title: "Responsive Technical Support",
-      desc: "Prompt and dedicated support from experienced doctoral scientists and analytical chemists for every client inquiry.",
+      title: t('about.responsiveTechnicalSupport'),
+      desc: t('about.promptAndDedicatedSupportFromExperiencedDoctoral'),
     },
     {
       icon: FiGlobe,
-      title: "Global Reach Across 50+ Countries",
-      desc: "Supplying export-compliant reference materials to 1,100+ pharmaceutical manufacturers and CROs across 6 continents.",
+      title: t('about.globalReachAcross50Countries'),
+      desc: t('about.supplyingExportCompliantReferenceMaterialsTo1'),
     }
   ];
 
   const stats = [
-    { number: "11+", label: "Years Experience", sub: "Since 2015" },
-    { number: "20K+", label: "Ready Stock Standards", sub: "Immediate Dispatch" },
-    { number: "1,100+", label: "Global Clients", sub: "Pharma, Biotech & CROs" },
-    { number: "50+", label: "Countries Served", sub: "Across 6 Continents" }
+    { number: "11+", label: t('about.yearsExperience'), sub: t('about.since2015') },
+    { number: "20K+", label: t('about.readyStockStandards'), sub: t('about.immediateDispatch') },
+    { number: "1,100+", label: t('about.globalClients'), sub: t('about.pharmaBiotechCros') },
+    { number: "50+", label: t('home.globalTrust.countriesServed'), sub: t('about.across6Continents') }
   ];
 
   return (

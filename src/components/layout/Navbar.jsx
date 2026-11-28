@@ -1,3 +1,4 @@
+import { translateContent } from '../../i18n/content';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react';
 import { FiMenu, FiX, FiChevronDown, FiSearch, FiGlobe, FiLoader, FiPhone, FiMail, FiUser, FiShoppingCart, FiHeart } from 'react-icons/fi';
@@ -32,6 +33,9 @@ export default function Navbar() {
   const [isInputFocused, setIsInputFocused] = useState(false);
 
   const searchRef = useRef(null);
+  const languageArea = useRef(null);
+  const languageButton = useRef(null);
+  const mobileLanguageButton = useRef(null);
   const mobileSearchRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
@@ -66,6 +70,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleClickOutside = (event) => {
+      if (!languageArea.current?.contains(event.target)) setLangOpen(false);
       if (searchRef.current && !searchRef.current.contains(event.target)) {
         setShowSearchDropdown(false);
       }
@@ -73,8 +78,8 @@ export default function Navbar() {
         setShowSearchDropdown(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('pointerdown', handleClickOutside);
+    return () => document.removeEventListener('pointerdown', handleClickOutside);
   }, []);
 
   useEffect(() => {
@@ -151,11 +156,11 @@ export default function Navbar() {
                   <>
                     <div className="flex items-center gap-1 sm:gap-1.5 transition-colors group text-white cursor-pointer">
                       <FiUser size={15} className="transition-colors text-white" />
-                      <span>{user.clientName || 'Profile'}</span>
+                      <span>{user.clientName || t('navbar.profile')}</span>
                     </div>
                     <div className="w-px h-3.5 bg-slate-300"></div>
                     <button onClick={logout} className="transition-colors text-white cursor-pointer">
-                      Logout
+                      {t('navbar.logout')}
                     </button>
                   </>
                 ) : (
@@ -212,9 +217,41 @@ export default function Navbar() {
                 <div className="w-px h-3.5 bg-slate-300"></div>
 
                 {/* Language Select (Top Bar) */}
-                <div className="relative">
+                <div className="relative" ref={languageArea}
+                  onPointerEnter={event => { if (event.pointerType === 'mouse') setLangOpen(true); }}
+                  onPointerLeave={event => { if (event.pointerType === 'mouse') setLangOpen(false); }}
+                  onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setLangOpen(false); }}
+                  onKeyDown={event => {
+                    if (event.key === 'Escape') {
+                      languageButton.current.focus();
+                      setLangOpen(false);
+                    } else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+                      event.preventDefault();
+                      setLangOpen(true);
+                      const key = event.key;
+                      requestAnimationFrame(() => {
+                        const options = [...(languageArea.current?.querySelectorAll('[data-language-option]') || [])];
+                        const index = options.indexOf(document.activeElement);
+                        const next = key === 'Home' ? 0 : key === 'End' || (key === 'ArrowUp' && index < 0)
+                          ? options.length - 1 : (index + (key === 'ArrowUp' ? -1 : 1) + options.length) % options.length;
+                        options[next]?.focus();
+                      });
+                    }
+                  }}
+                >
                   <button
-                    onClick={() => setLangOpen(!langOpen)}
+                    ref={languageButton}
+                    aria-label={t('navbar.language')}
+                    aria-controls="header-language-options"
+                    aria-expanded={langOpen}
+                    onFocus={event => { if (event.target.matches(':focus-visible')) setLangOpen(true); }}
+                    onPointerDown={event => { if (event.pointerType !== 'mouse') setLangOpen(open => !open); }}
+                    onKeyDown={event => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        setLangOpen(true);
+                      }
+                    }}
                     className="relative flex items-center gap-1 transition-colors group hover:text-primary"
                   >
                     <FiGlobe size={15} className="transition-colors text-white" />
@@ -224,18 +261,23 @@ export default function Navbar() {
 
                   <AnimatePresence>
                     {langOpen && (
+                      <div id="header-language-options" className="absolute right-0 top-full w-32 pt-2 z-50">
                       <motion.div
                         initial={{ opacity: 0, y: 10, scale: 0.95 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 10, scale: 0.95 }}
                         transition={{ duration: 0.2 }}
-                        className="absolute right-0 top-full mt-2 w-32 bg-white/95 backdrop-blur-xl rounded-xl shadow-xl border border-border p-1.5 z-50 text-heading"
+                        className="w-32 bg-white/95 backdrop-blur-xl rounded-xl shadow-xl border border-border p-1.5 text-heading"
                       >
                         {languages.map((lang) => (
                           <button
                             key={lang.code}
+                            data-language-option
+                            lang={lang.code}
+                            aria-pressed={currentLang === lang.code}
                             onClick={() => {
                               i18n.changeLanguage(lang.code);
+                              languageButton.current.focus();
                               setLangOpen(false);
                             }}
                             className={`w-full text-left px-3 py-2 text-[12.5px] rounded-lg transition-all duration-300 flex items-center justify-between group ${currentLang === lang.code
@@ -248,6 +290,7 @@ export default function Navbar() {
                           </button>
                         ))}
                       </motion.div>
+                      </div>
                     )}
                   </AnimatePresence>
                 </div>
@@ -265,7 +308,7 @@ export default function Navbar() {
             <Link to="/" className="flex items-center shrink-0 cursor-pointer relative z-10 w-[200px] sm:w-auto lg:w-[220px] xl:w-[320px]">
               <img
                 src={navImg}
-                alt="GLP Pharma Logo"
+                alt={t('footer.glpPharmaLogo')}
                 className="h-16 sm:h-20 md:h-[70px] lg:h-[75px] xl:h-[80px] object-contain object-left scale-[1.1] lg:scale-[1.1] xl:scale-[1.2] origin-left transition-transform duration-300"
               />
             </Link>
@@ -290,7 +333,7 @@ export default function Navbar() {
                     <div className="absolute inset-y-0 left-4 right-12 flex items-center pointer-events-none overflow-hidden" style={{ WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%)', maskImage: 'linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%)' }}>
                       <div className="w-full flex items-center h-full relative">
                         <span className="absolute whitespace-nowrap text-[12.5px] font-semibold animate-placeholder-marquee text-primary/70">
-                          Search By : Product Name., CAS No., Catalogue Number., IUPAC Name., Mol. Formula.
+                          {t('navbar.searchByProductNameCasNoCatalogue')}
                         </span>
                       </div>
                     </div>
@@ -315,7 +358,7 @@ export default function Navbar() {
                       className="absolute top-[calc(100%+4px)] left-0 right-0 bg-white/95 backdrop-blur-xl border border-border/60 shadow-xl rounded-xl overflow-hidden z-50 flex flex-col"
                     >
                       {isSearching ? (
-                        <div className="p-4 text-center text-body text-sm">Searching...</div>
+                        <div className="p-4 text-center text-body text-sm">{t('navbar.searching')}</div>
                       ) : searchResults.length > 0 ? (
                         <div className="flex flex-col">
                           <div className="px-4 py-2 bg-background border-b border-[#EAF2F4] font-bold text-slate-400 uppercase tracking-wider text-xs">
@@ -329,12 +372,12 @@ export default function Navbar() {
                               className="px-4 py-3 hover:bg-primary/5 border-b border-slate-50 last:border-none flex flex-col transition-colors group"
                             >
                               <span className="font-semibold text-heading group-hover:text-primary transition-colors text-sm">{prod.name}</span>
-                              <span className="text-body text-xs">{prod.casNumber ? `CAS: ${prod.casNumber}` : (prod.category?.categoryName || 'Product')}</span>
+                              <span className="text-body text-xs">{prod.casNumber ? `CAS: ${prod.casNumber}` : translateContent(t, prod.category?.categoryName || 'Product')}</span>
                             </Link>
                           ))}
                         </div>
                       ) : (
-                        <div className="p-4 text-center text-body text-sm">No products found for "{searchQuery}"</div>
+                        <div className="p-4 text-center text-body text-sm">{t('navbar.noMatches', { query: searchQuery })}</div>
                       )}
                     </motion.div>
                   )}
@@ -407,7 +450,7 @@ export default function Navbar() {
                                       <Icon size={15} strokeWidth={2} />
                                     </div>
                                     <span className="text-body font-bold text-[12.5px] leading-tight group-hover:text-black transition-colors">
-                                      {category.categoryName}
+                                      {translateContent(t, category.categoryName)}
                                     </span>
                                   </div>
                                   <LuChevronRight className="text-[#1AA3B6] transition-transform shrink-0 ml-2" size={14} strokeWidth={2.5} />
@@ -417,7 +460,7 @@ export default function Navbar() {
                           })}
                         </div>
                       ) : (
-                        <div className="px-5 py-3 text-slate-400 text-sm">Loading...</div>
+                        <div className="px-5 py-3 text-slate-400 text-sm">{t('navbar.loading')}</div>
                       )}
                     </motion.div>
                   )}
@@ -451,7 +494,7 @@ export default function Navbar() {
                   onClick={() => setContactOpen(!contactOpen)}
                   className="relative flex items-center px-2 xl:px-3 gap-1 py-2 text-sm font-semibold tracking-wider whitespace-nowrap transition-all duration-300 group-hover:text-primary text-heading"
                 >
-                  {t('navbar.getInTouch') || 'Get In Touch'} <FiChevronDown className={`transition-transform duration-300 ${contactOpen ? 'rotate-180 text-primary' : ''}`} />
+                  {t('navbar.getInTouch')} <FiChevronDown className={`transition-transform duration-300 ${contactOpen ? 'rotate-180 text-primary' : ''}`} />
                 </button>
 
                 <AnimatePresence>
@@ -469,7 +512,7 @@ export default function Navbar() {
                             <LuBriefcase size={15} strokeWidth={2} />
                           </div>
                           <span className="text-body font-bold text-[12.5px] leading-tight group-hover:text-black transition-colors">
-                            Careers
+                            {t('navbar.careers')}
                           </span>
                         </div>
                         <LuChevronRight className="text-[#1AA3B6] transition-transform shrink-0 ml-2" size={14} strokeWidth={2.5} />
@@ -480,7 +523,7 @@ export default function Navbar() {
                             <LuPhone size={15} strokeWidth={2} />
                           </div>
                           <span className="text-body font-bold text-[12.5px] leading-tight group-hover:text-black transition-colors">
-                            Contact
+                            {t('navbar.contact')}
                           </span>
                         </div>
                         <LuChevronRight className="text-[#1AA3B6] transition-transform shrink-0 ml-2" size={14} strokeWidth={2.5} />
@@ -527,7 +570,7 @@ export default function Navbar() {
                 <form onSubmit={handleSearchSubmit} className="relative flex-1">
                   <input
                     type="text"
-                    placeholder="Search products..."
+                    placeholder={t('navbar.search')}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value.trimStart())}
                     onFocus={() => { if (searchQuery.trim()) setShowSearchDropdown(true); }}
@@ -557,7 +600,7 @@ export default function Navbar() {
                     className="absolute top-full left-4 right-4 mt-2 bg-white border border-border/60 shadow-lg rounded-xl overflow-hidden z-50 flex flex-col max-h-[300px] overflow-y-auto"
                   >
                     {isSearching ? (
-                      <div className="p-4 text-center text-body text-sm">Searching...</div>
+                      <div className="p-4 text-center text-body text-sm">{t('navbar.searching')}</div>
                     ) : searchResults.length > 0 ? (
                       <div className="flex flex-col">
                         {searchResults.map(prod => (
@@ -568,12 +611,12 @@ export default function Navbar() {
                             className="px-4 py-3 hover:bg-primary/5 border-b border-slate-50 last:border-none flex flex-col transition-colors"
                           >
                             <span className="font-semibold text-heading text-sm">{prod.name}</span>
-                            <span className="text-body text-xs">{prod.casNumber ? `CAS: ${prod.casNumber}` : 'Product'}</span>
+                            <span className="text-body text-xs">{prod.casNumber ? `CAS: ${prod.casNumber}` : t('cart.product')}</span>
                           </Link>
                         ))}
                       </div>
                     ) : (
-                      <div className="p-4 text-center text-body text-sm">No products found for "{searchQuery}"</div>
+                      <div className="p-4 text-center text-body text-sm">{t('navbar.noMatches', { query: searchQuery })}</div>
                     )}
                   </motion.div>
                 )}
@@ -593,7 +636,7 @@ export default function Navbar() {
             >
               <div className="container mx-auto px-6 py-6 flex flex-col space-y-2 max-h-[calc(100vh-60px)] overflow-y-auto">
 
-                <Link to="/" className="text-heading hover:text-primary py-3 border-b border-border transition-colors" onClick={() => setIsOpen(false)}>Home</Link>
+                <Link to="/" className="text-heading hover:text-primary py-3 border-b border-border transition-colors" onClick={() => setIsOpen(false)}>{t('navbar.home')}</Link>
                 <Link to="/about" className="text-heading hover:text-primary py-3 border-b border-border transition-colors" onClick={() => setIsOpen(false)}>{t('navbar.about') || 'About'}</Link>
 
                 <div className="py-2 border-b border-border">
@@ -601,7 +644,7 @@ export default function Navbar() {
                     onClick={() => setMobileProductsOpen(!mobileProductsOpen)}
                     className="w-full flex items-center justify-between font-semibold text-heading py-2 uppercase tracking-wider text-sm"
                   >
-                    <span>Products</span>
+                    <span>{t('navbar.products')}</span>
                     <FiChevronDown className={`transition-transform duration-300 ${mobileProductsOpen ? 'rotate-180' : ''}`} />
                   </button>
                   <AnimatePresence>
@@ -623,7 +666,7 @@ export default function Navbar() {
                               className="text-heading hover:text-primary py-1.5 transition-colors text-sm"
                               onClick={() => setIsOpen(false)}
                             >
-                              {category.categoryName}
+                              {translateContent(t, category.categoryName)}
                             </Link>
                           ))}
                         </div>
@@ -652,7 +695,7 @@ export default function Navbar() {
                     onClick={() => setMobileContactOpen(!mobileContactOpen)}
                     className="w-full flex items-center justify-between font-semibold text-heading py-2 uppercase tracking-wider text-sm"
                   >
-                    <span>{t('navbar.getInTouch') || 'Get in touch'}</span>
+                    <span>{t('navbar.getInTouch') || t('navbar.getInTouch3')}</span>
                     <FiChevronDown className={`transition-transform duration-300 ${mobileContactOpen ? 'rotate-180' : ''}`} />
                   </button>
                   <AnimatePresence>
@@ -674,14 +717,21 @@ export default function Navbar() {
                 </div>
 
                 {/* Mobile Language Switcher */}
-                <div className="py-2 border-b border-border">
+                <div className="py-2 border-b border-border" onKeyDown={event => {
+                  if (event.key === 'Escape') {
+                    mobileLanguageButton.current.focus();
+                    setMobileLangOpen(false);
+                  }
+                }}>
                   <button
                     onClick={() => setMobileLangOpen(!mobileLangOpen)}
+                    ref={mobileLanguageButton}
+                    aria-expanded={mobileLangOpen}
                     className="w-full flex items-center justify-between font-semibold text-heading py-2 uppercase tracking-wider text-sm"
                   >
                     <span className="flex items-center gap-2">
                       <FiGlobe size={16} className="text-primary" />
-                      <span>Language ({currentLang.toUpperCase()})</span>
+                      <span>{t('navbar.language')} ({currentLang.toUpperCase()})</span>
                     </span>
                     <FiChevronDown className={`transition-transform duration-300 ${mobileLangOpen ? 'rotate-180' : ''}`} />
                   </button>
@@ -697,6 +747,8 @@ export default function Navbar() {
                           {languages.map((lang) => (
                             <button
                               key={lang.code}
+                              lang={lang.code}
+                              aria-pressed={currentLang === lang.code}
                               onClick={() => {
                                 i18n.changeLanguage(lang.code);
                                 setMobileLangOpen(false);

@@ -1,3 +1,4 @@
+import { translateContent } from '../../i18n/content';
 import { useTranslation } from 'react-i18next';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
@@ -43,7 +44,7 @@ const SUGGESTED_QUERIES = [
 ];
 
 export default function ChatbotWidget() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [sessionId, setSessionId] = useState(getOrCreateSessionId);
   const [messages, setMessages] = useState([INITIAL_MESSAGE]);
@@ -101,6 +102,7 @@ export default function ChatbotWidget() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'Accept-Language': i18n.resolvedLanguage,
         },
         body: JSON.stringify({
           message: userMessage,
@@ -121,6 +123,7 @@ export default function ChatbotWidget() {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
+          'Accept-Language': i18n.resolvedLanguage,
           },
           body: JSON.stringify({
             message: userMessage,
@@ -144,6 +147,7 @@ export default function ChatbotWidget() {
         {
           type: 'bot',
           content: responseData.answer || 'Here is the requested information.',
+          translations: responseData.translations,
           product: responseData.product || null,
           related_products: responseData.related_products || [],
         },
@@ -169,7 +173,7 @@ export default function ChatbotWidget() {
 
   // Handle clicking a related product: can ask chatbot or navigate
   const handleSelectRelatedProduct = (productName) => {
-    sendChatMessage(`Tell me more about ${productName}`);
+    sendChatMessage(t('chatbot.tellMeMore', { name: productName }));
   };
 
   return (
@@ -186,11 +190,11 @@ export default function ChatbotWidget() {
               </div>
               <div>
                 <h3 className="font-bold text-base sm:text-lg leading-tight font-heading">
-                  GLP Assistant
+                  {t('chatbot.glpAssistant')}
                 </h3>
                 <p className="text-[11px] text-white/90 flex items-center gap-1.5 font-body">
                   <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                  AI Impurity &amp; Product Search
+                  {t('chatbot.aiImpurityProductSearch')}
                 </p>
               </div>
             </div>
@@ -201,7 +205,7 @@ export default function ChatbotWidget() {
                 onClick={handleResetChat}
                 className="p-2 hover:bg-white/20 rounded-full transition-colors text-white/90 hover:text-white"
                 title={t('chatbot.startNewChat')}
-                aria-label="Start New Chat"
+                aria-label={t('chatbot.startNewChat2')}
               >
                 <FaRedo className="text-xs" />
               </button>
@@ -210,7 +214,7 @@ export default function ChatbotWidget() {
                 onClick={() => setIsOpen(false)}
                 className="p-2 hover:bg-white/20 rounded-full transition-colors text-white"
                 title={t('chatbot.closeChat')}
-                aria-label="Close chat"
+                aria-label={t('chatbot.closeChat')}
               >
                 <FaTimes />
               </button>
@@ -292,7 +296,7 @@ export default function ChatbotWidget() {
                           ),
                         }}
                       >
-                        {msg.content}
+                        {msg.translations?.[i18n.resolvedLanguage]?.answer || translateContent(t, msg.content)}
                       </ReactMarkdown>
                     </div>
                   )}
@@ -303,7 +307,7 @@ export default function ChatbotWidget() {
                   <div className="mt-2.5 bg-white p-3.5 rounded-xl shadow-xs border border-[#1AA3B6]/30 w-full text-xs">
                     <div className="flex items-center justify-between gap-2 mb-1">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-[#0B7285] bg-[#E2F5F8] px-2 py-0.5 rounded-full">
-                        Target Product
+                        {t('chatbot.targetProduct')}
                       </span>
                       {msg.product.catalogue_number && (
                         <span className="text-[10px] font-mono text-slate-500">
@@ -343,7 +347,7 @@ export default function ChatbotWidget() {
                     <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-2 flex items-center justify-between">
                       <span>{t('chatbot.relatedImpurities')}</span>
                       <span className="text-[10px] font-normal text-slate-400">
-                        Click to ask AI or view
+                        {t('chatbot.clickToAskAiOrView')}
                       </span>
                     </p>
                     <div className="flex flex-col gap-1.5">
@@ -356,7 +360,7 @@ export default function ChatbotWidget() {
                             type="button"
                             onClick={() => handleSelectRelatedProduct(rp.product_name)}
                             className="text-left text-xs font-semibold text-[#084553] hover:text-[#1AA3B6] transition-colors line-clamp-1 flex-1"
-                            title={`Ask about ${rp.product_name}`}
+                            title={t('chatbot.askAbout', { name: rp.product_name })}
                           >
                             {rp.product_name}
                           </button>
@@ -390,17 +394,17 @@ export default function ChatbotWidget() {
             {messages.length === 1 && (
               <div className="pt-2">
                 <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-2">
-                  Suggested Questions:
+                  {t('chatbot.suggestedQuestions')}
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {SUGGESTED_QUERIES.map((query, i) => (
                     <button
                       key={i}
                       type="button"
-                      onClick={() => sendChatMessage(query)}
+                      onClick={() => sendChatMessage(translateContent(t, query))}
                       className="text-xs bg-white text-[#084553] hover:bg-[#E8F7F9] hover:text-[#1AA3B6] border border-[#D9E8EC] hover:border-[#1AA3B6]/40 px-3 py-1.5 rounded-full transition-all text-left shadow-2xs font-medium"
                     >
-                      {query}
+                      {translateContent(t, query)}
                     </button>
                   ))}
                 </div>
@@ -447,7 +451,7 @@ export default function ChatbotWidget() {
                 disabled={!input.trim() || isLoading}
                 className="bg-[#1AA3B6] hover:bg-[#0B7285] text-white p-3 rounded-full transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center shrink-0 shadow-xs"
                 title={t('chatbot.sendMessage')}
-                aria-label="Send Message"
+                aria-label={t('contact.sendMessage')}
               >
                 <FaPaperPlane className="text-xs sm:text-sm" />
               </button>
@@ -461,14 +465,14 @@ export default function ChatbotWidget() {
         <button
           onClick={() => setIsOpen(true)}
           className="bg-gradient-to-r from-[#1AA3B6] to-[#0B7285] text-white p-2.5 sm:p-3 rounded-full shadow-[0_4px_16px_rgba(26,163,182,0.4)] hover:shadow-[0_6px_22px_rgba(26,163,182,0.55)] hover:-translate-y-1 hover:scale-105 transition-all duration-300 flex items-center justify-center group relative cursor-pointer"
-          aria-label="Open AI Chatbot"
+          aria-label={t('chatbot.openAiChatbot')}
         >
           <FaCommentDots className="text-[20px] sm:text-[24px]" />
 
           {/* Tooltip on hover (desktop only) */}
           <span className="absolute right-full mr-4 top-1/2 -translate-y-1/2 bg-white text-[#084553] border border-[#D9E8EC] text-xs font-bold py-2 px-3.5 rounded-xl shadow-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap hidden md:flex items-center gap-1.5 font-heading">
             <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-            Ask GLP AI Assistant!
+            {t('chatbot.askGlpAiAssistant')}
             <div className="absolute top-1/2 -translate-y-1/2 -right-1.5 border-y-6 border-y-transparent border-l-6 border-l-white"></div>
           </span>
         </button>

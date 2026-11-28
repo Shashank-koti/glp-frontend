@@ -56,8 +56,8 @@ export default function Gallery() {
   return (
     <div className="min-h-screen bg-[#F8FBFC]">
       <SEO
-        title="R&D Infrastructure & Laboratory Gallery"
-        description="Explore GLP Pharma Standards' state-of-the-art research facility, synthetic chemistry suites, preparative chromatography units, and analytical testing laboratories in Hyderabad, India."
+        title={t('galleryPage.rDInfrastructureLaboratoryGallery')}
+        description={t('galleryPage.exploreGlpPharmaStandardsStateOfThe')}
         canonical="/gallery"
       />
 
@@ -199,7 +199,7 @@ export default function Gallery() {
                     <source srcSet={image.thumb} type="image/webp" />
                     <img
                       src={image.thumbFallback}
-                      alt={image.title}
+                      alt={t(`galleryPhotos.photo${image.id}.title`)}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-auto object-cover transform group-hover:scale-104 transition-transform duration-700 ease-out"
@@ -209,7 +209,7 @@ export default function Gallery() {
                   {/* Top Badges */}
                   <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none z-10">
                     <span className="bg-[#084553]/85 backdrop-blur-md text-[#DDF8FB] text-[10px] sm:text-[11px] font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider border border-[#1AA3B6]/30 shadow-sm">
-                      {image.badge}
+                      {t(`galleryPhotos.photo${image.id}.badge`)}
                     </span>
                     <span className="bg-black/55 backdrop-blur-md text-white text-[10px] sm:text-[11px] font-mono px-2 py-0.5 rounded-full border border-white/20">
                       {String(idx + 1).padStart(2, '0')} / {String(galleryImages.length).padStart(2, '0')}
@@ -228,14 +228,14 @@ export default function Gallery() {
                 <div className="p-4 sm:p-5 bg-white border-t border-[#E2EEF1]/80 flex flex-col flex-grow">
                   <div className="flex items-center justify-between gap-2 mb-1.5">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-primary font-heading">
-                      {image.category}
+                      {t(`galleryPhotos.photo${image.id}.category`)}
                     </span>
                   </div>
                   <h3 className="text-sm sm:text-base font-bold font-heading text-[#084553] group-hover:text-primary transition-colors leading-snug mb-1.5">
-                    {image.title}
+                    {t(`galleryPhotos.photo${image.id}.title`)}
                   </h3>
                   <p className="text-xs text-slate-500 font-body leading-relaxed line-clamp-2 mb-3 flex-grow">
-                    {image.description}
+                    {t(`galleryPhotos.photo${image.id}.description`)}
                   </p>
                   <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs font-semibold text-primary group-hover:text-[#0B7285] transition-colors">
                     <span className="flex items-center gap-1.5">
@@ -323,19 +323,19 @@ export default function Gallery() {
                   {activePhotoIndex + 1} / {galleryImages.length}
                 </span>
                 <span className="hidden sm:inline-block text-xs font-semibold uppercase tracking-wider text-[#1AA3B6] bg-primary/20 px-3 py-1 rounded-full border border-primary/30">
-                  {activePhoto.category}
+                  {t(`galleryPhotos.photo${activePhoto.id}.category`)}
                 </span>
               </div>
 
               <div className="flex items-center gap-2">
                 <span className="hidden md:inline-block text-xs text-slate-400 font-mono mr-2">
-                  Use [←] and [→] arrows to navigate, [Esc] to close
+                  {t('galleryPage.escClose')}
                 </span>
                 <button
                   type="button"
                   onClick={() => setActivePhotoIndex(null)}
                   className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-all border border-white/20 hover:scale-105"
-                  title="Close (Esc)"
+                  title={t('galleryPage.closeEsc')}
                 >
                   <FiX className="text-xl" />
                 </button>
@@ -357,7 +357,7 @@ export default function Gallery() {
                   );
                 }}
                 className="absolute left-1 sm:left-4 z-20 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-black/60 hover:bg-primary text-white flex items-center justify-center transition-all border border-white/20 hover:scale-110 shadow-xl"
-                title="Previous Photo (Left Arrow)"
+                title={t('galleryPage.previousPhotoLeftArrow')}
               >
                 <FiChevronLeft className="text-2xl" />
               </button>
@@ -375,7 +375,7 @@ export default function Gallery() {
                   <source srcSet={activePhoto.image} type="image/webp" />
                   <img
                     src={activePhoto.fallbackImage}
-                    alt={activePhoto.title}
+                    alt={t(`galleryPhotos.photo${activePhoto.id}.title`)}
                     className="max-h-[68vh] sm:max-h-[72vh] max-w-full w-auto h-auto object-contain rounded-xl sm:rounded-2xl shadow-2xl border border-white/15"
                   />
                 </picture>
@@ -389,7 +389,7 @@ export default function Gallery() {
                   setActivePhotoIndex((prev) => (prev + 1) % galleryImages.length);
                 }}
                 className="absolute right-1 sm:right-4 z-20 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-black/60 hover:bg-primary text-white flex items-center justify-center transition-all border border-white/20 hover:scale-110 shadow-xl"
-                title="Next Photo (Right Arrow)"
+                title={t('galleryPage.nextPhotoRightArrow')}
               >
                 <FiChevronRight className="text-2xl" />
               </button>
@@ -403,13 +403,13 @@ export default function Gallery() {
               {/* Photo Title & Description Card */}
               <div className="bg-black/60 backdrop-blur-md border border-white/15 rounded-xl sm:rounded-2xl p-3 sm:p-4 text-center mb-3">
                 <span className="text-[11px] font-semibold text-primary uppercase tracking-wider block mb-1">
-                  {activePhoto.badge} &bull; {activePhoto.category}
+                  {t(`galleryPhotos.photo${activePhoto.id}.badge`)} &bull; {t(`galleryPhotos.photo${activePhoto.id}.category`)}
                 </span>
                 <h3 className="text-white font-bold font-heading text-sm sm:text-base leading-tight mb-1">
-                  {activePhoto.title}
+                  {t(`galleryPhotos.photo${activePhoto.id}.title`)}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 font-body leading-relaxed max-w-2xl mx-auto line-clamp-2">
-                  {activePhoto.description}
+                  {t(`galleryPhotos.photo${activePhoto.id}.description`)}
                 </p>
               </div>
 
@@ -427,7 +427,7 @@ export default function Gallery() {
                   >
                     <img
                       src={img.thumbFallback}
-                      alt={img.title}
+                      alt={t(`galleryPhotos.photo${img.id}.title`)}
                       className="w-full h-full object-cover"
                     />
                   </button>
