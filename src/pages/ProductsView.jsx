@@ -136,9 +136,12 @@ export default function ProductsView() {
 
         let url;
         if (subCategory === 'search') {
-          const escapeRegex = (str) => str.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&');
-          const escapedQuery = escapeRegex(searchQueryParam || '');
-          url = `${API_BASE_URL}/products?search=${encodeURIComponent(escapedQuery)}`;
+          const trimmedQuery = (searchQueryParam || '').trim();
+          if (!trimmedQuery) {
+            setProducts([]);
+            return;
+          }
+          url = `${API_BASE_URL}/products?search=${encodeURIComponent(trimmedQuery)}`;
           const res = await axios.get(url);
           if (res.data.success) {
             setProducts(sortProductsByCatNo(res.data.data.map(p => ({
@@ -906,7 +909,7 @@ export default function ProductsView() {
                           e.stopPropagation();
                           const url = `${window.location.origin}/products/${product.slug}`;
                           const text = t('productDetails.glpPharmaProductDetailsProductCatNo', { name: product.name?.split(';')[0] || 'N/A', catalogue: product.specifications?.catalogueNumber || product.catalogueNumber || 'N/A', cas: product.specifications?.casNumber || product.casNumber || 'N/A', formula: product.specifications?.molecularFormula || product.molecularFormula || 'N/A', weight: product.specifications?.molecularWeight || product.molecularWeight || 'N/A', category: translateContent(t, (product.category?.categoryName || product.category || 'N/A').replace('API IMPURITIES & REFERENCE STANDARDS', 'API Impurities & Reference Standards')), family: product.mainProduct?.heading || product.mainProduct?.name || 'N/A', availability: translateContent(t, product.availability || 'In Stock'), url });
-                          window.open(`https://wa.me/919866074638?text=${encodeURIComponent(text)}`, '_blank');
+                          window.open(`https://wa.me/917093019389?text=${encodeURIComponent(text)}`, '_blank');
                         }}
                         className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-lg border border-transparent transition-all duration-300 active:scale-90 hover:scale-110 hover:shadow-md bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white cursor-pointer"
                       >

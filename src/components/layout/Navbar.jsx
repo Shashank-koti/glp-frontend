@@ -93,9 +93,7 @@ export default function Navbar() {
       setIsSearching(true);
       setShowSearchDropdown(true);
       try {
-        const escapeRegex = (str) => str.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&');
-        const escapedQuery = escapeRegex(searchQuery.trim());
-        const res = await axios.get(`${API_BASE_URL}/products?search=${encodeURIComponent(escapedQuery)}&limit=5`);
+        const res = await axios.get(`${API_BASE_URL}/products?search=${encodeURIComponent(searchQuery.trim())}&limit=5`);
         if (res.data.success) {
           setSearchResults(res.data.data);
         }
@@ -115,6 +113,7 @@ export default function Navbar() {
     setSearchQuery(trimmed);
     if (trimmed) {
       setShowSearchDropdown(false);
+      setMobileSearchOpen(false);
       navigate(`/products-view/search?q=${encodeURIComponent(trimmed)}`);
     }
   };
@@ -137,9 +136,9 @@ export default function Navbar() {
           <div className="flex justify-between items-center h-[40px] lg:h-[50px] text-[12px] lg:text-[13px] font-lg antialiased tracking-wide">
             {/* Left Side: Contact Info */}
             <div className="hidden lg:flex items-center gap-6">
-              <a href="tel:+919866074638" className="flex items-center gap-2 transition-colors group hover:text-primary/80">
+              <a href="tel:+917093019389" className="flex items-center gap-2 transition-colors group hover:text-primary/80">
                 <FiPhone size={15} className="transition-colors text-white" />
-                <span className='text-white'>+91 9866074638</span>
+                <span className='text-white'>+91 7093019389</span>
               </a>
               <a href="mailto:info@glppharmastandards.com" className="flex items-center gap-2 transition-colors group hover:text-primary/80">
                 <FiMail size={15} className="transition-colors text-white" />
@@ -364,17 +363,25 @@ export default function Navbar() {
                           <div className="px-4 py-2 bg-background border-b border-[#EAF2F4] font-bold text-slate-400 uppercase tracking-wider text-xs">
                             {t('navbar.productsFound')}
                           </div>
-                          {searchResults.map(prod => (
-                            <Link
-                              key={prod._id}
-                              to={`/products/${prod.slug}`}
-                              onClick={() => { setShowSearchDropdown(false); setSearchQuery(''); }}
-                              className="px-4 py-3 hover:bg-primary/5 border-b border-slate-50 last:border-none flex flex-col transition-colors group"
-                            >
-                              <span className="font-semibold text-heading group-hover:text-primary transition-colors text-sm">{prod.name}</span>
-                              <span className="text-body text-xs">{prod.casNumber ? `CAS: ${prod.casNumber}` : translateContent(t, prod.category?.categoryName || 'Product')}</span>
-                            </Link>
-                          ))}
+                          {searchResults.map(prod => {
+                            const cas = prod.specifications?.casNumber || prod.casNumber;
+                            const catNo = prod.specifications?.catalogueNumber || prod.catalogueNumber;
+                            return (
+                              <Link
+                                key={prod._id}
+                                to={`/products/${prod.slug}`}
+                                onClick={() => { setShowSearchDropdown(false); setSearchQuery(''); }}
+                                className="px-4 py-3 hover:bg-primary/5 border-b border-slate-50 last:border-none flex flex-col transition-colors group"
+                              >
+                                <span className="font-semibold text-heading group-hover:text-primary transition-colors text-sm">{prod.name}</span>
+                                <span className="text-body text-xs">
+                                  {catNo || cas
+                                    ? `${catNo ? `CAT: ${catNo}` : ''}${catNo && cas ? ' • ' : ''}${cas ? `CAS: ${cas}` : ''}`
+                                    : translateContent(t, prod.category?.categoryName || 'Product')}
+                                </span>
+                              </Link>
+                            );
+                          })}
                         </div>
                       ) : (
                         <div className="p-4 text-center text-body text-sm">{t('navbar.noMatches', { query: searchQuery })}</div>
@@ -603,17 +610,25 @@ export default function Navbar() {
                       <div className="p-4 text-center text-body text-sm">{t('navbar.searching')}</div>
                     ) : searchResults.length > 0 ? (
                       <div className="flex flex-col">
-                        {searchResults.map(prod => (
-                          <Link
-                            key={prod._id}
-                            to={`/products/${prod.slug}`}
-                            onClick={() => { setShowSearchDropdown(false); setSearchQuery(''); setMobileSearchOpen(false); }}
-                            className="px-4 py-3 hover:bg-primary/5 border-b border-slate-50 last:border-none flex flex-col transition-colors"
-                          >
-                            <span className="font-semibold text-heading text-sm">{prod.name}</span>
-                            <span className="text-body text-xs">{prod.casNumber ? `CAS: ${prod.casNumber}` : t('cart.product')}</span>
-                          </Link>
-                        ))}
+                        {searchResults.map(prod => {
+                          const cas = prod.specifications?.casNumber || prod.casNumber;
+                          const catNo = prod.specifications?.catalogueNumber || prod.catalogueNumber;
+                          return (
+                            <Link
+                              key={prod._id}
+                              to={`/products/${prod.slug}`}
+                              onClick={() => { setShowSearchDropdown(false); setSearchQuery(''); setMobileSearchOpen(false); }}
+                              className="px-4 py-3 hover:bg-primary/5 border-b border-slate-50 last:border-none flex flex-col transition-colors"
+                            >
+                              <span className="font-semibold text-heading text-sm">{prod.name}</span>
+                              <span className="text-body text-xs">
+                                {catNo || cas
+                                  ? `${catNo ? `CAT: ${catNo}` : ''}${catNo && cas ? ' • ' : ''}${cas ? `CAS: ${cas}` : ''}`
+                                  : t('cart.product')}
+                              </span>
+                            </Link>
+                          );
+                        })}
                       </div>
                     ) : (
                       <div className="p-4 text-center text-body text-sm">{t('navbar.noMatches', { query: searchQuery })}</div>

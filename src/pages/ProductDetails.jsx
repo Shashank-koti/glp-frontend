@@ -492,7 +492,7 @@ export default function ProductDetails() {
             onClick={() => {
               const url = `${window.location.origin}/products/${product.slug}`;
               const text = t('productDetails.glpPharmaProductDetailsProductCatNo', { name: product.name?.split(';')[0] || 'N/A', catalogue: product.specifications?.catalogueNumber || product.catalogueNumber || 'N/A', cas: product.specifications?.casNumber || product.casNumber || 'N/A', formula: product.specifications?.molecularFormula || product.molecularFormula || 'N/A', weight: product.specifications?.molecularWeight || product.molecularWeight || 'N/A', category: translateContent(t, (product.category?.categoryName || product.category || 'N/A').replace('API IMPURITIES & REFERENCE STANDARDS', 'API Impurities & Reference Standards')), family: product.mainProduct?.heading || product.mainProduct?.name || 'N/A', availability: translateContent(t, product.availability || 'In Stock'), url });
-              window.open(`https://wa.me/919866074638?text=${encodeURIComponent(text)}`, '_blank');
+              window.open(`https://wa.me/917093019389?text=${encodeURIComponent(text)}`, '_blank');
             }}
             className="flex items-center gap-2 py-2 bg-[#25D366] text-white hover:bg-[#128C7E] border-0 shadow-sm rounded-lg text-[14px] font-bold flex-1 justify-center whitespace-nowrap transition-colors cursor-pointer w-full">
             <span><FiSend size={18} /></span>
@@ -1027,7 +1027,7 @@ export default function ProductDetails() {
                           e.stopPropagation();
                           const url = `${window.location.origin}/products/${rel.slug}`;
                           const text = t('productDetails.glpPharmaProductDetailsProductCatNo', { name: rel.name?.split(';')[0] || 'N/A', catalogue: rel.specifications?.catalogueNumber || rel.catalogueNumber || 'N/A', cas: rel.specifications?.casNumber || rel.casNumber || 'N/A', formula: rel.specifications?.molecularFormula || rel.molecularFormula || 'N/A', weight: rel.specifications?.molecularWeight || rel.molecularWeight || 'N/A', category: translateContent(t, (rel.category?.categoryName || rel.category || 'N/A').replace('API IMPURITIES & REFERENCE STANDARDS', 'API Impurities & Reference Standards')), family: rel.mainProduct?.heading || rel.mainProduct?.name || 'N/A', availability: translateContent(t, rel.availability || 'In Stock'), url });
-                          window.open(`https://wa.me/919866074638?text=${encodeURIComponent(text)}`, '_blank');
+                          window.open(`https://wa.me/917093019389?text=${encodeURIComponent(text)}`, '_blank');
                         }}
                         className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-lg border border-transparent transition-all duration-300 active:scale-90 hover:scale-110 hover:shadow-md bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white cursor-pointer"
                       >

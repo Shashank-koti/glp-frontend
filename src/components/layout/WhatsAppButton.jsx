@@ -3,7 +3,7 @@ import { FaWhatsapp } from 'react-icons/fa';
 
 export default function WhatsAppButton() {
   const { t } = useTranslation();
-  const phoneNumber = "919866074638";
+  const phoneNumber = "917093019389";
 
   return (
     <a

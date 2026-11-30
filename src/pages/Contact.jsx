@@ -264,10 +264,10 @@ export default function Contact() {
                         <FiSmartphone size={16} />
                       </span>
                       <a
-                        href="tel:+919866074638"
+                        href="tel:+917093019389"
                         className="font-heading text-[14.5px] sm:text-[15px] font-semibold text-slate-800 hover:text-[#1AA3B6] transition-colors leading-none tabular-nums [font-feature-settings:'tnum']"
                       >
-                        +91 9866074638
+                        +91 7093019389
                       </a>
                     </div>
 

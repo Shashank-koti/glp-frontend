@@ -139,10 +139,10 @@ export default function Footer() {
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <a
-                    href="tel:+919866074638"
+                    href="tel:+917093019389"
                     className="font-heading text-[13.5px] sm:text-[14px] text-slate-200 group-hover:text-white hover:text-[#5CE1E6] transition-colors leading-none tabular-nums [font-feature-settings:'tnum']"
                   >
-                    +91 9866074638
+                    +91 7093019389
                   </a>
                   <a
                     href="tel:+918341411731"
