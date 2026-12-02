@@ -123,7 +123,7 @@ export default function ChatbotWidget() {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-          'Accept-Language': i18n.resolvedLanguage,
+            'Accept-Language': i18n.resolvedLanguage,
           },
           body: JSON.stringify({
             message: userMessage,
@@ -189,11 +189,11 @@ export default function ChatbotWidget() {
                 <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 border-2 border-[#084553] rounded-full"></span>
               </div>
               <div>
-                <h3 className="font-bold text-base sm:text-lg leading-tight font-heading">
+                <h3 className="font-bold text-white text-base sm:text-lg leading-tight font-heading">
                   {t('chatbot.glpAssistant')}
                 </h3>
-                <p className="text-[11px] text-white/90 flex items-center gap-1.5 font-body">
-                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <p className="text-[11px] text-white/90 flex items-center font-body">
+                  <span className="inline-block w-1.5 h-1.5 rounded-full"></span>
                   {t('chatbot.aiImpurityProductSearch')}
                 </p>
               </div>

@@ -1102,7 +1102,19 @@
     "proceedToCheckout": "Weiter zum Checkout",
     "loginForDocument": "Bitte melden Sie sich an, um {{document}} herunterzuladen.",
     "familyStandards": " | Standards für {{family}}",
-    "tierRequest": "Ich bitte um ein Angebot für {{unit}} {{name}} (CAS: {{cas}})."
+    "tierRequest": "Ich bitte um ein Angebot für {{unit}} {{name}} (CAS: {{cas}}).",
+    "availablePackSizes": "Verfügbare Packungsgrößen",
+    "customQtyAvailable": "Wählen Sie eine Packungsgröße für ein Angebot oder eine individuelle Menge",
+    "customBulk": "Sonderabfüllung / Bulk",
+    "onRequestBadge": "Auf Anfrage",
+    "globalComplianceTitle": "Globale Konformität",
+    "globalComplianceDesc": "Erfüllung internationaler regulatorischer Standards",
+    "reliableQualityTitle": "Zuverlässige Qualität",
+    "reliableQualityDesc": "Strenge Qualitätskontrolle in jedem Schritt",
+    "expertSupportTitle": "Experten-Support",
+    "expertSupportDesc": "Technische Unterstützung durch unsere Experten",
+    "onTimeDeliveryTitle": "Pünktliche Lieferung",
+    "onTimeDeliveryDesc": "Verpflichtet zu sicherer und zuverlässiger Lieferung"
   },
   "chatbot": {
     "assistantTitle": "GLP KI-Assistent",

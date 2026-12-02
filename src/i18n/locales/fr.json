@@ -1102,7 +1102,19 @@
     "proceedToCheckout": "Passer à la caisse",
     "loginForDocument": "Veuillez vous connecter pour télécharger {{document}}.",
     "familyStandards": " | Étalons de {{family}}",
-    "tierRequest": "Je souhaite obtenir un devis pour {{unit}} de {{name}} (CAS : {{cas}})."
+    "tierRequest": "Je souhaite obtenir un devis pour {{unit}} de {{name}} (CAS : {{cas}}).",
+    "availablePackSizes": "Conditionnements Disponibles",
+    "customQtyAvailable": "Sélectionnez un format pour demander un devis ou une quantité sur mesure",
+    "customBulk": "Vrac / Sur Mesure",
+    "onRequestBadge": "Sur Demande",
+    "globalComplianceTitle": "Conformité Mondiale",
+    "globalComplianceDesc": "Conforme aux exigences réglementaires internationales",
+    "reliableQualityTitle": "Qualité Fiable",
+    "reliableQualityDesc": "Contrôle qualité rigoureux à chaque étape",
+    "expertSupportTitle": "Support Expert",
+    "expertSupportDesc": "Assistance technique par nos spécialistes",
+    "onTimeDeliveryTitle": "Livraison Ponctuelle",
+    "onTimeDeliveryDesc": "Engagés pour une expédition fiable et sécurisée"
   },
   "chatbot": {
     "assistantTitle": "Assistant IA GLP",

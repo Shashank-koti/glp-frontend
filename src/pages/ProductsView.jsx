@@ -977,7 +977,7 @@ export default function ProductsView() {
                       <span>{t('productsView.catNo')}</span>
                     </div>
                     <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
-                    <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">{product.specifications?.catalogueNumber || product.catalogueNumber || 'N/A'}</span>
+                    <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6] selection:text-white">{product.specifications?.catalogueNumber || product.catalogueNumber || 'N/A'}</span>
                   </div>
                   {/* row 1 */}
                   <div className="flex items-center p-1.5 border-b border-[#EAF2F4] text-[12px] bg-white group/row hover:bg-[#F8FAFC] transition-colors relative select-text cursor-text">
@@ -986,7 +986,7 @@ export default function ProductsView() {
                       <span>{t('productsView.casNumber')}</span>
                     </div>
                     <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
-                    <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">{product.specifications?.casNumber || product.casNumber || 'N/A'}</span>
+                    <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6] selection:text-white">{product.specifications?.casNumber || product.casNumber || 'N/A'}</span>
                   </div>
                   {/* row 2 */}
                   <div className="flex items-center p-1.5 border-b border-[#EAF2F4] text-[12px] bg-white group/row hover:bg-[#F8FAFC] transition-colors relative select-text cursor-text">
@@ -995,7 +995,7 @@ export default function ProductsView() {
                       <span>{t('productsView.molFormula')}</span>
                     </div>
                     <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
-                    <span className="font-semibold text-heading text-left uppercase w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">{product.specifications?.molecularFormula || product.molecularFormula || 'N/A'}</span>
+                    <span className="font-semibold text-heading text-left uppercase w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6] selection:text-white">{product.specifications?.molecularFormula || product.molecularFormula || 'N/A'}</span>
                   </div>
                   {/* row 3 */}
                   <div className="flex items-center p-1.5 text-[12px] bg-white group/row hover:bg-[#F8FAFC] transition-colors relative select-text cursor-text">
@@ -1004,7 +1004,7 @@ export default function ProductsView() {
                       <span>{t('productsView.molWeight')}</span>
                     </div>
                     <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
-                    <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">{product.specifications?.molecularWeight || product.molecularWeight || 'N/A'}</span>
+                    <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6] selection:text-white">{product.specifications?.molecularWeight || product.molecularWeight || 'N/A'}</span>
                   </div>
                 </div>
 

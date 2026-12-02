@@ -1102,7 +1102,19 @@
     "proceedToCheckout": "Proceed to Checkout",
     "loginForDocument": "Please log in to download {{document}}.",
     "familyStandards": " | {{family}} Standards",
-    "tierRequest": "I would like to request a quote for {{unit}} of {{name}} (CAS: {{cas}})."
+    "tierRequest": "I would like to request a quote for {{unit}} of {{name}} (CAS: {{cas}}).",
+    "availablePackSizes": "Available Pack Sizes",
+    "customQtyAvailable": "Select a pack size to request a quote or custom quantity",
+    "customBulk": "Custom Bulk",
+    "onRequestBadge": "On Request",
+    "globalComplianceTitle": "Global Compliance",
+    "globalComplianceDesc": "Meeting international regulatory standards",
+    "reliableQualityTitle": "Reliable Quality",
+    "reliableQualityDesc": "Strict quality control at every step",
+    "expertSupportTitle": "Expert Support",
+    "expertSupportDesc": "Technical assistance from our experts",
+    "onTimeDeliveryTitle": "On-time Delivery",
+    "onTimeDeliveryDesc": "Committed to reliable and secure delivery"
   },
   "chatbot": {
     "assistantTitle": "GLP AI Assistant",

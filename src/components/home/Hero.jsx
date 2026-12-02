@@ -69,7 +69,7 @@ export default function Hero() {
                 style={{ backgroundImage: `url(${slide.image})` }}
               >
                 {/* Dark gradient overlay for text readability */}
-                <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent w-full z-10"></div>
+                <div className="absolute inset-0 bg-gradient-to-r from-[#031525]/75 via-black/50 to-transparent w-full z-10"></div>
               </div>
 
               {/* Text Content */}

@@ -1102,7 +1102,19 @@
     "proceedToCheckout": "Proceder a la salida",
     "loginForDocument": "Inicie sesión para descargar {{document}}.",
     "familyStandards": " | Estándares de {{family}}",
-    "tierRequest": "Solicito una cotización de {{unit}} de {{name}} (CAS: {{cas}})."
+    "tierRequest": "Solicito una cotización de {{unit}} de {{name}} (CAS: {{cas}}).",
+    "availablePackSizes": "Tamaños de Envase Disponibles",
+    "customQtyAvailable": "Seleccione un tamaño de envase para solicitar cotización o cantidad personalizada",
+    "customBulk": "A Granel / Personalizado",
+    "onRequestBadge": "A Solicitud",
+    "globalComplianceTitle": "Cumplimiento Global",
+    "globalComplianceDesc": "Cumpliendo estándares regulatorios internacionales",
+    "reliableQualityTitle": "Calidad Confiable",
+    "reliableQualityDesc": "Control de calidad estricto en cada paso",
+    "expertSupportTitle": "Soporte Experto",
+    "expertSupportDesc": "Asistencia técnica de nuestros especialistas",
+    "onTimeDeliveryTitle": "Entrega Puntual",
+    "onTimeDeliveryDesc": "Comprometidos con una entrega segura y confiable"
   },
   "chatbot": {
     "assistantTitle": "Asistente IA GLP",

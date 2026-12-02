@@ -44,7 +44,14 @@ export default function Navbar() {
   const { compareItems } = useCompare();
   const { wishlistCount } = useWishlist();
 
-  const isHomePage = location.pathname === '/';
+  const pathname = location.pathname;
+  const isHomePage = pathname === '/';
+  const isActivePath = (path) => pathname === path || pathname.startsWith(`${path}/`);
+  const isProductsActive =
+    pathname.startsWith('/products') ||
+    pathname.startsWith('/products-view') ||
+    pathname.startsWith('/product-categories-view');
+  const isContactActive = isActivePath('/careers') || isActivePath('/contact');
 
   const categories = [
     { _id: '1', categoryName: 'API IMPURITIES & REFERENCE STANDARDS', slug: 'api-impurities-and-reference-standards', icon: LuFlaskConical },
@@ -398,18 +405,21 @@ export default function Navbar() {
 
               {[
                 { name: t('navbar.about') || 'About Us', path: '/about' },
-              ].map((item) => (
-                <Link
-                  key={item.name}
-                  to={item.path}
-                  className="px-2 xl:px-3.2 py-2 text-sm font-semibold tracking-wider transition-all duration-300 group text-heading"
-                >
-                  <span className="relative inline-block pb-1 mt-0.5">
-                    {item.name}
-                    <span className="absolute left-0 right-0 bottom-0 h-[2px] rounded-full transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left bg-primary"></span>
-                  </span>
-                </Link>
-              ))}
+              ].map((item) => {
+                const active = isActivePath(item.path);
+                return (
+                  <Link
+                    key={item.name}
+                    to={item.path}
+                    className={`px-2 xl:px-3.2 py-2 text-sm font-semibold tracking-wider transition-all duration-300 group ${active ? 'text-primary' : 'text-heading hover:text-primary'}`}
+                  >
+                    <span className="relative inline-block pb-1 mt-0.5">
+                      {item.name}
+                      <span className={`absolute left-0 right-0 bottom-0 h-[2px] rounded-full transform transition-transform duration-300 origin-left bg-primary ${active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`}></span>
+                    </span>
+                  </Link>
+                );
+              })}
 
               {/* Products Dropdown */}
               <div
@@ -419,9 +429,13 @@ export default function Navbar() {
               >
                 <button
                   onClick={() => setProductsOpen(!productsOpen)}
-                  className="relative flex items-center gap-1 px-2 xl:px-2 py-2 text-sm font-semibold tracking-wider transition-all duration-300 group-hover:text-primary text-heading"
+                  className={`relative flex items-center gap-1 px-2 xl:px-2 py-2 text-sm font-semibold tracking-wider transition-all duration-300 ${isProductsActive ? 'text-primary' : 'text-heading group-hover:text-primary'}`}
                 >
-                  {t('navbar.products')} <FiChevronDown className={`transition-transform duration-300 ${productsOpen ? 'rotate-180 text-primary' : ''}`} />
+                  <span className="relative inline-block pb-1 mt-0.5">
+                    {t('navbar.products')}
+                    <span className={`absolute left-0 right-0 bottom-0 h-[2px] rounded-full transform transition-transform duration-300 origin-left bg-primary ${isProductsActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`}></span>
+                  </span>
+                  <FiChevronDown className={`transition-transform duration-300 ${productsOpen ? 'rotate-180 text-primary' : ''}`} />
                 </button>
 
                 <AnimatePresence>
@@ -437,6 +451,10 @@ export default function Navbar() {
                         <div className="flex flex-col">
                           {categories.map((category, idx) => {
                             const Icon = category.icon;
+                            const targetPath = category.slug === 'api-impurities-and-reference-standards'
+                              ? `/product-categories-view/${category.slug}`
+                              : `/products-view/${category.categoryName.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join('-')}`;
+                            const isCatActive = decodeURIComponent(pathname).toLowerCase() === targetPath.toLowerCase();
                             return (
                               <motion.div
                                 key={category._id}
@@ -445,18 +463,15 @@ export default function Navbar() {
                                 transition={{ duration: 0.3, delay: idx * 0.05 }}
                               >
                                 <Link
-                                  to={category.slug === 'api-impurities-and-reference-standards'
-                                    ? `/product-categories-view/${category.slug}`
-                                    : `/products-view/${category.categoryName.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join('-')}`
-                                  }
-                                  className="group flex items-center justify-between px-3 py-1.5 border-b border-[#EAF2F4] last:border-b-0 hover:bg-primary/10 transition-all"
+                                  to={targetPath}
+                                  className={`group flex items-center justify-between px-3 py-1.5 border-b border-[#EAF2F4] last:border-b-0 hover:bg-primary/10 transition-all ${isCatActive ? 'bg-primary/10' : ''}`}
                                   onClick={() => setProductsOpen(false)}
                                 >
                                   <div className="flex items-center gap-3">
                                     <div className="w-[28px] h-[28px] rounded-md bg-[#E8F4F6] flex items-center justify-center text-[#1AA3B6] transition-colors shrink-0">
                                       <Icon size={15} strokeWidth={2} />
                                     </div>
-                                    <span className="text-body font-bold text-[12.5px] leading-tight group-hover:text-black transition-colors">
+                                    <span className={`font-bold text-[12.5px] leading-tight transition-colors ${isCatActive ? 'text-primary' : 'text-body group-hover:text-black'}`}>
                                       {translateContent(t, category.categoryName)}
                                     </span>
                                   </div>
@@ -478,18 +493,21 @@ export default function Navbar() {
                 { name: t('navbar.services') || 'Services', path: '/services' },
                 { name: t('navbar.quickEnquiry') || 'Quick Enquiry', path: '/quick-enquiry' },
                 // { name: t('navbar.gallery') || 'Gallery', path: '/gallery' },
-              ].map((item) => (
-                <Link
-                  key={item.name}
-                  to={item.path}
-                  className="px-2 xl:px-3.2 py-2 text-sm font-semibold tracking-wider transition-all duration-300 group text-heading"
-                >
-                  <span className="relative inline-block pb-1 mt-0.5">
-                    {item.name}
-                    <span className="absolute left-0 right-0 bottom-0 h-[2px] rounded-full transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left bg-primary"></span>
-                  </span>
-                </Link>
-              ))}
+              ].map((item) => {
+                const active = isActivePath(item.path);
+                return (
+                  <Link
+                    key={item.name}
+                    to={item.path}
+                    className={`px-2 xl:px-3.2 py-2 text-sm font-semibold tracking-wider transition-all duration-300 group ${active ? 'text-primary' : 'text-heading hover:text-primary'}`}
+                  >
+                    <span className="relative inline-block pb-1 mt-0.5">
+                      {item.name}
+                      <span className={`absolute left-0 right-0 bottom-0 h-[2px] rounded-full transform transition-transform duration-300 origin-left bg-primary ${active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`}></span>
+                    </span>
+                  </Link>
+                );
+              })}
 
               {/* Get In Touch Dropdown */}
               <div
@@ -499,9 +517,13 @@ export default function Navbar() {
               >
                 <button
                   onClick={() => setContactOpen(!contactOpen)}
-                  className="relative flex items-center px-2 xl:px-3 gap-1 py-2 text-sm font-semibold tracking-wider whitespace-nowrap transition-all duration-300 group-hover:text-primary text-heading"
+                  className={`relative flex items-center px-2 xl:px-3 gap-1 py-2 text-sm font-semibold tracking-wider whitespace-nowrap transition-all duration-300 ${isContactActive ? 'text-primary' : 'text-heading group-hover:text-primary'}`}
                 >
-                  {t('navbar.getInTouch')} <FiChevronDown className={`transition-transform duration-300 ${contactOpen ? 'rotate-180 text-primary' : ''}`} />
+                  <span className="relative inline-block pb-1 mt-0.5">
+                    {t('navbar.getInTouch')}
+                    <span className={`absolute left-0 right-0 bottom-0 h-[2px] rounded-full transform transition-transform duration-300 origin-left bg-primary ${isContactActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`}></span>
+                  </span>
+                  <FiChevronDown className={`transition-transform duration-300 ${contactOpen ? 'rotate-180 text-primary' : ''}`} />
                 </button>
 
                 <AnimatePresence>
@@ -513,23 +535,23 @@ export default function Navbar() {
                       transition={{ duration: 0.2, ease: "easeOut" }}
                       className="absolute top-full right-0 mt-2 w-[260px] bg-white shadow-2xl rounded-[20px] py-1 px-3 flex flex-col z-50 before:absolute before:-top-2 before:right-10 before:w-4 before:h-4 before:bg-white before:rotate-45"
                     >
-                      <Link to="/careers" onClick={() => setContactOpen(false)} className="group flex items-center justify-between px-3 py-1.5 border-b border-[#EAF2F4] last:border-b-0 hover:bg-primary/10 transition-all">
+                      <Link to="/careers" onClick={() => setContactOpen(false)} className={`group flex items-center justify-between px-3 py-1.5 border-b border-[#EAF2F4] last:border-b-0 hover:bg-primary/10 transition-all ${isActivePath('/careers') ? 'bg-primary/10' : ''}`}>
                         <div className="flex items-center gap-3">
                           <div className="w-[28px] h-[28px] rounded-md bg-[#E8F4F6] flex items-center justify-center text-[#1AA3B6] transition-colors shrink-0">
                             <LuBriefcase size={15} strokeWidth={2} />
                           </div>
-                          <span className="text-body font-bold text-[12.5px] leading-tight group-hover:text-black transition-colors">
+                          <span className={`font-bold text-[12.5px] leading-tight transition-colors ${isActivePath('/careers') ? 'text-primary' : 'text-body group-hover:text-black'}`}>
                             {t('navbar.careers')}
                           </span>
                         </div>
                         <LuChevronRight className="text-[#1AA3B6] transition-transform shrink-0 ml-2" size={14} strokeWidth={2.5} />
                       </Link>
-                      <Link to="/contact" onClick={() => setContactOpen(false)} className="group flex items-center justify-between px-3 py-1.5 border-b border-[#EAF2F4] last:border-b-0 hover:bg-primary/10 transition-all">
+                      <Link to="/contact" onClick={() => setContactOpen(false)} className={`group flex items-center justify-between px-3 py-1.5 border-b border-[#EAF2F4] last:border-b-0 hover:bg-primary/10 transition-all ${isActivePath('/contact') ? 'bg-primary/10' : ''}`}>
                         <div className="flex items-center gap-3">
                           <div className="w-[28px] h-[28px] rounded-md bg-[#E8F4F6] flex items-center justify-center text-[#1AA3B6] transition-colors shrink-0">
                             <LuPhone size={15} strokeWidth={2} />
                           </div>
-                          <span className="text-body font-bold text-[12.5px] leading-tight group-hover:text-black transition-colors">
+                          <span className={`font-bold text-[12.5px] leading-tight transition-colors ${isActivePath('/contact') ? 'text-primary' : 'text-body group-hover:text-black'}`}>
                             {t('navbar.contact')}
                           </span>
                         </div>
@@ -651,15 +673,19 @@ export default function Navbar() {
             >
               <div className="container mx-auto px-6 py-6 flex flex-col space-y-2 max-h-[calc(100vh-60px)] overflow-y-auto">
 
-                <Link to="/" className="text-heading hover:text-primary py-3 border-b border-border transition-colors" onClick={() => setIsOpen(false)}>{t('navbar.home')}</Link>
-                <Link to="/about" className="text-heading hover:text-primary py-3 border-b border-border transition-colors" onClick={() => setIsOpen(false)}>{t('navbar.about') || 'About'}</Link>
+                <Link to="/" className={`py-3 border-b border-border transition-colors ${isHomePage ? 'text-primary font-semibold' : 'text-heading hover:text-primary'}`} onClick={() => setIsOpen(false)}>
+                  <span className={`inline-block ${isHomePage ? 'border-b-2 border-primary pb-0.5' : ''}`}>{t('navbar.home')}</span>
+                </Link>
+                <Link to="/about" className={`py-3 border-b border-border transition-colors ${isActivePath('/about') ? 'text-primary font-semibold' : 'text-heading hover:text-primary'}`} onClick={() => setIsOpen(false)}>
+                  <span className={`inline-block ${isActivePath('/about') ? 'border-b-2 border-primary pb-0.5' : ''}`}>{t('navbar.about') || 'About'}</span>
+                </Link>
 
                 <div className="py-2 border-b border-border">
                   <button
                     onClick={() => setMobileProductsOpen(!mobileProductsOpen)}
-                    className="w-full flex items-center justify-between font-semibold text-heading py-2 uppercase tracking-wider text-sm"
+                    className={`w-full flex items-center justify-between font-semibold py-2 uppercase tracking-wider text-sm ${isProductsActive ? 'text-primary' : 'text-heading'}`}
                   >
-                    <span>{t('navbar.products')}</span>
+                    <span className={isProductsActive ? 'border-b-2 border-primary pb-0.5' : ''}>{t('navbar.products')}</span>
                     <FiChevronDown className={`transition-transform duration-300 ${mobileProductsOpen ? 'rotate-180' : ''}`} />
                   </button>
                   <AnimatePresence>
@@ -690,27 +716,31 @@ export default function Navbar() {
                   </AnimatePresence>
                 </div>
 
-                <Link to="/services" className="text-heading hover:text-primary py-3 border-b border-border transition-colors" onClick={() => setIsOpen(false)}>{t('navbar.services') || 'Services'}</Link>
-                <Link to="/quick-enquiry" className="text-heading hover:text-primary py-3 border-b border-border transition-colors" onClick={() => setIsOpen(false)}>{t('navbar.quickEnquiry') || 'Quick Enquiry'}</Link>
+                <Link to="/services" className={`py-3 border-b border-border transition-colors ${isActivePath('/services') ? 'text-primary font-semibold' : 'text-heading hover:text-primary'}`} onClick={() => setIsOpen(false)}>
+                  <span className={`inline-block ${isActivePath('/services') ? 'border-b-2 border-primary pb-0.5' : ''}`}>{t('navbar.services') || 'Services'}</span>
+                </Link>
+                <Link to="/quick-enquiry" className={`py-3 border-b border-border transition-colors ${isActivePath('/quick-enquiry') ? 'text-primary font-semibold' : 'text-heading hover:text-primary'}`} onClick={() => setIsOpen(false)}>
+                  <span className={`inline-block ${isActivePath('/quick-enquiry') ? 'border-b-2 border-primary pb-0.5' : ''}`}>{t('navbar.quickEnquiry') || 'Quick Enquiry'}</span>
+                </Link>
 
                 {/* <Link to="/gallery" className="text-heading hover:text-primary py-3 border-b border-border transition-colors font-medium" onClick={() => setIsOpen(false)}>{t('navbar.gallery') || 'Gallery'}</Link> */}
 
-                <Link to="/compare" className="flex items-center justify-between text-heading hover:text-primary py-3 border-b border-border transition-colors" onClick={() => setIsOpen(false)}>
-                  <span>{t('navbar.compare') || 'Compare Products'}</span>
+                <Link to="/compare" className={`flex items-center justify-between py-3 border-b border-border transition-colors ${isActivePath('/compare') ? 'text-primary font-semibold' : 'text-heading hover:text-primary'}`} onClick={() => setIsOpen(false)}>
+                  <span className={isActivePath('/compare') ? 'border-b-2 border-primary pb-0.5' : ''}>{t('navbar.compare') || 'Compare Products'}</span>
                   {compareItems?.length > 0 && <span className="bg-primary text-white text-[10px] px-2 py-0.5 rounded-full">{compareItems.length}</span>}
                 </Link>
 
-                <Link to="/wishlist" className="flex items-center justify-between text-heading hover:text-primary py-3 border-b border-border transition-colors" onClick={() => setIsOpen(false)}>
-                  <span>{t('navbar.wishlist') || 'Wishlist'}</span>
+                <Link to="/wishlist" className={`flex items-center justify-between py-3 border-b border-border transition-colors ${isActivePath('/wishlist') ? 'text-primary font-semibold' : 'text-heading hover:text-primary'}`} onClick={() => setIsOpen(false)}>
+                  <span className={isActivePath('/wishlist') ? 'border-b-2 border-primary pb-0.5' : ''}>{t('navbar.wishlist') || 'Wishlist'}</span>
                   {wishlistCount > 0 && <span className="bg-primary text-white text-[10px] px-2 py-0.5 rounded-full">{wishlistCount}</span>}
                 </Link>
 
                 <div className="py-2 border-b border-border">
                   <button
                     onClick={() => setMobileContactOpen(!mobileContactOpen)}
-                    className="w-full flex items-center justify-between font-semibold text-heading py-2 uppercase tracking-wider text-sm"
+                    className={`w-full flex items-center justify-between font-semibold py-2 uppercase tracking-wider text-sm ${isContactActive ? 'text-primary' : 'text-heading'}`}
                   >
-                    <span>{t('navbar.getInTouch') || t('navbar.getInTouch3')}</span>
+                    <span className={isContactActive ? 'border-b-2 border-primary pb-0.5' : ''}>{t('navbar.getInTouch') || t('navbar.getInTouch3')}</span>
                     <FiChevronDown className={`transition-transform duration-300 ${mobileContactOpen ? 'rotate-180' : ''}`} />
                   </button>
                   <AnimatePresence>
@@ -722,9 +752,9 @@ export default function Navbar() {
                         className="overflow-hidden"
                       >
                         <div className="flex flex-col space-y-2 pl-4 pt-2 pb-2">
-                          <Link to="/news" className="text-heading hover:text-primary py-1.5 transition-colors text-sm" onClick={() => setIsOpen(false)}>{t('navbar.news') || 'News'}</Link>
-                          <Link to="/careers" className="text-heading hover:text-primary py-1.5 transition-colors text-sm" onClick={() => setIsOpen(false)}>{t('navbar.careers') || 'Careers'}</Link>
-                          <Link to="/contact" className="text-heading hover:text-primary py-1.5 transition-colors text-sm" onClick={() => setIsOpen(false)}>{t('navbar.contact') || 'Contact'}</Link>
+                          <Link to="/news" className={`py-1.5 transition-colors text-sm ${isActivePath('/news') ? 'text-primary font-semibold' : 'text-heading hover:text-primary'}`} onClick={() => setIsOpen(false)}>{t('navbar.news') || 'News'}</Link>
+                          <Link to="/careers" className={`py-1.5 transition-colors text-sm ${isActivePath('/careers') ? 'text-primary font-semibold' : 'text-heading hover:text-primary'}`} onClick={() => setIsOpen(false)}>{t('navbar.careers') || 'Careers'}</Link>
+                          <Link to="/contact" className={`py-1.5 transition-colors text-sm ${isActivePath('/contact') ? 'text-primary font-semibold' : 'text-heading hover:text-primary'}`} onClick={() => setIsOpen(false)}>{t('navbar.contact') || 'Contact'}</Link>
                         </div>
                       </motion.div>
                     )}

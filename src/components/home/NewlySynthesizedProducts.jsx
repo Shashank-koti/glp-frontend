@@ -207,7 +207,7 @@ export default function NewlySynthesizedProducts() {
                           <span>{t('productsView.catNo')}</span>
                         </div>
                         <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
-                        <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">
+                        <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6] selection:text-white">
                           {product.specifications?.catalogueNumber || product.catalogueNumber || 'N/A'}
                         </span>
                       </div>
@@ -218,7 +218,7 @@ export default function NewlySynthesizedProducts() {
                           <span>{t('productsView.casNumber')}</span>
                         </div>
                         <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
-                        <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">
+                        <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6] selection:text-white">
                           {product.specifications?.casNumber || product.casNumber || 'N/A'}
                         </span>
                       </div>
@@ -229,7 +229,7 @@ export default function NewlySynthesizedProducts() {
                           <span>{t('productsView.molFormula')}</span>
                         </div>
                         <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
-                        <span className="font-semibold text-heading text-left uppercase w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">
+                        <span className="font-semibold text-heading text-left uppercase w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6] selection:text-white">
                           {product.specifications?.molecularFormula || product.molecularFormula || 'N/A'}
                         </span>
                       </div>
@@ -240,7 +240,7 @@ export default function NewlySynthesizedProducts() {
                           <span>{t('productsView.molWeight')}</span>
                         </div>
                         <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
-                        <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">
+                        <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6] selection:text-white">
                           {product.specifications?.molecularWeight || product.molecularWeight || 'N/A'}
                         </span>
                       </div>

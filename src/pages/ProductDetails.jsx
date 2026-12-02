@@ -133,7 +133,7 @@ export default function ProductDetails() {
       }
     };
 
-    // checkUserLocation();
+    checkUserLocation();
   }, []);
 
   const handleQuoteChange = (e) => {
@@ -184,20 +184,24 @@ export default function ProductDetails() {
   };
 
   const [downloadNotice, setDownloadNotice] = useState(null);
+  const [downloadingDoc, setDownloadingDoc] = useState(null);
 
-  const handleDownload = (docType) => {
+  const handleDownload = async (docType) => {
     if (!product) return;
 
     const rawType = (docType || '').toLowerCase();
     let typeKey = 'msds';
     let label = 'MSDS';
+    let docKey = 'msds';
 
     if (rawType.includes('draft')) {
       typeKey = 'draft-coa';
       label = 'Draft COA';
+      docKey = 'draftCoa';
     } else if (rawType.includes('coa')) {
       typeKey = 'coa';
       label = 'COA';
+      docKey = 'coa';
     }
 
     // 1. If user is not logged in: display login prompt and open auth modal
@@ -211,12 +215,78 @@ export default function ProductDetails() {
       return;
     }
 
-    // 2. If user is already logged in: display "We are updating it, request us for the document."
-    setDownloadNotice({
-      type: 'info',
-      docLabel: label,
-      message: 'We are updating it, request us for the document.',
-    });
+    const showUnavailableNotice = () => {
+      setDownloadNotice({
+        type: 'info',
+        docLabel: label,
+        message: 'We are updating it, request us for the document.',
+      });
+    };
+
+    const summaryEntry = product.documentSummary?.[docKey];
+    const docEntry = product.documents?.[docKey];
+    const directUrl =
+      summaryEntry?.url ||
+      (docKey === 'msds' ? product.msdsUrl : docKey === 'draftCoa' ? product.draftCoaUrl : product.coaUrl) ||
+      docEntry?.url;
+    const isAvailable = Boolean(
+      summaryEntry?.available ||
+      (docKey === 'msds' ? product.hasMsds : docKey === 'draftCoa' ? product.hasDraftCoa : product.hasCoa) ||
+      directUrl
+    );
+
+    // 2. If user is logged in and no document is present: show request notice
+    if (!isAvailable) {
+      showUnavailableNotice();
+      return;
+    }
+
+    // 3. Document is present: download it directly
+    setDownloadNotice(null);
+    const downloadUrl =
+      summaryEntry?.downloadUrl ||
+      `${API_BASE_URL}/products/${encodeURIComponent(product.slug || product._id)}/download/${typeKey}`;
+    const fallbackFileName =
+      summaryEntry?.fileName ||
+      docEntry?.fileName ||
+      `${product.slug || 'document'}-${typeKey}.pdf`;
+
+    try {
+      setDownloadingDoc(typeKey);
+      const response = await fetch(downloadUrl, {
+        headers: { Accept: 'application/pdf, application/octet-stream, */*' },
+      });
+      const contentType = response.headers.get('content-type') || '';
+      if (!response.ok || contentType.includes('application/json')) {
+        showUnavailableNotice();
+        return;
+      }
+
+      const blob = await response.blob();
+      const blobUrl = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = fallbackFileName;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => window.URL.revokeObjectURL(blobUrl), 1000);
+    } catch (error) {
+      if (directUrl) {
+        const link = document.createElement('a');
+        link.href = directUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.download = fallbackFileName;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      } else {
+        showUnavailableNotice();
+      }
+    } finally {
+      setDownloadingDoc(null);
+    }
   };
 
   useEffect(() => {
@@ -546,6 +616,30 @@ export default function ProductDetails() {
     </div>
   );
 
+  const renderUsageAndDisclaimer = () => (
+    <div className="flex flex-col gap-4">
+      {/* Usage Note */}
+      <div className="bg-orange-50 border border-orange-100 rounded-2xl p-2 shadow-sm">
+        <h3 className="text-[13px] font-bold text-orange-600 uppercase tracking-wider mb-2 flex items-center gap-2">
+          <FiInfo size={16} /> {t('productDetails.usageNote')}
+        </h3>
+        <p className="text-[14px] text-body font-medium leading-relaxed">
+          {t('productDetails.thisProductIsForLaboratoryResearchAnd')}
+        </p>
+      </div>
+
+      {/* Disclaimer */}
+      <div className="bg-rose-50 border border-rose-100 rounded-2xl p-2 shadow-sm">
+        <h3 className="text-[13px] font-bold text-rose-600 uppercase tracking-wider mb-2 flex items-center gap-2">
+          <FiInfo size={16} /> {t('productDetails.disclaimer')}
+        </h3>
+        <p className="text-[14px] text-rose-900/80 font-medium leading-relaxed">
+          {t('productDetails.thePaslProductInformationReflectsExistingKnowledge')}
+        </p>
+      </div>
+    </div>
+  );
+
   const casNumber = product.specifications?.casNumber || product.casNumber || '';
   const mainDrugName = product.mainProduct?.heading || product.mainProduct?.name || '';
   const cleanName = product.name?.split(';')[0]?.trim() || '';
@@ -716,8 +810,9 @@ export default function ProductDetails() {
               <div className="flex flex-col sm:flex-row gap-3">
                 <button
                   type="button"
+                  disabled={downloadingDoc === 'msds'}
                   onClick={() => handleDownload('MSDS')}
-                  className="flex-1 bg-[#E8F4F6] border border-[#1AA3B6] shadow-md hover:shadow-lg rounded-xl py-3 px-4 flex items-center justify-center gap-2 hover:bg-[#1AA3B6] hover:text-white transition-all group cursor-pointer"
+                  className="flex-1 bg-[#E8F4F6] border border-[#1AA3B6] shadow-md hover:shadow-lg rounded-xl py-3 px-4 flex items-center justify-center gap-2 hover:bg-[#1AA3B6] hover:text-white transition-all group cursor-pointer disabled:opacity-60 disabled:cursor-wait"
                 >
                   {!user ? (
                     <FiLock size={16} className="text-[#0B7285] group-hover:text-white shrink-0" />
@@ -730,8 +825,9 @@ export default function ProductDetails() {
                 </button>
                 <button
                   type="button"
+                  disabled={downloadingDoc === ((product.availability || 'In Stock').toLowerCase() === 'in stock' ? 'coa' : 'draft-coa')}
                   onClick={() => handleDownload((product.availability || 'In Stock').toLowerCase() === 'in stock' ? 'COA' : 'Draft COA')}
-                  className="flex-1 bg-[#E8F4F6] border border-[#1AA3B6] shadow-md hover:shadow-lg rounded-xl py-3 px-4 flex items-center justify-center gap-2 hover:bg-[#1AA3B6] hover:text-white transition-all group cursor-pointer"
+                  className="flex-1 bg-[#E8F4F6] border border-[#1AA3B6] shadow-md hover:shadow-lg rounded-xl py-3 px-4 flex items-center justify-center gap-2 hover:bg-[#1AA3B6] hover:text-white transition-all group cursor-pointer disabled:opacity-60 disabled:cursor-wait"
                 >
                   {!user ? (
                     <FiLock size={16} className="text-[#0B7285] group-hover:text-white shrink-0" />
@@ -806,6 +902,9 @@ export default function ProductDetails() {
                 </button>
               </div>
             </div>
+
+            {/* Usage Note & Disclaimer (Left column for Indian users) */}
+            {isIndianUser && renderUsageAndDisclaimer()}
 
             {/* Features Block (Two rows, 2 items per row) */}
             {/* <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-sm border border-[#EAF2F4] p-2 flex flex-col divide-y divide-slate-100">
@@ -946,25 +1045,8 @@ export default function ProductDetails() {
                 </p>
               </div>
 
-              {/* Usage Note */}
-              <div className="bg-orange-50 border border-orange-100 rounded-2xl p-2 shadow-sm">
-                <h3 className="text-[13px] font-bold text-orange-600 uppercase tracking-wider mb-2 flex items-center gap-2">
-                  <FiInfo size={16} /> {t('productDetails.usageNote')}
-                </h3>
-                <p className="text-[14px] text-body font-medium leading-relaxed">
-                  {t('productDetails.thisProductIsForLaboratoryResearchAnd')}
-                </p>
-              </div>
-
-              {/* Disclaimer */}
-              <div className="bg-rose-50 border border-rose-100 rounded-2xl p-2 shadow-sm">
-                <h3 className="text-[13px] font-bold text-rose-600 uppercase tracking-wider mb-2 flex items-center gap-2">
-                  <FiInfo size={16} /> {t('productDetails.disclaimer')}
-                </h3>
-                <p className="text-[14px] text-rose-900/80 font-medium leading-relaxed">
-                  {t('productDetails.thePaslProductInformationReflectsExistingKnowledge')}
-                </p>
-              </div>
+              {/* Usage Note & Disclaimer (Right column for non-Indian users) */}
+              {!isIndianUser && renderUsageAndDisclaimer()}
 
             </div>
           </div>
@@ -1098,7 +1180,7 @@ export default function ProductDetails() {
                       <span>{t('productDetails.catNo')}</span>
                     </div>
                     <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
-                    <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">{rel.specifications?.catalogueNumber || rel.catalogueNumber || 'N/A'}</span>
+                    <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6] selection:text-white">{rel.specifications?.catalogueNumber || rel.catalogueNumber || 'N/A'}</span>
                   </div>
                   {/* row 1 */}
                   <div className="flex items-center p-1.5 border-b border-[#EAF2F4] text-[12px] bg-white group/row hover:bg-[#F8FAFC] transition-colors relative select-text cursor-text">
@@ -1107,7 +1189,7 @@ export default function ProductDetails() {
                       <span>{t('productDetails.casNumber')}</span>
                     </div>
                     <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
-                    <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">{rel.specifications?.casNumber || rel.casNumber || 'N/A'}</span>
+                    <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6] selection:text-white">{rel.specifications?.casNumber || rel.casNumber || 'N/A'}</span>
                   </div>
                   {/* row 2 */}
                   <div className="flex items-center p-1.5 border-b border-[#EAF2F4] text-[12px] bg-white group/row hover:bg-[#F8FAFC] transition-colors relative select-text cursor-text">
@@ -1116,7 +1198,7 @@ export default function ProductDetails() {
                       <span>{t('productDetails.molFormula')}</span>
                     </div>
                     <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
-                    <span className="font-semibold text-heading text-left uppercase w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">{rel.specifications?.molecularFormula || rel.molecularFormula || 'N/A'}</span>
+                    <span className="font-semibold text-heading text-left uppercase w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6] selection:text-white">{rel.specifications?.molecularFormula || rel.molecularFormula || 'N/A'}</span>
                   </div>
                   {/* row 3 */}
                   <div className="flex items-center p-1.5 text-[12px] bg-white group/row hover:bg-[#F8FAFC] transition-colors relative select-text cursor-text">
@@ -1125,7 +1207,7 @@ export default function ProductDetails() {
                       <span>{t('productDetails.molWeight')}</span>
                     </div>
                     <div className="block w-[1.5px] h-5 bg-slate-300 group-hover/row:bg-[#1AA3B6]/50 transition-colors mx-2 shrink-0"></div>
-                    <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6]/20">{rel.specifications?.molecularWeight || rel.molecularWeight || 'N/A'}</span>
+                    <span className="font-semibold text-heading text-left w-1/2 truncate pl-1 select-text cursor-text selection:bg-[#1AA3B6] selection:text-white">{rel.specifications?.molecularWeight || rel.molecularWeight || 'N/A'}</span>
                   </div>
                 </div>
                 <div className="mt-auto pt-2 flex gap-3">

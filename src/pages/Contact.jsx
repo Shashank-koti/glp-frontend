@@ -1,6 +1,7 @@
 import { translateContent } from '../i18n/content';
 import { motion } from 'framer-motion';
 import { FiMapPin, FiPhone, FiMail, FiGlobe, FiClock, FiLock, FiArrowRight, FiHeadphones, FiShield, FiSmartphone } from 'react-icons/fi';
+import { FaWhatsapp } from "react-icons/fa";
 import { TbDeviceLandlinePhone } from 'react-icons/tb';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -261,7 +262,7 @@ export default function Contact() {
                     {/* Mobile 1 */}
                     <div className="flex items-center gap-2.5 h-6">
                       <span className="w-5 h-5 flex items-center justify-center shrink-0 text-[#0B7285]">
-                        <FiSmartphone size={16} />
+                        <FaWhatsapp size={16} />
                       </span>
                       <a
                         href="tel:+917093019389"
@@ -277,10 +278,10 @@ export default function Contact() {
                         <FiSmartphone size={16} />
                       </span>
                       <a
-                        href="tel:+918341411731"
+                        href="tel:+919866074638"
                         className="font-heading text-[14.5px] sm:text-[15px] font-semibold text-slate-800 hover:text-[#1AA3B6] transition-colors leading-none tabular-nums [font-feature-settings:'tnum']"
                       >
-                        +91 8341411731
+                        +91 9866074638
                       </a>
                     </div>
                   </div>

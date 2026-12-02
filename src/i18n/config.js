@@ -47,7 +47,7 @@ i18n
 if (typeof window !== 'undefined') {
   const applyLanguage = lng => {
     document.documentElement.lang = lng;
-    document.documentElement.dir = i18n.dir(lng);
+    document.documentElement.dir = 'ltr';
     const t = i18n.getFixedT(lng);
     updateMetadata(t);
     updateOrganizationMetadata(t);

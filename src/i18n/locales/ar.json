@@ -1102,7 +1102,19 @@
     "proceedToCheckout": "ابدأوا بالفحص",
     "loginForDocument": "يُرجى تسجيل الدخول لتنزيل {{document}}.",
     "familyStandards": " | مواد {{family}} المرجعية",
-    "tierRequest": "أرغب في الحصول على عرض سعر لكمية {{unit}} من {{name}} (CAS: {{cas}})."
+    "tierRequest": "أرغب في الحصول على عرض سعر لكمية {{unit}} من {{name}} (CAS: {{cas}}).",
+    "availablePackSizes": "أحجام العبوات المتوفرة",
+    "customQtyAvailable": "اختر حجم العبوة لطلب عرض سعر أو كمية مخصصة",
+    "customBulk": "كميات مخصصة / بالجملة",
+    "onRequestBadge": "عند الطلب",
+    "globalComplianceTitle": "الامتثال العالمي",
+    "globalComplianceDesc": "الالتزام بالمعايير التنظيمية الدولية",
+    "reliableQualityTitle": "جودة موثوقة",
+    "reliableQualityDesc": "رقابة صارمة على الجودة في كل خطوة",
+    "expertSupportTitle": "دعم فني متخصص",
+    "expertSupportDesc": "مساعدة تقنية مباشرة من خبرائنا",
+    "onTimeDeliveryTitle": "التسليم في الموعد",
+    "onTimeDeliveryDesc": "التزام تام بالشحن الآمن والموثوق"
   },
   "chatbot": {
     "assistantTitle": "مساعد GLP الذكي",

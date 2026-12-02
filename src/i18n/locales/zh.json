@@ -1102,7 +1102,19 @@
     "proceedToCheckout": "继续取出",
     "loginForDocument": "请登录以下载 {{document}}。",
     "familyStandards": " | {{family}} 标准品",
-    "tierRequest": "我想询问 {{unit}} 的 {{name}}（CAS：{{cas}}）的报价。"
+    "tierRequest": "我想询问 {{unit}} 的 {{name}}（CAS：{{cas}}）的报价。",
+    "availablePackSizes": "可选包装规格",
+    "customQtyAvailable": "选择包装规格即可申请报价或定制大包装",
+    "customBulk": "定制大包装",
+    "onRequestBadge": "按需报价",
+    "globalComplianceTitle": "全球法规合规",
+    "globalComplianceDesc": "符合国际药政法规与药典标准",
+    "reliableQualityTitle": "卓越可靠品质",
+    "reliableQualityDesc": "每一环节均实施严格的质量控制",
+    "expertSupportTitle": "专家技术支持",
+    "expertSupportDesc": "资深科研团队提供专业技术支持",
+    "onTimeDeliveryTitle": "准时安全交付",
+    "onTimeDeliveryDesc": "致力于稳定、快捷与合规的全球配送"
   },
   "chatbot": {
     "assistantTitle": "GLP 智能助理",

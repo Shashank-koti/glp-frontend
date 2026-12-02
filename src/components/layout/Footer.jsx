@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
-import { FiMail, FiMapPin, FiLinkedin, FiInstagram, FiFacebook, FiSmartphone } from 'react-icons/fi';
+import { FiMail, FiMapPin, FiLinkedin, FiInstagram, FiFacebook, FiPhone } from 'react-icons/fi';
+import { FaWhatsapp } from 'react-icons/fa';
 import { TbDeviceLandlinePhone } from 'react-icons/tb';
 import { useTranslation } from 'react-i18next';
 import navImg from "/navImg.png";
@@ -132,25 +133,32 @@ export default function Footer() {
                 </a>
               </li>
 
-              {/* Mobile Numbers */}
-              <li className="flex items-start gap-3 group">
-                <div className="mt-0.5 w-7 h-7 rounded-lg bg-white/10 border border-white/15 shadow-sm flex items-center justify-center text-[#5CE1E6] group-hover:bg-[#1AA3B6] group-hover:text-white transition-all duration-300 shrink-0">
-                  <FiSmartphone size={13} />
+              {/* WhatsApp Number */}
+              <li className="flex items-center gap-3 group">
+                <div className="w-7 h-7 rounded-lg bg-white/10 border border-white/15 shadow-sm flex items-center justify-center text-[#5CE1E6] group-hover:bg-[#1AA3B6] group-hover:text-white transition-all duration-300 shrink-0">
+                  <FaWhatsapp size={14} />
                 </div>
-                <div className="flex flex-col gap-1.5">
-                  <a
-                    href="tel:+917093019389"
-                    className="font-heading text-[13.5px] sm:text-[14px] text-slate-200 group-hover:text-white hover:text-[#5CE1E6] transition-colors leading-none tabular-nums [font-feature-settings:'tnum']"
-                  >
-                    +91 7093019389
-                  </a>
-                  <a
-                    href="tel:+918341411731"
-                    className="font-heading text-[13.5px] sm:text-[14px] text-slate-200 group-hover:text-white hover:text-[#5CE1E6] transition-colors leading-none tabular-nums [font-feature-settings:'tnum']"
-                  >
-                    +91 8341411731
-                  </a>
+                <a
+                  href="https://wa.me/917093019389"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-heading text-[13.5px] sm:text-[14px] text-slate-200 group-hover:text-white hover:text-[#5CE1E6] transition-colors leading-none tabular-nums [font-feature-settings:'tnum']"
+                >
+                  +91 7093019389
+                </a>
+              </li>
+
+              {/* Call Number */}
+              <li className="flex items-center gap-3 group">
+                <div className="w-7 h-7 rounded-lg bg-white/10 border border-white/15 shadow-sm flex items-center justify-center text-[#5CE1E6] group-hover:bg-[#1AA3B6] group-hover:text-white transition-all duration-300 shrink-0">
+                  <FiPhone size={13} />
                 </div>
+                <a
+                  href="tel:+919866074638"
+                  className="font-heading text-[13.5px] sm:text-[14px] text-slate-200 group-hover:text-white hover:text-[#5CE1E6] transition-colors leading-none tabular-nums [font-feature-settings:'tnum']"
+                >
+                  +91 9866074638
+                </a>
               </li>
 
               {/* Email */}
