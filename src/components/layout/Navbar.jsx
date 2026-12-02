@@ -138,7 +138,7 @@ export default function Navbar() {
     <header className="fixed top-0 left-0 w-full z-50 transition-all duration-500 bg-slate-50 shadow-md border-b border-border ">
 
       {/* Top Bar - Visible on all screens */}
-      <div className="w-full relative z-50 transition-all duration-500 border-b bg-primary/90 border-border/60 text-black">
+      <div className="w-full relative z-50 transition-all duration-500 border-b bg-[#0B7285] border-border/60 text-black">
         <div className="w-full mx-auto px-2.5 sm:px-6 lg:px-4 xl:px-6">
           <div className="flex justify-between items-center h-[40px] lg:h-[50px] text-[12px] lg:text-[13px] font-lg antialiased tracking-wide">
             {/* Left Side: Contact Info */}
@@ -268,34 +268,34 @@ export default function Navbar() {
                   <AnimatePresence>
                     {langOpen && (
                       <div id="header-language-options" className="absolute right-0 top-full w-32 pt-2 z-50">
-                      <motion.div
-                        initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                        transition={{ duration: 0.2 }}
-                        className="w-32 bg-white/95 backdrop-blur-xl rounded-xl shadow-xl border border-border p-1.5 text-heading"
-                      >
-                        {languages.map((lang) => (
-                          <button
-                            key={lang.code}
-                            data-language-option
-                            lang={lang.code}
-                            aria-pressed={currentLang === lang.code}
-                            onClick={() => {
-                              i18n.changeLanguage(lang.code);
-                              languageButton.current.focus();
-                              setLangOpen(false);
-                            }}
-                            className={`w-full text-left px-3 py-2 text-[12.5px] rounded-lg transition-all duration-300 flex items-center justify-between group ${currentLang === lang.code
-                              ? 'text-white bg-[#084553] font-semibold'
-                              : 'hover:bg-background hover:text-primary'
-                              }`}
-                          >
-                            {lang.name}
-                            {currentLang === lang.code && <div className="w-1 h-1 rounded-full bg-primary"></div>}
-                          </button>
-                        ))}
-                      </motion.div>
+                        <motion.div
+                          initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                          transition={{ duration: 0.2 }}
+                          className="w-32 bg-white/95 backdrop-blur-xl rounded-xl shadow-xl border border-border p-1.5 text-heading"
+                        >
+                          {languages.map((lang) => (
+                            <button
+                              key={lang.code}
+                              data-language-option
+                              lang={lang.code}
+                              aria-pressed={currentLang === lang.code}
+                              onClick={() => {
+                                i18n.changeLanguage(lang.code);
+                                languageButton.current.focus();
+                                setLangOpen(false);
+                              }}
+                              className={`w-full text-left px-3 py-2 text-[12.5px] rounded-lg transition-all duration-300 flex items-center justify-between group ${currentLang === lang.code
+                                ? 'text-white bg-[#084553] font-semibold'
+                                : 'hover:bg-background hover:text-primary'
+                                }`}
+                            >
+                              {lang.name}
+                              {currentLang === lang.code && <div className="w-1 h-1 rounded-full bg-primary"></div>}
+                            </button>
+                          ))}
+                        </motion.div>
                       </div>
                     )}
                   </AnimatePresence>
