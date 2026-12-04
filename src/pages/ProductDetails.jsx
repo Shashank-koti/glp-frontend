@@ -731,36 +731,55 @@ export default function ProductDetails() {
               {renderImageCard()}
             </div>
 
-            {/* Pricing Section (Disabled for now) */}
-            {/* {!isIndianUser && (
-              <div className="bg-gradient-to-b from-white to-[#F8FBFC] rounded-2xl shadow-lg border border-[#EAF2F4] p-6 relative overflow-hidden mt-8 ring-1 ring-black/5">
+            {/* Pricing Section */}
+            {!isIndianUser && (
+              <div className="bg-gradient-to-b from-white to-[#F8FBFC] rounded-2xl shadow-lg border border-[#EAF2F4] p-4 relative overflow-hidden mt-6 ring-1 ring-black/5">
                 <div className="absolute top-0 right-0 w-40 h-40 bg-[#1AA3B6] opacity-[0.05] rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none"></div>
 
-                <div className="flex items-center gap-3 mb-6 relative z-10">
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1AA3B6] to-[#0B7285] flex items-center justify-center text-white shadow-md">
-                    <FiDollarSign size={20} />
+                <div className="flex items-center gap-2.5 mb-3.5 relative z-10">
+                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#1AA3B6] to-[#0B7285] flex items-center justify-center text-white shadow-sm">
+                    <FiDollarSign size={17} />
                   </div>
-                  <h2 className="text-[19px] font-extrabold text-heading tracking-tight">{t('productDetails.packSizesPricing')}</h2>
+                  <h2 className="text-[17px] sm:text-[18px] font-extrabold text-heading tracking-tight">{t('productDetails.packSizesPricing')}</h2>
                 </div>
 
-                <div className="flex flex-col gap-2">
-                  {(product.pricingTiers && product.pricingTiers.length > 0
-                    ? product.pricingTiers.map(t => {
-                      const hasPrice = t.price !== undefined && t.price !== null && t.price !== '' && !isNaN(Number(t.price)) && Number(t.price) > 0;
+                <div className="grid grid-cols-2 gap-2.5 relative z-10">
+                  {(() => {
+                    const normalizeSizeKey = (s = '') => String(s).toLowerCase().replace(/\s+/g, '');
+                    const tierMap = new Map();
+                    if (Array.isArray(product.pricingTiers)) {
+                      product.pricingTiers.forEach((item) => {
+                        if (item?.size) {
+                          tierMap.set(normalizeSizeKey(item.size), item);
+                        }
+                      });
+                    }
+
+                    const standardSlots = [
+                      { unit: '25 mg', keys: ['25mg'] },
+                      { unit: '50 mg', keys: ['50mg'] },
+                      { unit: '100 mg', keys: ['100mg'] },
+                      { unit: 'Custom Bulk', keys: ['custombulk', 'bulk', 'custom'] },
+                    ];
+
+                    return standardSlots.map((slot) => {
+                      const matched = slot.keys.map((k) => tierMap.get(k)).find(Boolean);
+                      const hasPrice =
+                        matched &&
+                        matched.price !== undefined &&
+                        matched.price !== null &&
+                        matched.price !== '' &&
+                        !isNaN(Number(matched.price)) &&
+                        Number(matched.price) > 0;
+
                       return {
-                        unit: t.size || t.unit,
-                        price: hasPrice ? Number(t.price).toFixed(2) : null,
-                        highlight: Boolean(t.isBestValue),
-                        badge: t.isBestValue ? 'Best Value' : null,
-                        desc: t.description || 'Standard pack'
+                        unit: slot.unit,
+                        price: hasPrice ? Number(matched.price).toFixed(2) : null,
+                        highlight: Boolean(matched?.isBestValue),
+                        badge: matched?.isBestValue ? 'Best Value' : null,
                       };
-                    })
-                    : [
-                      { unit: '25 mg', price: null, highlight: false },
-                      { unit: '50 mg', price: null, highlight: false },
-                      { unit: '100 mg', price: null, highlight: true, badge: 'Popular' }
-                    ]
-                  ).map((tier, idx) => (
+                    });
+                  })().map((tier, idx) => (
                     <div
                       key={idx}
                       onClick={() => {
@@ -768,42 +787,40 @@ export default function ProductDetails() {
                         setQuoteFormData({ ...quoteFormData, message: t('productDetails.tierRequest', { unit: tier.unit, name: product.name?.split(';')[0], cas: product.casNumber }) });
                         setShowQuoteForm(true);
                       }}
-                      className={`group rounded-xl p-1.5 flex items-center justify-between cursor-pointer transition-all duration-300 relative overflow-hidden ${tier.highlight ? 'border border-[#1AA3B6]/30 bg-[#1AA3B6]/[0.02] shadow-[0_2px_10px_rgba(26,163,182,0.05)] hover:bg-[#1AA3B6]/[0.05]' : 'border border-[#EAF2F4] bg-white hover:border-[#1AA3B6]/50 hover:shadow-sm'}`}
+                      className={`group rounded-xl px-2.5 py-2 flex flex-col items-center justify-center text-center gap-1 cursor-pointer transition-all duration-300 relative overflow-hidden ${tier.highlight ? 'border border-[#1AA3B6]/40 bg-[#1AA3B6]/[0.03] shadow-[0_2px_10px_rgba(26,163,182,0.06)] hover:bg-[#1AA3B6]/[0.07]' : 'border border-[#EAF2F4] bg-white hover:border-[#1AA3B6]/50 hover:shadow-md'}`}
                     >
                       {tier.highlight && (
-                        <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#1AA3B6] to-[#0B7285]"></div>
+                        <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[#1AA3B6] to-[#0B7285]"></div>
                       )}
 
-                      <div className={`flex flex-col ${tier.highlight ? 'pl-4' : 'pl-2'}`}>
-                        <div className="flex items-center gap-2">
-                          <span className="text-heading font-extrabold text-[17px]">{tier.unit}</span>
-                          {tier.badge && (
-                            <span className="bg-[#1AA3B6] text-white text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
-                              {tier.badge}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-
-                      <div className="flex flex-col items-end pr-2">
-                        {tier.price ? (
-                          <span className={`text-[20px] font-black tracking-tight ${tier.highlight ? 'text-[#1AA3B6]' : 'text-heading'}`}>
-                            ${tier.price}
-                          </span>
-                        ) : (
-                          <span className="text-[13px] sm:text-[14px] font-bold text-[#0B7285] bg-[#E8F4F6] px-2.5 py-1 rounded-lg border border-[#1AA3B6]/20 group-hover:bg-[#1AA3B6] group-hover:text-white transition-colors">
-                            (On Request)
+                      <div className="flex items-center justify-center gap-1.5">
+                        <span className="text-heading font-extrabold text-[14px] sm:text-[15px] leading-tight">{tier.unit}</span>
+                        {tier.badge && (
+                          <span className="bg-[#1AA3B6] text-white text-[8.5px] font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wider">
+                            {tier.badge}
                           </span>
                         )}
-                        <span className="text-[10px] text-[#1AA3B6] font-bold opacity-0 group-hover:opacity-100 transition-opacity uppercase tracking-wider flex items-center gap-1 mt-0.5">
-                          {tier.price ? 'proceed to check out' : 'request quote'} <FiChevronRight size={10} />
-                        </span>
                       </div>
+
+                      {tier.price ? (
+                        <div className="flex flex-col items-center">
+                          <span className={`text-[17px] sm:text-[18px] font-black tracking-tight leading-tight ${tier.highlight ? 'text-[#1AA3B6]' : 'text-heading'}`}>
+                            ${tier.price}
+                          </span>
+                          <span className="text-[9px] text-[#1AA3B6] font-bold opacity-0 group-hover:opacity-100 transition-opacity uppercase tracking-wider flex items-center gap-0.5">
+                            checkout <FiChevronRight size={9} />
+                          </span>
+                        </div>
+                      ) : (
+                        <span className="text-[11px] sm:text-[12px] font-bold text-[#0B7285] bg-[#E8F4F6] px-2.5 py-0.5 rounded-md border border-[#1AA3B6]/20 group-hover:bg-[#1AA3B6] group-hover:text-white transition-colors whitespace-nowrap inline-flex items-center gap-0.5">
+                          Request Quote <FiChevronRight size={11} />
+                        </span>
+                      )}
                     </div>
                   ))}
                 </div>
               </div>
-            )} */}
+            )}
 
             {/* Download Documents */}
             <div className="flex flex-col gap-2.5">

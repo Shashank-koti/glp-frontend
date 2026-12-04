@@ -78,10 +78,9 @@ export default function Navbar() {
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (!languageArea.current?.contains(event.target)) setLangOpen(false);
-      if (searchRef.current && !searchRef.current.contains(event.target)) {
-        setShowSearchDropdown(false);
-      }
-      if (mobileSearchRef.current && !mobileSearchRef.current.contains(event.target)) {
+      const inDesktopSearch = searchRef.current && searchRef.current.contains(event.target);
+      const inMobileSearch = mobileSearchRef.current && mobileSearchRef.current.contains(event.target);
+      if (!inDesktopSearch && !inMobileSearch) {
         setShowSearchDropdown(false);
       }
     };
@@ -143,9 +142,9 @@ export default function Navbar() {
           <div className="flex justify-between items-center h-[40px] lg:h-[50px] text-[12px] lg:text-[13px] font-lg antialiased tracking-wide">
             {/* Left Side: Contact Info */}
             <div className="hidden lg:flex items-center gap-6">
-              <a href="tel:+917093019389" className="flex items-center gap-2 transition-colors group hover:text-primary/80">
+              <a href="tel:+919866074638" className="flex items-center gap-2 transition-colors group hover:text-primary/80">
                 <FiPhone size={15} className="transition-colors text-white" />
-                <span className='text-white'>+91 7093019389</span>
+                <span className='text-white'>+91 9866074638</span>
               </a>
               <a href="mailto:info@glppharmastandards.com" className="flex items-center gap-2 transition-colors group hover:text-primary/80">
                 <FiMail size={15} className="transition-colors text-white" />
