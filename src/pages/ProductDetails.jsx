@@ -170,7 +170,7 @@ export default function ProductDetails() {
 
       if (res.data.success) {
         setQuoteSubmitStatus({ type: 'success', message: 'Quote request submitted successfully!' });
-        setQuoteFormData({ customerName: '', companyName: '', email: '', phone: '', country: '', role: '', message: '' });
+        setQuoteFormData({ customerName: '', companyName: '', email: '', phone: '', country: '', role: '', message: '', poNumber: '' });
         setTimeout(() => {
           setShowQuoteForm(false);
           setQuoteSubmitStatus(null);
@@ -783,7 +783,7 @@ export default function ProductDetails() {
                     <div
                       key={idx}
                       onClick={() => {
-                        setQuoteFormType(tier.price ? 'checkout' : 'quote');
+                        setQuoteFormType('checkout');
                         setQuoteFormData({ ...quoteFormData, message: t('productDetails.tierRequest', { unit: tier.unit, name: product.name?.split(';')[0], cas: product.casNumber }) });
                         setShowQuoteForm(true);
                       }}
