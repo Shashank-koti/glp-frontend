@@ -295,32 +295,34 @@ export default function ProductDetails() {
       try {
         setLoading(true);
         let actualSlug = slug;
-
-        // Detect if the slug is actually a CAS number format
-        if (/^\d+-\d+-\d+$/.test(slug)) {
-          try {
-            const searchRes = await apiClient.get(`/products?search=${encodeURIComponent(slug)}`);
-            if (searchRes.data.success && searchRes.data.data.length > 0) {
-              actualSlug = searchRes.data.data[0].slug;
-              // Update browser URL silently
-              window.history.replaceState(null, '', `/products/${actualSlug}`);
-            }
-          } catch (e) {
-            console.error("CAS lookup failed", e);
-          }
-        }
+        const cleanParam = actualSlug.replace(/\s*\([^)]*\)/g, '').trim();
+        const isCasParam = /^\d{2,7}-\d{2}-\d$/.test(cleanParam);
+        const matchesPrimaryCas = (item, cas) => {
+          const primaryCas = String(item?.specifications?.casNumber || item?.casNumber || '');
+          const cleanItemCas = primaryCas.replace(/\s*\([^)]*\)/g, '').trim();
+          return cleanItemCas === cas || primaryCas.toLowerCase().startsWith(cas.toLowerCase());
+        };
 
         let res;
         try {
-          res = await apiClient.get(`/products/${encodeURIComponent(actualSlug)}`);
+          res = await apiClient.get(`/products/${encodeURIComponent(cleanParam || actualSlug)}`);
+          // Guard: if an older backend resolved by Alternate CAS instead of the primary CAS owner, resolve primary owner
+          if (isCasParam && res?.data?.success && !matchesPrimaryCas(res.data.data, cleanParam)) {
+            const searchRes = await apiClient.get(`/products?search=${encodeURIComponent(cleanParam)}`);
+            const exactOwner = searchRes?.data?.data?.find(p => matchesPrimaryCas(p, cleanParam));
+            if (exactOwner?.slug && exactOwner.slug !== res.data.data?.slug) {
+              actualSlug = exactOwner.slug;
+              res = await apiClient.get(`/products/${encodeURIComponent(exactOwner.slug)}`);
+            }
+          }
         } catch (fetchErr) {
-          // If direct slug lookup fails (e.g. casing or suffix differences), fallback to search
+          // If direct slug/CAS/name lookup fails (e.g. casing or suffix differences), fallback to search
           try {
-            const cleanQuery = actualSlug.replace(/-\d+$/, '').replace(/-/g, ' ');
+            const cleanQuery = cleanParam.replace(/-\d+$/, '').replace(/-/g, ' ').trim();
             const searchFallback = await apiClient.get(`/products?search=${encodeURIComponent(cleanQuery)}`);
             if (searchFallback.data?.success && searchFallback.data.data?.length > 0) {
               const matched = searchFallback.data.data.find(
-                p => p.slug?.toLowerCase() === actualSlug.toLowerCase()
+                p => p.slug?.toLowerCase() === actualSlug.toLowerCase() || p.name?.toLowerCase() === cleanParam.toLowerCase()
               ) || searchFallback.data.data[0];
               if (matched) {
                 actualSlug = matched.slug;
@@ -334,6 +336,9 @@ export default function ProductDetails() {
 
         if (res?.data?.success) {
           const currentProduct = res.data.data;
+          if (currentProduct?.slug && slug !== currentProduct.slug) {
+            window.history.replaceState(null, '', `/products/${currentProduct.slug}`);
+          }
           setProduct(currentProduct);
           // Increment view count in the background
           apiClient.post(`/products/${encodeURIComponent(currentProduct.slug || actualSlug)}/view`).catch(err => console.error("View count error", err));
@@ -1020,8 +1025,10 @@ export default function ProductDetails() {
                         <div className="flex flex-wrap gap-2">
                           {(Array.isArray(spec.value) ? spec.value : [spec.value]).map((simProd, idx, arr) => {
                             const trimmed = String(simProd).trim();
-                            const casMatch = trimmed.match(/\d{2,7}-\d{2}-\d/);
-                            const targetSlug = casMatch ? casMatch[0] : trimmed.split('(')[0].trim();
+                            // Strip salt/formulation notes in brackets (e.g. "55290-66-9 (HCl salt)" -> "55290-66-9")
+                            const withoutSalt = trimmed.replace(/\s*\([^)]*\)/g, '').trim();
+                            const casMatch = withoutSalt.match(/\d{2,7}-\d{2}-\d/) || trimmed.match(/\d{2,7}-\d{2}-\d/);
+                            const targetSlug = casMatch ? casMatch[0] : withoutSalt;
                             return (
                               <Link
                                 key={idx}
