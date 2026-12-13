@@ -46,6 +46,7 @@ function App() {
                   <Route path="/product-categories-view/:categorySlug" element={<ProductCategoriesView />} />
                   <Route path="/products-view/:subCategory" element={<ProductsView />} />
                   <Route path="/products/:slug" element={<ProductDetails />} />
+                  <Route path="/product/:slug" element={<ProductDetails />} />
                   <Route path="/contact" element={<Contact />} />
                   <Route path="/careers" element={<Careers />}>
                     <Route index element={<OpenPositions />} />

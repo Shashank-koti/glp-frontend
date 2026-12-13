@@ -1162,32 +1162,58 @@
       "title": "API Impurities & Pharmaceutical Reference Standards",
       "subtitle": "Reliable Analytical Materials for Pharmaceutical Research and Quality Control",
       "paragraphs": [
-        "API impurities are unwanted chemical substances that may be present in active pharmaceutical ingredients (APIs) or finished pharmaceutical products. These impurities may originate from starting materials, synthetic intermediates, side reactions, degradation pathways, manufacturing processes or storage conditions.",
-        "The identification, characterization and control of pharmaceutical impurities are essential for maintaining drug substance quality, establishing impurity specifications and supporting regulatory compliance.",
-        "Pharmaceutical impurity reference standards are characterized compounds used to identify, quantify and monitor specific impurities during analytical testing. They play an important role in impurity profiling, analytical method development, method validation, stability-indicating studies and routine quality control.",
-        "For API manufacturers, these standards support process-related impurity investigations and impurity control strategies. For formulation manufacturers, they help evaluate degradation products and monitor product stability. CROs and analytical laboratories use impurity standards to develop and validate methods such as HPLC, UPLC, GC and LC-MS.",
-        "GLP Pharma Standards offers an extensive portfolio of API impurities, degradation impurities, process-related impurities, pharmaceutical reference standards, working standards and secondary standards.",
-        "Our compounds are supplied with a Certificate of Analysis and relevant analytical characterization data, according to product availability and requirements. We also offer custom synthesis, isolation and characterization of impurities that are not readily available commercially.",
-        "GLP Pharma Standards offers impurity reference standards compliant with USP, EP, BP, IP, JP and other major pharmacopoeias.",
-        "Explore our extensive range of API Impurities & Pharmaceutical Reference Standards below."
+        "GLP Pharma Standards is a leading manufacturer and supplier of API impurities and Pharmaceutical reference standards compliant with USP, EP, BP, IP, JP and other major pharmacopoeias.",
+        "We support pharmaceutical companies, R&D laboratories, and quality control teams with high-purity, fully characterized impurities and reference standards - backed by CoA, 1H NMR, Mass, HPLC, FT-IR, Potency and complete analytical documentation for regulatory filings and ANDA/DMF submissions."
       ],
+      "sections": [
+        {
+          "heading": "What are API Impurities?",
+          "paragraphs": [
+            "API impurities are unwanted chemical substances that may be present in active pharmaceutical ingredients (APIs) or finished pharmaceutical products. These impurities may originate from starting materials, synthetic intermediates, side reactions, degradation pathways, manufacturing processes, or storage conditions.",
+            "The identification, characterization and control of pharmaceutical impurities are essential for maintaining drug substance quality, establishing impurity specifications and supporting regulatory compliance."
+          ]
+        },
+        {
+          "heading": "What are Pharmaceutical Impurity Reference Standards?",
+          "paragraphs": [
+            "Pharmaceutical impurity reference standards are characterized compounds used to identify, quantify and monitor specific impurities during analytical testing. They play an important role in impurity profiling, analytical method development, method validation, stability-indicating studies and routine quality control.",
+            "For API manufacturers, these standards support process-related impurity investigations and impurity control strategies. For formulation manufacturers, they help evaluate degradation products and monitor product stability. CROs and analytical laboratories use impurity standards to develop and validate methods such as HPLC, UPLC, GC and LC-MS."
+          ]
+        },
+        {
+          "heading": "Our Portfolio",
+          "paragraphs": [
+            "GLP Pharma Standards offers an extensive portfolio of API impurities, degradation impurities, process-related impurities, pharmaceutical reference standards, working standards and secondary standards.",
+            "Our compounds are supplied with a Certificate of Analysis and relevant analytical characterization data, according to product availability and requirements. We also offer custom synthesis, isolation and characterization of impurities that are not readily available commercially."
+          ]
+        }
+      ],
+      "closingText": "Explore our extensive range of API Impurities & Pharmaceutical Reference Standards below.",
       "ctaText": "Explore Our API Impurities & Reference Standards Catalogue"
     },
     "nitroso-impurities": {
       "title": "Nitrosamine Impurities & NDSRI Reference Standards",
       "subtitle": "High-Purity Standards for Trace-Level Mutagenic Impurity Assessment",
       "paragraphs": [
-        "Nitrosamine impurities are a class of chemical compounds containing the N-nitroso functional group (-N=O) bonded to an amine. They can form when amines react with nitrosating agents, such as nitrites under acidic conditions, during drug synthesis, formulation, or storage.",
-        "This category includes small-molecule nitrosamines and Nitrosamine Drug Substance-Related Impurities (NDSRIs) - nitrosamines that are structurally related to an API or its fragments."
+        "GLP Pharma Standards supplies specialized nitrosamine impurity standards and NDSRI research compounds, including custom synthesis of complex nitrosamines with complete analytical characterization. We also support nitrosamine formation studies with targeted research and documented analytical findings."
       ],
-      "specialSection": {
-        "heading": "Why is FDA and other global health agencies being particular on Nitrosamines?",
-        "paragraphs": [
-          "Nitrosamines are classified by the US FDA, EMA and other global health agencies under the \"Cohort of Concern\" because of their exceptionally high mutagenic and carcinogenic potency, even at very low, nanogram levels. Because of this risk, they are subject to strict limits, rigorous risk assessment, and trace-level analytical testing in pharmaceutical products.",
-          "Pharmaceutical manufacturers and analytical laboratories use nitrosamine reference standards for method development, trace-level analysis, impurity identification, confirmatory testing, and regulatory submissions.",
-          "GLP Pharma Standards supplies specialized nitrosamine impurity standards and NDSRI research compounds, including custom synthesis of complex nitrosamines with complete analytical characterization. We also support nitrosamine formation studies with targeted research and documented analytical findings."
-        ]
-      },
+      "sections": [
+        {
+          "heading": "What are Nitrosamine / NDSRI Impurities?",
+          "paragraphs": [
+            "Nitrosamine impurities are a class of chemical compounds containing the N-nitroso functional group (R2N-N=O), where the -N=O group is bonded to an amine nitrogen. They can form when amines react with nitrosating agents, such as nitrites under acidic conditions, during drug synthesis, formulation, or storage.",
+            "This category includes small-molecule nitrosamines and Nitrosamine Drug Substance-Related Impurities (NDSRIs) - nitrosamines that are structurally related to an API or its fragments."
+          ]
+        },
+        {
+          "heading": "Why are FDA and Other Global Health Agencies Particular About Nitrosamines?",
+          "paragraphs": [
+            "Nitrosamines are classified by the US FDA, EMA and other global health agencies under the \"Cohort of Concern\" because of their exceptionally high mutagenic and carcinogenic potency, even at very low, nanogram levels. Because of this risk, they are subject to strict limits, rigorous risk assessment, and trace-level analytical testing in pharmaceutical products.",
+            "Pharmaceutical manufacturers and analytical laboratories use nitrosamine reference standards for method development, trace-level analysis, impurity identification, confirmatory testing, and regulatory submissions."
+          ]
+        }
+      ],
+      "closingText": "Explore our range of Nitrosamine Impurities & NDSRI Reference Standards below.",
       "ctaText": "Explore our Nitrosamine Impurities & NDSRI Standards"
     },
     "peptides": {

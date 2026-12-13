@@ -28,20 +28,33 @@ export default function NewlySynthesizedProducts() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchPopularProducts = async () => {
+    const fetchNewlySynthesized = async () => {
       try {
         setLoading(true);
-        const res = await axios.get(`${API_BASE_URL}/products?sort=-viewsCount&limit=8`);
-        if (res.data.success) {
-          setProducts(res.data.data);
+        const res = await axios.get(`${API_BASE_URL}/products/special/latest?limit=20`);
+        const list = res.data?.success && Array.isArray(res.data.data) ? res.data.data : [];
+        // Guard: ensure subproduct shape (slug/specifications); fallback cleanly if older backend returns parent APIs
+        if (list.length > 0 && (list[0].specifications || list[0].casNumber || list[0].catalogueNumber)) {
+          setProducts(list);
+        } else {
+          const fallbackRes = await axios.get(`${API_BASE_URL}/products?sort=-viewsCount&limit=8`);
+          if (fallbackRes.data?.success) {
+            setProducts(fallbackRes.data.data || []);
+          }
         }
       } catch (err) {
-        console.error("Error fetching popular products:", err);
+        console.error("Error fetching newly synthesized products:", err);
+        try {
+          const fallbackRes = await axios.get(`${API_BASE_URL}/products?sort=-viewsCount&limit=8`);
+          if (fallbackRes.data?.success) {
+            setProducts(fallbackRes.data.data || []);
+          }
+        } catch (_) {}
       } finally {
         setLoading(false);
       }
     };
-    fetchPopularProducts();
+    fetchNewlySynthesized();
   }, []);
 
   return (
@@ -64,7 +77,7 @@ export default function NewlySynthesizedProducts() {
               modules={[Navigation, Autoplay]}
               spaceBetween={30}
               slidesPerView={1}
-              loop={true}
+              loop={products.length > 4}
               navigation={{ prevEl, nextEl }}
               autoplay={{ delay: 3500, disableOnInteraction: false }}
               noSwiping={true}

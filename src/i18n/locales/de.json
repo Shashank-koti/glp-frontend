@@ -1162,32 +1162,58 @@
       "title": "API-Verunreinigungen und pharmazeutische Referenzstandards",
       "subtitle": "Zuverlässige Analysematerialien für die pharmazeutische Forschung und Qualitätskontrolle",
       "paragraphs": [
-        "API-Verunreinigungen sind unerwünschte chemische Substanzen, die in pharmazeutischen Wirkstoffen (APIs) oder fertigen pharmazeutischen Produkten enthalten sein können. Diese Verunreinigungen können von Ausgangsstoffen, synthetischen Zwischenprodukten, Nebenreaktionen, Abbauwegen, Herstellungsverfahren oder Lagerbedingungen stammen.",
-        "Die Identifizierung, Charakterisierung und Kontrolle von pharmazeutischen Verunreinigungen sind für die Aufrechterhaltung der Wirkstoffqualität, die Festlegung von Verunreinigungsspezifikationen und die Unterstützung der Einhaltung gesetzlicher Vorschriften unerlässlich.",
-        "Pharmazeutische Verunreinigungsreferenzstandards sind charakterisierte Verbindungen, die zur Identifizierung, Quantifizierung und Überwachung spezifischer Verunreinigungen während analytischer Tests verwendet werden. Sie spielen eine wichtige Rolle bei der Profilierung von Verunreinigungen, bei der Entwicklung analytischer Methoden, bei der Validierung von Methoden, bei stabilitätsanzeigenden Studien und bei der routinemäßigen Qualitätskontrolle.",
-        "Für API-Hersteller unterstützen diese Standards prozessbezogene Verunreinigungsuntersuchungen und Verunreinigungskontrollstrategien. Für Formulierungshersteller helfen sie, Abbauprodukte zu bewerten und die Produktstabilität zu überwachen. CROs und Analyselaboratorien verwenden Verunreinigungsstandards, um Methoden wie HPLC, UPLC, GC und LC-MS zu entwickeln und zu validieren.",
-        "GLP Pharma Standards bietet ein umfangreiches Portfolio an API-Verunreinigungen, Abbauverunreinigungen, prozessbezogenen Verunreinigungen, pharmazeutischen Referenzstandards, Arbeitsstandards und Sekundärstandards.",
-        "Unsere Verbindungen werden mit einem Analysezertifikat und relevanten analytischen Charakterisierungsdaten geliefert, je nach Produktverfügbarkeit und Anforderungen. Wir bieten auch kundenspezifische Synthese, Isolierung und Charakterisierung von Verunreinigungen, die kommerziell nicht leicht verfügbar sind.",
-        "GLP Pharma Standards bietet Referenzstandards für Verunreinigungen an, die mit USP, EP, BP, IP, JP und anderen wichtigen Pharmakopöen konform sind.",
-        "Entdecken Sie unser umfangreiches Sortiment an API-Verunreinigungen und pharmazeutischen Referenzstandards unten."
+        "GLP Pharma Standards ist ein führender Hersteller und Lieferant von API-Verunreinigungen und pharmazeutischen Referenzstandards gemäß USP, EP, BP, IP, JP und anderen wichtigen Arzneibüchern.",
+        "Wir unterstützen Pharmaunternehmen, F&E-Labore und Qualitätskontrollteams mit hochreinen, vollständig charakterisierten Verunreinigungen und Referenzstandards – unterstützt durch CoA, 1H-NMR, MS, HPLC, FT-IR, Gehalt (Potency) und vollständige analytische Dokumentation für behördliche Zulassungen und ANDA/DMF-Einreichungen."
       ],
+      "sections": [
+        {
+          "heading": "Was sind API-Verunreinigungen?",
+          "paragraphs": [
+            "API-Verunreinigungen sind unerwünschte chemische Substanzen, die in pharmazeutischen Wirkstoffen (APIs) oder fertigen pharmazeutischen Produkten enthalten sein können. Diese Verunreinigungen können von Ausgangsstoffen, synthetischen Zwischenprodukten, Nebenreaktionen, Abbauwegen, Herstellungsverfahren oder Lagerbedingungen stammen.",
+            "Die Identifizierung, Charakterisierung und Kontrolle von pharmazeutischen Verunreinigungen sind für die Aufrechterhaltung der Wirkstoffqualität, die Festlegung von Verunreinigungsspezifikationen und die Unterstützung der Einhaltung gesetzlicher Vorschriften unerlässlich."
+          ]
+        },
+        {
+          "heading": "Was sind pharmazeutische Verunreinigungsreferenzstandards?",
+          "paragraphs": [
+            "Pharmazeutische Verunreinigungsreferenzstandards sind charakterisierte Verbindungen, die zur Identifizierung, Quantifizierung und Überwachung spezifischer Verunreinigungen während analytischer Tests verwendet werden. Sie spielen eine wichtige Rolle bei der Profilierung von Verunreinigungen, bei der Entwicklung analytischer Methoden, bei der Validierung von Methoden, bei stabilitätsanzeigenden Studien und bei der routinemäßigen Qualitätskontrolle.",
+            "Für API-Hersteller unterstützen diese Standards prozessbezogene Verunreinigungsuntersuchungen und Verunreinigungskontrollstrategien. Für Formulierungshersteller helfen sie, Abbauprodukte zu bewerten und die Produktstabilität zu überwachen. CROs und Analyselaboratorien verwenden Verunreinigungsstandards, um Methoden wie HPLC, UPLC, GC und LC-MS zu entwickeln und zu validieren."
+          ]
+        },
+        {
+          "heading": "Unser Portfolio",
+          "paragraphs": [
+            "GLP Pharma Standards bietet ein umfangreiches Portfolio an API-Verunreinigungen, Abbauverunreinigungen, prozessbezogenen Verunreinigungen, pharmazeutischen Referenzstandards, Arbeitsstandards und Sekundärstandards.",
+            "Unsere Verbindungen werden mit einem Analysezertifikat und relevanten analytischen Charakterisierungsdaten geliefert, je nach Produktverfügbarkeit und Anforderungen. Wir bieten auch kundenspezifische Synthese, Isolierung und Charakterisierung von Verunreinigungen, die kommerziell nicht leicht verfügbar sind."
+          ]
+        }
+      ],
+      "closingText": "Entdecken Sie unten unser umfangreiches Angebot an API-Verunreinigungen und pharmazeutischen Referenzstandards.",
       "ctaText": "Erkunden Sie unseren API-Verunreinigungen & Referenzstandards Katalog"
     },
     "nitroso-impurities": {
       "title": "Nitrosaminverunreinigungen und NDSRI-Referenznormen",
       "subtitle": "Hohe Reinheitsstandards für die Bewertung mutagener Spurenverunreinigungen",
       "paragraphs": [
-        "Nitrosamin-Verunreinigungen sind eine Klasse von chemischen Verbindungen, die die N-Nitroso-funktionelle Gruppe (-N=O) enthalten, die an ein Amin gebunden ist. Sie können sich bilden, wenn Amine mit Nitrosierungsmitteln wie Nitriten unter sauren Bedingungen während der Arzneimittelsynthese, Formulierung oder Lagerung reagieren.",
-        "Diese Kategorie umfasst kleinmolekulare Nitrosamine und Nitrosamin-Drug-Substance-Related Impurities (NDSRIs) - Nitrosamine, die strukturell mit einer API oder ihren Fragmenten verwandt sind."
+        "GLP Pharma Standards liefert spezialisierte Nitrosamin-Verunreinigungsstandards und NDSRI-Forschungsverbindungen, einschließlich der kundenspezifischen Synthese komplexer Nitrosamine mit vollständiger analytischer Charakterisierung. Wir unterstützen auch Nitrosaminbildungsstudien mit gezielter Forschung und dokumentierten analytischen Erkenntnissen."
       ],
-      "specialSection": {
-        "heading": "Warum sind FDA und andere globale Gesundheitsbehörden besonders auf Nitrosamine?",
-        "paragraphs": [
-          "Nitrosamine werden von der US-amerikanischen FDA, EMA und anderen globalen Gesundheitsbehörden aufgrund ihrer außergewöhnlich hohen mutagenen und karzinogenen Potenz sogar bei sehr niedrigen Nanogramm-Werten unter die \"Cohort of Concern\" eingestuft. Aufgrund dieses Risikos unterliegen sie strengen Grenzwerten, einer strengen Risikobewertung und analytischen Untersuchungen auf Spurenebene in pharmazeutischen Produkten.",
-          "Pharmazeutische Hersteller und Analyselaboratorien verwenden Nitrosamin-Referenzstandards für die Entwicklung von Methoden, die Analyse auf Spurenebene, die Identifizierung von Verunreinigungen, Bestätigungstests und behördliche Vorlagen.",
-          "GLP Pharma Standards liefert spezialisierte Nitrosamin-Verunreinigungsstandards und NDSRI-Forschungsverbindungen, einschließlich der kundenspezifischen Synthese komplexer Nitrosamine mit vollständiger analytischer Charakterisierung. Wir unterstützen auch Nitrosaminbildungsstudien mit gezielter Forschung und dokumentierten analytischen Erkenntnissen."
-        ]
-      },
+      "sections": [
+        {
+          "heading": "Was sind Nitrosamin- / NDSRI-Verunreinigungen?",
+          "paragraphs": [
+            "Nitrosamin-Verunreinigungen sind eine Klasse von chemischen Verbindungen, die die N-Nitroso-funktionelle Gruppe (-N=O) enthalten, die an ein Amin gebunden ist. Sie können sich bilden, wenn Amine mit Nitrosierungsmitteln wie Nitriten unter sauren Bedingungen während der Arzneimittelsynthese, Formulierung oder Lagerung reagieren.",
+            "Diese Kategorie umfasst kleinmolekulare Nitrosamine und Nitrosamin-Drug-Substance-Related Impurities (NDSRIs) - Nitrosamine, die strukturell mit einer API oder ihren Fragmenten verwandt sind."
+          ]
+        },
+        {
+          "heading": "Warum achten FDA und andere globale Gesundheitsbehörden besonders auf Nitrosamine?",
+          "paragraphs": [
+            "Nitrosamine werden von der US-amerikanischen FDA, EMA und anderen globalen Gesundheitsbehörden aufgrund ihrer außergewöhnlich hohen mutagenen und karzinogenen Potenz sogar bei sehr niedrigen Nanogramm-Werten unter die \"Cohort of Concern\" eingestuft. Aufgrund dieses Risikos unterliegen sie strengen Grenzwerten, einer strengen Risikobewertung und analytischen Untersuchungen auf Spurenebene in pharmazeutischen Produkten.",
+            "Pharmazeutische Hersteller und Analyselaboratorien verwenden Nitrosamin-Referenzstandards für die Entwicklung von Methoden, die Analyse auf Spurenebene, die Identifizierung von Verunreinigungen, Bestätigungstests und behördliche Vorlagen."
+          ]
+        }
+      ],
+      "closingText": "Entdecken Sie unten unser Angebot an Nitrosamin-Verunreinigungen und NDSRI-Referenzstandards.",
       "ctaText": "Entdecken Sie unsere Nitrosamin Verunreinigungen & NDSRI Standards"
     },
     "peptides": {

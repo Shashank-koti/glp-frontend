@@ -39,6 +39,9 @@ export default function ProductCategoriesView() {
   const matchedCategory = getCategoryContent(categorySlug, t) || getCategoryContent(categoryName, t);
   const displayTitle = matchedCategory?.title || localizedField(t, category, 'categoryName') || translateContent(t, categoryName);
   const allParagraphs = matchedCategory?.paragraphs || [categoryDescription];
+  const categorySections = Array.isArray(matchedCategory?.sections) ? matchedCategory.sections : [];
+  const closingText = matchedCategory?.closingText || '';
+  const hasExpandableOverview = allParagraphs.length > 1 || categorySections.length > 0 || Boolean(closingText);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -120,12 +123,31 @@ export default function ProductCategoriesView() {
             </h1>
 
             <div className="text-slate-700 text-xs sm:text-[13.5px] max-w-[850px] mb-6 leading-relaxed font-normal">
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 {(isDescExpanded ? allParagraphs : allParagraphs.slice(0, 1)).map((para, pIdx) => (
                   <p key={pIdx} className="leading-relaxed text-slate-700">{para}</p>
                 ))}
+
+                {isDescExpanded && categorySections.map((sec, sIdx) => (
+                  <div key={sIdx} className="space-y-2 pt-1.5">
+                    {sec.heading && (
+                      <h3 className="font-bold text-[#084553] text-xs sm:text-[14px]">
+                        {sec.heading}
+                      </h3>
+                    )}
+                    {Array.isArray(sec.paragraphs) && sec.paragraphs.map((sp, spIdx) => (
+                      <p key={spIdx} className="leading-relaxed text-slate-700">{sp}</p>
+                    ))}
+                  </div>
+                ))}
+
+                {isDescExpanded && closingText && (
+                  <p className="leading-relaxed font-semibold text-[#084553] pt-1">
+                    {closingText}
+                  </p>
+                )}
               </div>
-              {allParagraphs.length > 2 && (
+              {hasExpandableOverview && (
                 <button
                   onClick={() => setIsDescExpanded(!isDescExpanded)}
                   className="inline-flex items-center gap-1.5 text-[#0B7285] hover:text-[#084553] font-bold text-xs mt-3 transition-colors cursor-pointer"

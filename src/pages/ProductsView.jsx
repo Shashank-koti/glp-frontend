@@ -533,7 +533,7 @@ export default function ProductsView() {
                     <p className="leading-relaxed text-slate-700">
                       {categoryData.paragraphs[0]}
                     </p>
-                    {(categoryData.paragraphs.length > 1 || categoryData.specialSection) && (
+                    {(categoryData.paragraphs.length > 1 || (Array.isArray(categoryData.sections) && categoryData.sections.length > 0) || Boolean(categoryData.closingText) || categoryData.specialSection) && (
                       <button
                         onClick={() => setIsDescExpanded(true)}
                         className="inline-flex items-center gap-1 text-[#0B7285] hover:text-[#084553] font-bold text-xs mt-2 transition-colors cursor-pointer"
@@ -551,6 +551,25 @@ export default function ProductsView() {
                           {para}
                         </p>
                       ))}
+
+                      {Array.isArray(categoryData.sections) && categoryData.sections.map((sec, sIdx) => (
+                        <div key={sIdx} className="space-y-1.5 pt-1 text-slate-700">
+                          {sec.heading && (
+                            <h4 className="font-bold text-[#084553] text-[13px] sm:text-sm">
+                              {sec.heading}
+                            </h4>
+                          )}
+                          {Array.isArray(sec.paragraphs) && sec.paragraphs.map((sp, spIdx) => (
+                            <p key={spIdx} className="leading-relaxed text-slate-700">{sp}</p>
+                          ))}
+                        </div>
+                      ))}
+
+                      {categoryData.closingText && (
+                        <p className="leading-relaxed font-semibold text-[#084553] pt-1">
+                          {categoryData.closingText}
+                        </p>
+                      )}
 
                       {categoryData.specialSection && (
                         <div className="space-y-2 pt-1 text-slate-700">

@@ -125,10 +125,10 @@ export default function ProductDetails() {
       try {
         const res = await apiClient.get('/location');
         if (res.data?.success && res.data?.data?.country === 'IN') {
-          setIsIndianUser(true);
+          // setIsIndianUser(true);
         }
       } catch (error) {
-        console.error('Failed to check user location:', error);
+        console.error('Failed to icheck user location:', error);
         // Defaulting to false (show pricing) if the API fails
       }
     };
@@ -316,17 +316,39 @@ export default function ProductDetails() {
             }
           }
         } catch (fetchErr) {
-          // If direct slug/CAS/name lookup fails (e.g. casing or suffix differences), fallback to search
+          // If direct slug/CAS/name lookup fails (e.g. legacy URLs like "24-Lamotrigine-Intermediate-2790"),
+          // try stripped lowercase slug first, then fallback to search
           try {
-            const cleanQuery = cleanParam.replace(/-\d+$/, '').replace(/-/g, ' ').trim();
-            const searchFallback = await apiClient.get(`/products?search=${encodeURIComponent(cleanQuery)}`);
-            if (searchFallback.data?.success && searchFallback.data.data?.length > 0) {
-              const matched = searchFallback.data.data.find(
-                p => p.slug?.toLowerCase() === actualSlug.toLowerCase() || p.name?.toLowerCase() === cleanParam.toLowerCase()
-              ) || searchFallback.data.data[0];
-              if (matched) {
-                actualSlug = matched.slug;
-                res = await apiClient.get(`/products/${encodeURIComponent(matched.slug)}`);
+            const legacySlug = cleanParam
+              .replace(/-\d+$/, '')
+              .toLowerCase()
+              .replace(/[^a-z0-9-]+/g, '-')
+              .replace(/-+/g, '-')
+              .replace(/^-+|-+$/g, '');
+
+            if (legacySlug && legacySlug !== cleanParam) {
+              try {
+                const legacyRes = await apiClient.get(`/products/${encodeURIComponent(legacySlug)}`);
+                if (legacyRes?.data?.success && legacyRes.data.data) {
+                  res = legacyRes;
+                  actualSlug = legacyRes.data.data.slug || legacySlug;
+                }
+              } catch (_) {
+                // Continue to search fallback
+              }
+            }
+
+            if (!res?.data?.success) {
+              const cleanQuery = cleanParam.replace(/-\d+$/, '').replace(/-/g, ' ').trim();
+              const searchFallback = await apiClient.get(`/products?search=${encodeURIComponent(cleanQuery)}`);
+              if (searchFallback.data?.success && searchFallback.data.data?.length > 0) {
+                const matched = searchFallback.data.data.find(
+                  p => p.slug?.toLowerCase() === actualSlug.toLowerCase() || p.slug?.toLowerCase() === legacySlug || p.name?.toLowerCase() === cleanParam.toLowerCase()
+                ) || searchFallback.data.data[0];
+                if (matched) {
+                  actualSlug = matched.slug;
+                  res = await apiClient.get(`/products/${encodeURIComponent(matched.slug)}`);
+                }
               }
             }
           } catch (fallbackErr) {
@@ -677,7 +699,7 @@ export default function ProductDetails() {
       <SEO
         title={seoTitle}
         description={seoDescription}
-        canonical={`/product/${product.slug}`}
+        canonical={`/products/${product.slug}`}
         ogType="product"
         image={product.image}
         schema={productSchema}
@@ -751,39 +773,50 @@ export default function ProductDetails() {
                 <div className="grid grid-cols-2 gap-2.5 relative z-10">
                   {(() => {
                     const normalizeSizeKey = (s = '') => String(s).toLowerCase().replace(/\s+/g, '');
-                    const tierMap = new Map();
-                    if (Array.isArray(product.pricingTiers)) {
-                      product.pricingTiers.forEach((item) => {
-                        if (item?.size) {
-                          tierMap.set(normalizeSizeKey(item.size), item);
-                        }
+                    const rawTiers = Array.isArray(product.pricingTiers)
+                      ? product.pricingTiers.filter((item) => item?.size && String(item.size).trim())
+                      : [];
+
+                    if (rawTiers.length === 0) {
+                      return ['25 mg', '50 mg', '100 mg', 'Custom Bulk'].map((unit) => ({
+                        unit,
+                        price: null,
+                        highlight: false,
+                        badge: null,
+                      }));
+                    }
+
+                    const mapped = rawTiers.map((item) => {
+                      const hasPrice =
+                        item.price !== undefined &&
+                        item.price !== null &&
+                        item.price !== '' &&
+                        !isNaN(Number(item.price)) &&
+                        Number(item.price) > 0;
+
+                      return {
+                        unit: String(item.size).replace(/\s+/g, ' ').trim(),
+                        price: hasPrice ? Number(item.price).toFixed(2) : null,
+                        highlight: Boolean(item.isBestValue),
+                        badge: item.isBestValue ? 'Best Value' : null,
+                      };
+                    });
+
+                    const hasCustomBulk = mapped.some((t) => {
+                      const k = normalizeSizeKey(t.unit);
+                      return k === 'custombulk' || k === 'bulk' || k === 'custom';
+                    });
+
+                    if (!hasCustomBulk) {
+                      mapped.push({
+                        unit: 'Custom Bulk',
+                        price: null,
+                        highlight: false,
+                        badge: null,
                       });
                     }
 
-                    const standardSlots = [
-                      { unit: '25 mg', keys: ['25mg'] },
-                      { unit: '50 mg', keys: ['50mg'] },
-                      { unit: '100 mg', keys: ['100mg'] },
-                      { unit: 'Custom Bulk', keys: ['custombulk', 'bulk', 'custom'] },
-                    ];
-
-                    return standardSlots.map((slot) => {
-                      const matched = slot.keys.map((k) => tierMap.get(k)).find(Boolean);
-                      const hasPrice =
-                        matched &&
-                        matched.price !== undefined &&
-                        matched.price !== null &&
-                        matched.price !== '' &&
-                        !isNaN(Number(matched.price)) &&
-                        Number(matched.price) > 0;
-
-                      return {
-                        unit: slot.unit,
-                        price: hasPrice ? Number(matched.price).toFixed(2) : null,
-                        highlight: Boolean(matched?.isBestValue),
-                        badge: matched?.isBestValue ? 'Best Value' : null,
-                      };
-                    });
+                    return mapped;
                   })().map((tier, idx) => (
                     <div
                       key={idx}
