@@ -125,7 +125,7 @@ export default function ProductDetails() {
       try {
         const res = await apiClient.get('/location');
         if (res.data?.success && res.data?.data?.country === 'IN') {
-          // setIsIndianUser(true);
+          setIsIndianUser(true);
         }
       } catch (error) {
         console.error('Failed to icheck user location:', error);
@@ -770,14 +770,34 @@ export default function ProductDetails() {
                   <h2 className="text-[17px] sm:text-[18px] font-extrabold text-heading tracking-tight">{t('productDetails.packSizesPricing')}</h2>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2.5 relative z-10">
+                <div className="flex flex-col gap-2 relative z-10">
                   {(() => {
                     const normalizeSizeKey = (s = '') => String(s).toLowerCase().replace(/\s+/g, '');
                     const rawTiers = Array.isArray(product.pricingTiers)
                       ? product.pricingTiers.filter((item) => item?.size && String(item.size).trim())
                       : [];
 
-                    if (rawTiers.length === 0) {
+                    const pricedTiers = rawTiers
+                      .map((item) => {
+                        const hasPrice =
+                          item.price !== undefined &&
+                          item.price !== null &&
+                          item.price !== '' &&
+                          !isNaN(Number(item.price)) &&
+                          Number(item.price) > 0;
+
+                        if (!hasPrice) return null;
+
+                        return {
+                          unit: String(item.size).replace(/\s+/g, ' ').trim(),
+                          price: Number(item.price).toFixed(2),
+                          highlight: Boolean(item.isBestValue),
+                          badge: item.isBestValue ? 'Best Value' : null,
+                        };
+                      })
+                      .filter(Boolean);
+
+                    if (pricedTiers.length === 0) {
                       return ['25 mg', '50 mg', '100 mg', 'Custom Bulk'].map((unit) => ({
                         unit,
                         price: null,
@@ -786,29 +806,13 @@ export default function ProductDetails() {
                       }));
                     }
 
-                    const mapped = rawTiers.map((item) => {
-                      const hasPrice =
-                        item.price !== undefined &&
-                        item.price !== null &&
-                        item.price !== '' &&
-                        !isNaN(Number(item.price)) &&
-                        Number(item.price) > 0;
-
-                      return {
-                        unit: String(item.size).replace(/\s+/g, ' ').trim(),
-                        price: hasPrice ? Number(item.price).toFixed(2) : null,
-                        highlight: Boolean(item.isBestValue),
-                        badge: item.isBestValue ? 'Best Value' : null,
-                      };
-                    });
-
-                    const hasCustomBulk = mapped.some((t) => {
+                    const hasCustomBulk = pricedTiers.some((t) => {
                       const k = normalizeSizeKey(t.unit);
                       return k === 'custombulk' || k === 'bulk' || k === 'custom';
                     });
 
                     if (!hasCustomBulk) {
-                      mapped.push({
+                      pricedTiers.push({
                         unit: 'Custom Bulk',
                         price: null,
                         highlight: false,
@@ -816,7 +820,7 @@ export default function ProductDetails() {
                       });
                     }
 
-                    return mapped;
+                    return pricedTiers;
                   })().map((tier, idx) => (
                     <div
                       key={idx}
@@ -825,32 +829,32 @@ export default function ProductDetails() {
                         setQuoteFormData({ ...quoteFormData, message: t('productDetails.tierRequest', { unit: tier.unit, name: product.name?.split(';')[0], cas: product.casNumber }) });
                         setShowQuoteForm(true);
                       }}
-                      className={`group rounded-xl px-2.5 py-2 flex flex-col items-center justify-center text-center gap-1 cursor-pointer transition-all duration-300 relative overflow-hidden ${tier.highlight ? 'border border-[#1AA3B6]/40 bg-[#1AA3B6]/[0.03] shadow-[0_2px_10px_rgba(26,163,182,0.06)] hover:bg-[#1AA3B6]/[0.07]' : 'border border-[#EAF2F4] bg-white hover:border-[#1AA3B6]/50 hover:shadow-md'}`}
+                      className={`group rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3 cursor-pointer transition-all duration-300 relative overflow-hidden ${tier.highlight ? 'border border-[#1AA3B6]/40 bg-[#1AA3B6]/[0.03] shadow-[0_2px_10px_rgba(26,163,182,0.06)] hover:bg-[#1AA3B6]/[0.07]' : 'border border-[#EAF2F4] bg-white hover:border-[#1AA3B6]/50 hover:shadow-md'}`}
                     >
                       {tier.highlight && (
-                        <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[#1AA3B6] to-[#0B7285]"></div>
+                        <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#1AA3B6] to-[#0B7285]"></div>
                       )}
 
-                      <div className="flex items-center justify-center gap-1.5">
+                      <div className={`flex items-center gap-2 min-w-0 ${tier.highlight ? 'pl-1.5' : ''}`}>
                         <span className="text-heading font-extrabold text-[14px] sm:text-[15px] leading-tight">{tier.unit}</span>
                         {tier.badge && (
-                          <span className="bg-[#1AA3B6] text-white text-[8.5px] font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wider">
+                          <span className="bg-[#1AA3B6] text-white text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0">
                             {tier.badge}
                           </span>
                         )}
                       </div>
 
                       {tier.price ? (
-                        <div className="flex flex-col items-center">
+                        <div className="flex items-center gap-2.5 shrink-0">
+                          <span className="text-[9.5px] text-[#1AA3B6] font-bold opacity-0 group-hover:opacity-100 transition-opacity uppercase tracking-wider flex items-center gap-0.5">
+                            checkout <FiChevronRight size={10} />
+                          </span>
                           <span className={`text-[17px] sm:text-[18px] font-black tracking-tight leading-tight ${tier.highlight ? 'text-[#1AA3B6]' : 'text-heading'}`}>
                             ${tier.price}
                           </span>
-                          <span className="text-[9px] text-[#1AA3B6] font-bold opacity-0 group-hover:opacity-100 transition-opacity uppercase tracking-wider flex items-center gap-0.5">
-                            checkout <FiChevronRight size={9} />
-                          </span>
                         </div>
                       ) : (
-                        <span className="text-[11px] sm:text-[12px] font-bold text-[#0B7285] bg-[#E8F4F6] px-2.5 py-0.5 rounded-md border border-[#1AA3B6]/20 group-hover:bg-[#1AA3B6] group-hover:text-white transition-colors whitespace-nowrap inline-flex items-center gap-0.5">
+                        <span className="text-[11px] sm:text-[12px] font-bold text-[#0B7285] bg-[#E8F4F6] px-2.5 py-1 rounded-md border border-[#1AA3B6]/20 group-hover:bg-[#1AA3B6] group-hover:text-white transition-colors whitespace-nowrap inline-flex items-center gap-0.5 shrink-0">
                           Request Quote <FiChevronRight size={11} />
                         </span>
                       )}
@@ -960,45 +964,6 @@ export default function ProductDetails() {
 
             {/* Usage Note & Disclaimer (Left column for Indian users) */}
             {isIndianUser && renderUsageAndDisclaimer()}
-
-            {/* Features Block (Two rows, 2 items per row) */}
-            {/* <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-sm border border-[#EAF2F4] p-2 flex flex-col divide-y divide-slate-100">
-              
-              <div className="flex flex-row divide-x divide-slate-100">
-                {[
-                  { icon: <FiGlobe size={18} />, title: 'Global Compliance', desc: 'Meeting international regulatory standards' },
-                  { icon: <BsShieldCheck size={18} />, title: 'Reliable Quality', desc: 'Strict quality control at every step' },
-                ].map((feat, i) => (
-                  <div key={i} className="flex items-start gap-3 p-4 flex-1 w-1/2 hover:bg-background transition-colors rounded-xl">
-                    <div className="w-9 h-9 rounded-full bg-[#084553] flex-shrink-0 flex items-center justify-center text-white border border-[#DDF8FB]">
-                      {feat.icon}
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-heading text-[12px] mb-1">{feat.title}</h3>
-                      <p className="text-[11px] text-slate-700 leading-tight pr-1">{feat.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div> */}
-
-            {/* Row 2 */}
-            {/* <div className="flex flex-row divide-x divide-slate-100">
-                {[
-                  { icon: <FiHeadphones size={18} />, title: 'Expert Support', desc: 'Technical assistance from our experts' },
-                  { icon: <FiClock size={18} />, title: 'On-time Delivery', desc: 'Committed to reliable and secure delivery' },
-                ].map((feat, i) => (
-                  <div key={i} className="flex items-start gap-3 p-4 flex-1 w-1/2 hover:bg-background transition-colors rounded-xl">
-                    <div className="w-9 h-9 rounded-full bg-[#084553] flex-shrink-0 flex items-center justify-center text-white border border-[#DDF8FB]">
-                      {feat.icon}
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-heading text-[12px] mb-1">{feat.title}</h3>
-                      <p className="text-[11px] text-slate-700 leading-tight pr-1">{feat.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div> */}
           </div>
 
           {/* Right Column (Specifications & Details) */}
