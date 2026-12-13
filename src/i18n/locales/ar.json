@@ -27,7 +27,9 @@
     "profile": "Profile",
     "searchByProductNameCasNoCatalogue": "ابحثوا عن اسم المنتج CAS لا، الكاتالوج رقم، اسم الاتحاد، مول. (فورمولا)",
     "getInTouch2": "إحصلْ على Touch",
-    "getInTouch3": "على اتصال"
+    "getInTouch3": "على اتصال",
+    "apisFound": "APIs المطابقة",
+    "mainApi": "API الرئيسي"
   },
   "contact": {
     "letsConnect": "دعونا نتواصل",

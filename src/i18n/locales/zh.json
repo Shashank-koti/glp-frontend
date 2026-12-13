@@ -27,7 +27,9 @@
     "profile": "简介",
     "searchByProductNameCasNoCatalogue": "由:产品名称.,CAS编号,目录号. IUPAC Name., Mol. 方程(原变种).",
     "getInTouch2": "获取触摸",
-    "getInTouch3": "联系你"
+    "getInTouch3": "联系你",
+    "apisFound": "找到的 API",
+    "mainApi": "主 API"
   },
   "contact": {
     "letsConnect": "让我们联系吧",

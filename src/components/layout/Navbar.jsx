@@ -28,11 +28,13 @@ export default function Navbar() {
   const currentLang = i18n.language || 'en';
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState([]);
+  const [apiResults, setApiResults] = useState([]);
   const [isSearching, setIsSearching] = useState(false);
   const [showSearchDropdown, setShowSearchDropdown] = useState(false);
   const [isInputFocused, setIsInputFocused] = useState(false);
 
   const searchRef = useRef(null);
+  const mainApisCacheRef = useRef(null);
   const languageArea = useRef(null);
   const languageButton = useRef(null);
   const mobileLanguageButton = useRef(null);
@@ -89,29 +91,164 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    if (!searchQuery.trim()) {
+    const trimmed = searchQuery.trim();
+    if (!trimmed) {
       setSearchResults([]);
+      setApiResults([]);
       setShowSearchDropdown(false);
       return;
     }
 
+    let cancelled = false;
     const delayDebounceFn = setTimeout(async () => {
       setIsSearching(true);
       setShowSearchDropdown(true);
       try {
-        const res = await axios.get(`${API_BASE_URL}/products?search=${encodeURIComponent(searchQuery.trim())}&limit=5`);
-        if (res.data.success) {
-          setSearchResults(res.data.data);
-        }
+        const loadMainApis = async () => {
+          if (Array.isArray(mainApisCacheRef.current)) return mainApisCacheRef.current;
+          try {
+            const catRes = await axios.get(`${API_BASE_URL}/categories/api-impurities-and-reference-standards/products`);
+            if (catRes.data?.success && Array.isArray(catRes.data.data)) {
+              mainApisCacheRef.current = catRes.data.data;
+              return catRes.data.data;
+            }
+          } catch (_) {}
+          return [];
+        };
+
+        const [prodRes, cachedApis] = await Promise.all([
+          axios.get(`${API_BASE_URL}/products?search=${encodeURIComponent(trimmed)}&limit=500`),
+          loadMainApis(),
+        ]);
+
+        if (cancelled) return;
+
+        const matchedProducts = prodRes.data?.success && Array.isArray(prodRes.data.data)
+          ? prodRes.data.data
+          : [];
+        setSearchResults(matchedProducts);
+
+        const qLower = trimmed.toLowerCase();
+        const apiMap = new Map();
+        const addMatchingApi = (apiObj) => {
+          const heading = (apiObj?.heading || apiObj?.name || '').trim();
+          const pLink = (apiObj?.p_link || apiObj?.slug || heading).trim();
+          if (!heading || !pLink) return;
+          if (!heading.toLowerCase().includes(qLower) && !pLink.toLowerCase().includes(qLower)) return;
+          const key = heading.toLowerCase();
+          if (!apiMap.has(key)) {
+            apiMap.set(key, { _id: apiObj._id || pLink, heading, p_link: pLink, category: apiObj.category });
+          }
+        };
+
+        cachedApis.forEach(addMatchingApi);
+        matchedProducts.forEach((p) => {
+          if (p?.mainProduct && typeof p.mainProduct === 'object') {
+            addMatchingApi(p.mainProduct);
+          }
+        });
+
+        const sortedApis = Array.from(apiMap.values()).sort((a, b) => {
+          const aStarts = a.heading.toLowerCase().startsWith(qLower);
+          const bStarts = b.heading.toLowerCase().startsWith(qLower);
+          if (aStarts !== bStarts) return aStarts ? -1 : 1;
+          return a.heading.localeCompare(b.heading);
+        });
+        setApiResults(sortedApis);
       } catch (err) {
         console.error("Search error", err);
       } finally {
-        setIsSearching(false);
+        if (!cancelled) setIsSearching(false);
       }
     }, 300);
 
-    return () => clearTimeout(delayDebounceFn);
+    return () => {
+      cancelled = true;
+      clearTimeout(delayDebounceFn);
+    };
   }, [searchQuery]);
+
+  const renderSearchDropdownBody = (isMobile = false) => {
+    if (isSearching) {
+      return <div className="p-4 text-center text-body text-sm">{t('navbar.searching')}</div>;
+    }
+
+    if (apiResults.length === 0 && searchResults.length === 0) {
+      return <div className="p-4 text-center text-body text-sm">{t('navbar.noMatches', { query: searchQuery })}</div>;
+    }
+
+    const closeDropdown = () => {
+      setShowSearchDropdown(false);
+      setSearchQuery('');
+      if (isMobile) setMobileSearchOpen(false);
+    };
+
+    return (
+      <div className={`flex flex-col overflow-y-auto [scrollbar-width:thin] [scrollbar-color:#1AA3B6_#F1F5F9] ${isMobile ? 'max-h-[320px]' : 'max-h-[400px]'}`}>
+        {apiResults.length > 0 && (
+          <div className="flex flex-col">
+            <div className="sticky top-0 z-10 px-4 py-2 bg-[#E8F4F6] border-b border-[#D9E8EC] font-bold text-[#0B7285] uppercase tracking-wider text-[11px] flex items-center justify-between">
+              <span>{t('navbar.apisFound', 'APIs Found')}</span>
+              <span className="text-[10px] font-extrabold bg-white/80 px-1.5 py-0.5 rounded-full text-[#084553]">
+                {apiResults.length}
+              </span>
+            </div>
+            {apiResults.map((api) => (
+              <Link
+                key={`api-${api._id}-${api.p_link}`}
+                to={`/products-view/${encodeURIComponent(api.p_link)}`}
+                onClick={closeDropdown}
+                className="px-4 py-2.5 hover:bg-primary/5 border-b border-slate-100 flex items-center justify-between gap-2 transition-colors group"
+              >
+                <div className="flex flex-col min-w-0">
+                  <span className="font-bold text-heading group-hover:text-primary transition-colors text-sm truncate">
+                    {translateContent(t, api.heading)}
+                  </span>
+                  <span className="text-[11px] text-[#0B7285] font-medium">
+                    {t('navbar.mainApi', 'Main API')}
+                    {api.category?.categoryName ? ` • ${translateContent(t, api.category.categoryName)}` : ''}
+                  </span>
+                </div>
+                <LuChevronRight className="text-[#1AA3B6] shrink-0" size={14} />
+              </Link>
+            ))}
+          </div>
+        )}
+
+        {searchResults.length > 0 && (
+          <div className="flex flex-col">
+            <div className="sticky top-0 z-10 px-4 py-2 bg-background border-b border-[#EAF2F4] font-bold text-slate-500 uppercase tracking-wider text-[11px] flex items-center justify-between">
+              <span>{t('navbar.productsFound')}</span>
+              <span className="text-[10px] font-extrabold bg-white px-1.5 py-0.5 rounded-full text-slate-700 border border-slate-200">
+                {searchResults.length}
+              </span>
+            </div>
+            {searchResults.map((prod) => {
+              const cas = prod.specifications?.casNumber || prod.casNumber;
+              const catNo = prod.specifications?.catalogueNumber || prod.catalogueNumber;
+              return (
+                <Link
+                  key={prod._id}
+                  to={`/products/${prod.slug}`}
+                  onClick={closeDropdown}
+                  className="px-4 py-2.5 hover:bg-primary/5 border-b border-slate-50 last:border-none flex flex-col transition-colors group"
+                >
+                  <span className="font-semibold text-heading group-hover:text-primary transition-colors text-sm">
+                    {prod.name}
+                  </span>
+                  <span className="text-body text-xs">
+                    {catNo || cas
+                      ? `${catNo ? `CAT: ${catNo}` : ''}${catNo && cas ? ' • ' : ''}${cas ? `CAS: ${cas}` : ''}`
+                      : translateContent(t, prod.category?.categoryName || t('cart.product'))}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    );
+  };
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
@@ -362,36 +499,7 @@ export default function Navbar() {
                       transition={{ duration: 0.2 }}
                       className="absolute top-[calc(100%+4px)] left-0 right-0 bg-white/95 backdrop-blur-xl border border-border/60 shadow-xl rounded-xl overflow-hidden z-50 flex flex-col"
                     >
-                      {isSearching ? (
-                        <div className="p-4 text-center text-body text-sm">{t('navbar.searching')}</div>
-                      ) : searchResults.length > 0 ? (
-                        <div className="flex flex-col">
-                          <div className="px-4 py-2 bg-background border-b border-[#EAF2F4] font-bold text-slate-400 uppercase tracking-wider text-xs">
-                            {t('navbar.productsFound')}
-                          </div>
-                          {searchResults.map(prod => {
-                            const cas = prod.specifications?.casNumber || prod.casNumber;
-                            const catNo = prod.specifications?.catalogueNumber || prod.catalogueNumber;
-                            return (
-                              <Link
-                                key={prod._id}
-                                to={`/products/${prod.slug}`}
-                                onClick={() => { setShowSearchDropdown(false); setSearchQuery(''); }}
-                                className="px-4 py-3 hover:bg-primary/5 border-b border-slate-50 last:border-none flex flex-col transition-colors group"
-                              >
-                                <span className="font-semibold text-heading group-hover:text-primary transition-colors text-sm">{prod.name}</span>
-                                <span className="text-body text-xs">
-                                  {catNo || cas
-                                    ? `${catNo ? `CAT: ${catNo}` : ''}${catNo && cas ? ' • ' : ''}${cas ? `CAS: ${cas}` : ''}`
-                                    : translateContent(t, prod.category?.categoryName || 'Product')}
-                                </span>
-                              </Link>
-                            );
-                          })}
-                        </div>
-                      ) : (
-                        <div className="p-4 text-center text-body text-sm">{t('navbar.noMatches', { query: searchQuery })}</div>
-                      )}
+                      {renderSearchDropdownBody(false)}
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -625,35 +733,9 @@ export default function Navbar() {
                     initial={{ opacity: 0, y: 5 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 5 }}
-                    className="absolute top-full left-4 right-4 mt-2 bg-white border border-border/60 shadow-lg rounded-xl overflow-hidden z-50 flex flex-col max-h-[300px] overflow-y-auto"
+                    className="absolute top-full left-4 right-4 mt-2 bg-white border border-border/60 shadow-lg rounded-xl overflow-hidden z-50 flex flex-col"
                   >
-                    {isSearching ? (
-                      <div className="p-4 text-center text-body text-sm">{t('navbar.searching')}</div>
-                    ) : searchResults.length > 0 ? (
-                      <div className="flex flex-col">
-                        {searchResults.map(prod => {
-                          const cas = prod.specifications?.casNumber || prod.casNumber;
-                          const catNo = prod.specifications?.catalogueNumber || prod.catalogueNumber;
-                          return (
-                            <Link
-                              key={prod._id}
-                              to={`/products/${prod.slug}`}
-                              onClick={() => { setShowSearchDropdown(false); setSearchQuery(''); setMobileSearchOpen(false); }}
-                              className="px-4 py-3 hover:bg-primary/5 border-b border-slate-50 last:border-none flex flex-col transition-colors"
-                            >
-                              <span className="font-semibold text-heading text-sm">{prod.name}</span>
-                              <span className="text-body text-xs">
-                                {catNo || cas
-                                  ? `${catNo ? `CAT: ${catNo}` : ''}${catNo && cas ? ' • ' : ''}${cas ? `CAS: ${cas}` : ''}`
-                                  : t('cart.product')}
-                              </span>
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    ) : (
-                      <div className="p-4 text-center text-body text-sm">{t('navbar.noMatches', { query: searchQuery })}</div>
-                    )}
+                    {renderSearchDropdownBody(true)}
                   </motion.div>
                 )}
               </AnimatePresence>

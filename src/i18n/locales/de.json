@@ -27,7 +27,9 @@
     "profile": "Profil",
     "searchByProductNameCasNoCatalogue": "Search By: Product Name., CAS No., Catalogue Number., IUPAC Name., Mol. Formel.",
     "getInTouch2": "Get In Touch",
-    "getInTouch3": "Nehmen Sie Kontakt auf"
+    "getInTouch3": "Nehmen Sie Kontakt auf",
+    "apisFound": "Gefundene APIs",
+    "mainApi": "Haupt-API"
   },
   "contact": {
     "letsConnect": "Lassen Sie uns vernetzen",
