@@ -267,7 +267,11 @@ export default function Navbar() {
     { code: 'zh', name: '中文' },
     { code: 'de', name: 'Deutsch' },
     { code: 'fr', name: 'Français' },
-    { code: 'ar', name: 'العربية' }
+    { code: 'ar', name: 'العربية' },
+    { code: 'pt', name: 'Português' },
+    { code: 'ko', name: '한국어' },
+    { code: 'it', name: 'Italiano' },
+    { code: 'tr', name: 'Türkçe' }
   ];
 
   return (
@@ -409,7 +413,7 @@ export default function Navbar() {
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: 10, scale: 0.95 }}
                           transition={{ duration: 0.2 }}
-                          className="w-32 bg-white/95 backdrop-blur-xl rounded-xl shadow-xl border border-border p-1.5 text-heading"
+                          className="w-32 max-h-[75dvh] overflow-y-auto bg-white/95 backdrop-blur-xl rounded-xl shadow-xl border border-border p-1.5 text-heading"
                         >
                           {languages.map((lang) => (
                             <button

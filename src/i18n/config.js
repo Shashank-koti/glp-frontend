@@ -9,7 +9,24 @@ import deTranslations from './locales/de.json';
 import frTranslations from './locales/fr.json';
 import arTranslations from './locales/ar.json';
 
-const SUPPORTED_LANGUAGES = ['en', 'es', 'zh', 'de', 'fr', 'ar'];
+import ptTranslations from './locales/pt.json';
+import koTranslations from './locales/ko.json';
+import itTranslations from './locales/it.json';
+import trTranslations from './locales/tr.json';
+
+const resources = {
+  en: { translation: enTranslations },
+  es: { translation: esTranslations },
+  zh: { translation: zhTranslations },
+  de: { translation: deTranslations },
+  fr: { translation: frTranslations },
+  ar: { translation: arTranslations },
+  pt: { translation: ptTranslations },
+  ko: { translation: koTranslations },
+  it: { translation: itTranslations },
+  tr: { translation: trTranslations },
+};
+const SUPPORTED_LANGUAGES = Object.keys(resources);
 
 const getInitialLanguage = () => {
   try {
@@ -26,14 +43,7 @@ const initialLang = getInitialLanguage();
 i18n
   .use(initReactI18next)
   .init({
-    resources: {
-      en: { translation: enTranslations },
-      es: { translation: esTranslations },
-      zh: { translation: zhTranslations },
-      de: { translation: deTranslations },
-      fr: { translation: frTranslations },
-      ar: { translation: arTranslations }
-    },
+    resources,
     lng: initialLang,
     fallbackLng: 'en',
     supportedLngs: SUPPORTED_LANGUAGES,
