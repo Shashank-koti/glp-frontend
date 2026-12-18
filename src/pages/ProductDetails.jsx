@@ -125,7 +125,7 @@ export default function ProductDetails() {
       try {
         const res = await apiClient.get('/location');
         if (res.data?.success && res.data?.data?.country === 'IN') {
-          // setIsIndianUser(true);
+          setIsIndianUser(true);
         }
       } catch (error) {
         console.error('Failed to icheck user location:', error);
